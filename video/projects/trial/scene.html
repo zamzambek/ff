@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ky">
+<head>
+<meta charset="utf-8">
+<title>Жаңы оюнчу — KAINAP</title>
+<link rel="stylesheet" href="../../engine/style.css">
+<link rel="stylesheet" href="../../engine/theme-blue.css">
+<style>
+  .header .brand { padding: 16px 34px 16px 24px; }
+  .brand .logo { height: 62px; }
+  .bgdark { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 42%, #2A2CB8, #0A0B3A 60%, #05061A 100%); }
+  .rays { position: absolute; left: 540px; top: 860px; width: 0; height: 0; }
+  .rays i { position: absolute; left: 0; top: -40px; width: 1400px; height: 80px; transform-origin: 0 50%; background: linear-gradient(90deg, rgba(255,214,120,.55), rgba(255,214,120,0)); }
+  .pack { position: absolute; left: 340px; top: 560px; width: 400px; height: 560px; border-radius: 30px; background: linear-gradient(135deg, #3A3CF4, #14156A); border: 8px solid #FFC83D; box-shadow: 0 0 60px rgba(255,200,61,.6); display: grid; place-items: center; }
+  .pack b { font-weight: 900; font-size: 64px; color: #FFC83D; text-align: center; line-height: 1.1; text-shadow: 0 0 20px rgba(255,200,61,.6); }
+  .card { position: absolute; left: 190px; top: 420px; width: 700px; height: 1000px; border-radius: 40px; padding: 0; overflow: hidden;
+    background: linear-gradient(160deg, #FFE7A0, #F2B33D 40%, #C98A1A 70%, #FFE7A0); box-shadow: 0 0 0 8px #12133F, 0 0 80px rgba(255,200,61,.7); }
+  .card .ph { position: absolute; left: 30px; right: 30px; top: 30px; height: 600px; border-radius: 26px; overflow: hidden; background: #0A0B2A; }
+  .card .ph img { position: absolute; left: 50%; top: 0; height: 100%; transform: translateX(-50%); }
+  .card .ph::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,11,42,0) 60%, rgba(10,11,42,.92) 88%), linear-gradient(transparent 70%, rgba(10,11,42,.7)); }
+  .card .rt { position: absolute; left: 50px; top: 50px; z-index: 2; text-align: center; color: #FFE7A0; font-weight: 900; text-shadow: 0 4px 10px rgba(0,0,0,.6); }
+  .card .rt .n { font-size: 110px; line-height: 1; }
+  .card .rt .p { font-size: 38px; }
+  .card .nm { position: absolute; left: 0; right: 0; top: 640px; text-align: center; font-weight: 900; font-size: 74px; color: #12133F; letter-spacing: 6px; }
+  .card .stats { position: absolute; left: 50px; right: 50px; top: 740px; display: flex; flex-direction: column; gap: 14px; }
+  .st { display: flex; align-items: center; gap: 14px; font-weight: 900; font-size: 30px; color: #12133F; }
+  .st span { width: 260px; }
+  .st .bar { flex: 1; height: 22px; border-radius: 11px; background: rgba(18,19,63,.2); overflow: hidden; }
+  .st .bar i { display: block; height: 100%; border-radius: 11px; background: #12133F; transform-origin: 0 50%; }
+  .st b { width: 64px; text-align: right; }
+  .rare { position: absolute; left: 0; right: 0; text-align: center; font-weight: 900; font-size: 54px; color: #FFC83D; letter-spacing: 4px; text-shadow: 0 0 24px rgba(255,200,61,.8); }
+  .chest { position: absolute; left: 300px; top: 700px; width: 480px; height: 380px; }
+  .lvl { position: absolute; left: 70px; right: 70px; background: #fff; border-radius: 34px; padding: 26px 30px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,40,.4); }
+  .lvl small { display: block; font-weight: 900; font-size: 34px; color: #8C8EB4; letter-spacing: 3px; }
+  .lvl b { display: block; font-weight: 900; font-size: 66px; color: #14156A; line-height: 1.15; }
+  .lvl b span { color: #1FA971; }
+  .tg { position: absolute; left: 0; right: 0; display: flex; justify-content: center; }
+  .tg div { display: flex; align-items: center; gap: 22px; background: #2AABEE; color: #fff; font-weight: 900; font-size: 50px; padding: 22px 46px; border-radius: 999px; box-shadow: 0 16px 40px rgba(42,171,238,.45); }
+  .start { position: absolute; left: 0; right: 0; text-align: center; }
+  .start span { display: inline-block; font-weight: 900; font-size: 84px; color: #12133F; background: #FFC83D; padding: 24px 70px; border-radius: 30px; border: 8px solid #12133F; box-shadow: 0 14px 0 #12133F; letter-spacing: 6px; }
+  .coin { position: absolute; width: 56px; height: 56px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #FFF4B0, #FFC83D 55%, #C98A00); border: 4px solid #8A5A00; display: grid; place-items: center; font-weight: 900; color: #8A5A00; font-size: 28px; }
+  .xp { position: absolute; left: 70px; right: 70px; height: 50px; border-radius: 25px; background: #12133F; border: 5px solid #fff; overflow: hidden; }
+  .xp i { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; background: linear-gradient(90deg, #39FF14, #FFC83D); transform-origin: 0 50%; }
+  .xp span { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 900; font-size: 28px; color: #fff; text-shadow: 0 2px 6px #000; }
+  .cap { top: 1620px; }
+</style>
+</head>
+<body data-smooth data-pops="off">
+<div id="stage">
+  <div class="blob hexbg"></div>
+  <div class="blob a"></div><div class="blob b"></div><div class="blob c"></div>
+  <div class="bgdark"></div>
+
+  <section class="scene full" data-from="s1-0.3">
+    <!-- лучи -->
+    <div class="rays" data-in="s1#0" data-anim="fade" data-spin="12">
+      <i style="transform:rotate(0deg)"></i><i style="transform:rotate(45deg)"></i><i style="transform:rotate(90deg)"></i><i style="transform:rotate(135deg)"></i>
+      <i style="transform:rotate(180deg)"></i><i style="transform:rotate(225deg)"></i><i style="transform:rotate(270deg)"></i><i style="transform:rotate(315deg)"></i>
+    </div>
+
+    <!-- 1. Пак карт -->
+    <div class="pack" data-in="s1-0.3" data-anim="pop" data-buzz="s1-0.2~s1#1" data-out="s1#1+0.1"><b>⚡<br>НОВЫЙ<br>ПАК</b></div>
+    <div class="abs" style="inset:0;background:#fff" data-in="s1#1" data-anim="fade" data-out="s1#1+0.18" data-sfx="boom"></div>
+    <div class="rare" style="top:300px" data-in="s1#1+0.1" data-anim="pop" data-out="s4-0.1">★ ЛЕГЕНДАРДУУ КАРТА ★</div>
+
+    <!-- 2. Карта игрока -->
+    <div class="abs" style="inset:0" data-out="s4-0.1">
+      <div class="card" data-in="s1#1+0.1" data-anim="pop" data-float data-sfx="ding">
+        <div class="ph"><img src="../../assets/people/agai_card.jpg" alt=""></div>
+        <div class="rt"><div class="n">99</div><div class="p">ХИМ<br>БИО</div></div>
+        <div class="nm">АГАЙ</div>
+        <div class="stats">
+          <div class="st" data-in="s3#2" data-anim="up"><span>Түшүндүрүү</span><div class="bar"><i data-scale="s3#2:0.02,s3#4:0.99"></i></div><b data-count="s3#2|0|99|1.2|0">0</b></div>
+          <div class="st" data-in="s3#3" data-anim="up"><span>Химия</span><div class="bar"><i data-scale="s3#3:0.02,s3#4+0.2:0.97"></i></div><b data-count="s3#3|0|97|1.2|0">0</b></div>
+          <div class="st" data-in="s3#4" data-anim="up"><span>Биология</span><div class="bar"><i data-scale="s3#4:0.02,s3#4+0.5:0.95"></i></div><b data-count="s3#4|0|95|1.2|0">0</b></div>
+          <div class="st" data-in="s3#4+0.2" data-anim="up"><span>Мотивация</span><div class="bar"><i data-scale="s3#4+0.2:0.02,s3#4+0.8:1"></i></div><b data-count="s3#4+0.2|0|100|1.2|0">0</b></div>
+        </div>
+      </div>
+      <div class="abs" data-in="s3#2" data-sfx="tickroll"></div>
+    </div>
+
+    <!-- 3. Вопрос и сундук -->
+    <div class="abs" style="inset:0" data-in="s4-0.1" data-anim="fade">
+      <div class="rare" style="top:320px;color:#fff;font-size:62px" data-in="s4" data-anim="up" data-out="s6-0.1">СЕН ДА КОШУЛАСЫҢБЫ? 🎮</div>
+      <div class="chest" data-in="s4#2" data-anim="pop" data-buzz="s4#3~s5#4" data-out="s6-0.1">
+        <svg width="480" height="380" viewBox="0 0 480 380" style="overflow:visible">
+          <rect x="40" y="170" width="400" height="200" rx="24" fill="#8A4A1E" stroke="#12133F" stroke-width="10"/>
+          <rect x="40" y="170" width="400" height="40" fill="#FFC83D" stroke="#12133F" stroke-width="8"/>
+          <rect x="210" y="200" width="60" height="70" rx="10" fill="#FFC83D" stroke="#12133F" stroke-width="8"/>
+          <g data-rot="s4:0;s5#4:-38,0.6" style="transform-origin:40px 170px"><path d="M40 170 Q40 60 240 60 Q440 60 440 170 Z" fill="#A85A24" stroke="#12133F" stroke-width="10"/></g>
+        </svg>
+      </div>
+      <div class="abs" style="left:240px;top:520px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(255,230,140,.85),rgba(255,200,61,0) 65%)" data-in="s5#4" data-anim="fade" data-out="s6-0.1" data-sfx="boom"></div>
+      <div class="lvl" style="top:440px" data-in="s5#4+0.1" data-anim="pop" data-sfx="ding" data-out="s6-0.1"><small>1-ДЕҢГЭЭЛ</small><b><span>АКЫСЫЗ</span><br>сынамык сабактар</b></div>
+      <!-- монеты -->
+      <div class="coin" style="left:360px;top:900px" data-in="s5#4+0.1" data-anim="fly" data-fly="-200,400" data-spin="300" data-out="s6-0.1">K</div>
+      <div class="coin" style="left:520px;top:860px" data-in="s5#4+0.15" data-anim="fly" data-fly="0,400" data-spin="-300" data-out="s6-0.1">K</div>
+      <div class="coin" style="left:680px;top:900px" data-in="s5#4+0.2" data-anim="fly" data-fly="200,400" data-spin="300" data-out="s6-0.1">K</div>
+      <div class="coin" style="left:440px;top:780px" data-in="s5#4+0.25" data-anim="fly" data-fly="-100,450" data-spin="-300" data-out="s6-0.1">K</div>
+      <div class="coin" style="left:610px;top:770px" data-in="s5#4+0.3" data-anim="fly" data-fly="120,450" data-spin="300" data-out="s6-0.1">K</div>
+
+      <!-- 4. Телеграм и старт -->
+      <div class="rare" style="top:330px;color:#fff;font-size:60px" data-in="s6" data-anim="up">🎓 Сынамык сабактар</div>
+      <div class="tg" style="top:470px" data-in="s6#2" data-anim="pop" data-sfx="softpop"><div><svg width="70" height="70" viewBox="0 0 240 240"><circle cx="120" cy="120" r="120" fill="#fff"/><path d="M54 118 L176 70 C182 68 186 72 184 80 L164 172 C162 180 156 182 150 178 L118 154 L102 170 C100 172 98 172 96 170 L98 140 L158 86 L86 132 L56 124 C48 122 48 118 54 118 Z" fill="#2AABEE"/></svg>Telegram канал</div></div>
+      <div class="xp" style="top:640px" data-in="s6#4" data-anim="fade"><i data-scale="s6#4:0.02,s7#1:1"></i><span>ЖҮКТӨЛҮҮДӨ… 1-ДЕҢГЭЭЛ</span></div>
+      <div class="tg" style="top:760px" data-in="s7#2" data-anim="up"><div style="background:#fff;color:#14156A;font-size:46px">🔗 Шилтеме — профилде 👆</div></div>
+      <div class="start" style="top:960px" data-in="s7#3" data-anim="pop" data-punch="s7#4" data-sfx="ding" data-sfx-at="s7#4"><span>▶ START</span></div>
+      <div class="rare" style="top:1180px;font-size:40px;color:#fff;letter-spacing:2px" data-in="s7#5" data-anim="fade">@kainap.kg</div>
+    </div>
+  </section>
+
+  <div class="header" style="z-index:7">
+    <div class="brand"><img class="logo" src="../../assets/brand/kainap-logo.png" alt="">KAINAP</div>
+  </div>
+  <div class="cap"></div>
+</div>
+<script src="build/timings.js"></script>
+<script src="../../engine/engine.js"></script>
+</body>
+</html>

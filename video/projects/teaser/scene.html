@@ -23,6 +23,26 @@
   .neon { position: absolute; font-weight: 900; color: #F2FFF0; text-shadow: 0 0 6px #7CFF6B, 0 0 18px #39FF14, 0 0 44px #39FF14; white-space: nowrap; }
   .cd { position: absolute; left: 0; right: 0; text-align: center; font-weight: 900; color: #fff; line-height: 1; text-shadow: 0 0 40px rgba(255,200,61,.5); }
   .cap { top: 1610px; }
+  .machine { position: absolute; left: 40px; right: 40px; top: 300px; height: 640px; border-radius: 50px; background: linear-gradient(#2A2CB8, #14156A); border: 8px solid #FFC83D; box-shadow: 0 0 0 8px #14156A, 0 0 60px rgba(255,200,61,.5); }
+  .machine .title { position: absolute; left: 0; right: 0; top: 22px; text-align: center; font-weight: 900; font-size: 54px; color: #FFC83D; letter-spacing: 4px; text-shadow: 0 0 20px rgba(255,200,61,.6); }
+  .bulbs { position: absolute; left: 30px; right: 30px; top: 100px; height: 16px; display: flex; justify-content: space-between; }
+  .bulbs i { width: 16px; height: 16px; border-radius: 50%; background: #FFF3C4; box-shadow: 0 0 14px #FFC83D; }
+  .win { position: absolute; top: 140px; width: 290px; height: 440px; border-radius: 26px; background: #fff; overflow: hidden; border: 6px solid #12133F; box-shadow: inset 0 20px 30px rgba(0,0,0,.25), inset 0 -20px 30px rgba(0,0,0,.25); }
+  .strip { position: absolute; left: 0; right: 0; top: 0; }
+  .cell { height: 440px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; }
+  .cell .ic { font-size: 130px; line-height: 1; }
+  .cell b { font-weight: 900; font-size: 38px; color: #14156A; line-height: 1.1; }
+  .cell.win3 { background: #05081F; }
+  .cell.win3 b { color: #B6FFA8; text-shadow: 0 0 14px #39FF14; }
+  .unl { position: absolute; font-weight: 900; font-size: 30px; color: #fff; background: #1FA971; padding: 8px 16px; border-radius: 12px; transform: rotate(-8deg); box-shadow: 0 8px 20px rgba(0,0,0,.3); white-space: nowrap; }
+  .coin { position: absolute; width: 60px; height: 60px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #FFF4B0, #FFC83D 55%, #C98A00); border: 4px solid #8A5A00; display: grid; place-items: center; font-weight: 900; color: #8A5A00; font-size: 30px; }
+  .jack { position: absolute; left: 0; right: 0; text-align: center; font-weight: 900; color: #FFC83D; text-shadow: 0 0 30px rgba(255,200,61,.8), 0 8px 0 #12133F; }
+  .boss { position: absolute; left: 70px; right: 70px; height: 54px; border-radius: 27px; background: #12133F; border: 5px solid #fff; overflow: hidden; }
+  .boss .bar { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; background: linear-gradient(90deg, #39FF14, #FFC83D); transform-origin: 0 50%; }
+  .boss span { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 900; font-size: 30px; color: #fff; text-shadow: 0 2px 6px #000; }
+  .timer { position: absolute; left: 30px; right: 30px; text-align: center; font-family: 'DejaVu Sans Mono', monospace; font-weight: 700; color: #fff; background: #0A0B2A; border: 6px solid #E5484D; border-radius: 30px; padding: 22px 0; box-shadow: 0 0 50px rgba(229,72,77,.6); letter-spacing: 2px; }
+  .timer .ms { color: #E5484D; font-size: .6em; }
+
 </style>
 </head>
 <body data-smooth data-pops="off">
@@ -31,70 +51,51 @@
   <div class="blob a"></div><div class="blob b"></div><div class="blob c"></div>
 
   <section class="scene full" data-from="s1-0.3">
-    <!-- 1. Шёпот в темноте -->
-    <div class="dark" data-out="s2#0"></div>
+    <!-- 1. Шёпот -->
+    <div class="abs" style="inset:0;background:radial-gradient(ellipse at 50% 45%,#1A1C5A,#06071A 70%)" data-out="s2#0"></div>
     <div class="abs" style="left:240px;top:120px;width:600px;height:1300px;background:linear-gradient(rgba(255,230,180,.22),rgba(255,230,180,0));clip-path:polygon(42% 0,58% 0,100% 100%,0 100%)" data-out="s2#0"></div>
-    <div class="peep" data-peep="agai" style="left:200px;top:720px;width:680px" data-in="s1-0.25" data-anim="fade" data-out="s2#0+0.1"
-         data-expr="s1:Cheeky" data-talk="s1~s1$"></div>
+    <div class="peep" data-peep="agai" style="left:200px;top:720px;width:680px" data-in="s1-0.25" data-anim="fade" data-out="s2#0+0.1" data-expr="s1:Cheeky" data-talk="s1~s1$"></div>
     <div class="abs" style="left:640px;top:780px;font-size:110px" data-in="s1#0" data-anim="pop" data-out="s2#0">🤫</div>
 
-    <!-- 2. Взрыв новостей -->
+    <!-- 2. Слот-машина -->
     <div class="abs" style="inset:0;background:#fff" data-in="s2#0" data-anim="fade" data-out="s2#0+0.15" data-sfx="boom"></div>
-    <div class="abs" style="inset:0" data-in="s2#0" data-anim="fade" data-out="s4-0.1">
-      <div class="ray" style="transform:rotate(-30deg)" data-spin="8"></div><div class="ray" style="transform:rotate(30deg)" data-spin="8"></div>
-      <div class="ray" style="transform:rotate(90deg)" data-spin="8"></div><div class="ray" style="transform:rotate(150deg)" data-spin="8"></div>
-      <div class="ray" style="transform:rotate(210deg)" data-spin="8"></div><div class="ray" style="transform:rotate(270deg)" data-spin="8"></div>
-      <div class="huge" style="position:absolute;left:0;right:0;top:330px;text-align:center;font-size:120px" data-in="s2#1" data-anim="pop" data-punch="s2#1">ЧОҢ<br>ЖАҢЫЛЫК!</div>
-      <!-- подарок -->
-      <div class="gift" data-in="s3#3" data-anim="pop" data-buzz="s3#3~s3$" data-sfx="softpop">
-        <svg width="400" height="380" viewBox="0 0 400 380" style="overflow:visible">
-          <rect x="40" y="150" width="320" height="220" rx="20" fill="#3A3CF4" stroke="#12133F" stroke-width="8"/>
-          <rect x="20" y="100" width="360" height="70" rx="16" fill="#5B5DFF" stroke="#12133F" stroke-width="8"/>
-          <rect x="180" y="100" width="40" height="270" fill="#FFC83D" stroke="#12133F" stroke-width="6"/>
-          <path d="M200 100 C150 30 90 40 110 90 Z M200 100 C250 30 310 40 290 90 Z" fill="#FFC83D" stroke="#12133F" stroke-width="7"/>
-        </svg>
-        <div class="abs" style="left:0;right:0;top:200px;text-align:center;font-weight:900;font-size:110px;color:#fff">?</div>
+    <div class="abs" style="inset:0" data-in="s2#0" data-anim="fade" data-out="s6-0.1">
+      <div class="machine" data-in="s2#0" data-anim="pop" data-punch="s5#1">
+        <div class="title">🎰 KAINAP JACKPOT</div>
+        <div class="bulbs"><i data-beat="150"></i><i data-beat="157"></i><i data-beat="164"></i><i data-beat="171"></i><i data-beat="178"></i><i data-beat="185"></i><i data-beat="192"></i><i data-beat="199"></i><i data-beat="206"></i><i data-beat="213"></i><i data-beat="220"></i><i data-beat="227"></i><i data-beat="234"></i><i data-beat="241"></i></div>
+        <div class="win" style="left:22px"><div class="strip" data-move="s2:0,0;s3#2-1.4:0,-3960,1.4" data-sfx="tickroll" data-sfx-at="s3#2-1.3"><div class="cell"><div class="ic">📚</div></div><div class="cell"><div class="ic">🎁</div></div><div class="cell"><div class="ic">💎</div></div><div class="cell"><div class="ic">🔥</div></div><div class="cell"><div class="ic">🧪</div></div><div class="cell"><div class="ic">💸</div></div><div class="cell"><div class="ic">⭐</div></div><div class="cell"><div class="ic">📚</div></div><div class="cell"><div class="ic">🎁</div></div><div class="cell"><div class="ic">🎬</div><b>ЖАҢЫ<br>КОНТЕНТ</b></div></div></div>
+        <div class="win" style="left:337px"><div class="strip" data-move="s2:0,0;s4#2-1.4:0,-3960,1.4" data-sfx="tickroll" data-sfx-at="s4#2-1.3"><div class="cell"><div class="ic">📚</div></div><div class="cell"><div class="ic">🎁</div></div><div class="cell"><div class="ic">💎</div></div><div class="cell"><div class="ic">🔥</div></div><div class="cell"><div class="ic">🧪</div></div><div class="cell"><div class="ic">💸</div></div><div class="cell"><div class="ic">⭐</div></div><div class="cell"><div class="ic">📚</div></div><div class="cell"><div class="ic">🎁</div></div><div class="cell"><div class="ic">💸</div><b>АРЗАН-<br>ДАТУУЛАР</b></div></div></div>
+        <div class="win" style="left:652px"><div class="strip" data-move="s2:0,0;s5#1-1.0:0,-3960,1.4" data-sfx="tickroll" data-sfx-at="s5#1-0.9"><div class="cell"><div class="ic">📚</div></div><div class="cell"><div class="ic">🎁</div></div><div class="cell"><div class="ic">💎</div></div><div class="cell"><div class="ic">🔥</div></div><div class="cell"><div class="ic">🧪</div></div><div class="cell"><div class="ic">💸</div></div><div class="cell"><div class="ic">⭐</div></div><div class="cell"><div class="ic">📚</div></div><div class="cell"><div class="ic">🎁</div></div><div class="cell win3"><div class="ic">😎</div><b>«ӨТӨ БЕРЕТ<br>ДА»</b></div></div></div>
+        <div class="unl" style="left:40px;top:540px" data-in="s3#2" data-anim="pop" data-sfx="ding">✓ UNLOCKED</div>
+        <div class="unl" style="left:355px;top:540px" data-in="s4#2" data-anim="pop" data-sfx="ding">✓ UNLOCKED</div>
+        <div class="unl" style="left:640px;top:540px;background:#E5484D" data-in="s5#1+0.4" data-anim="pop">★ JACKPOT</div>
       </div>
-      <div class="peep" data-peep="aibek" style="left:-60px;top:1040px;width:480px" data-in="s2#2" data-anim="up" data-expr="s2:Awe,s3#3:Hectic"></div>
-      <div class="peep" data-peep="aiperi" style="left:640px;top:1060px;width:470px" data-face="left" data-in="s2#3" data-anim="up" data-expr="s2:Awe,s3#3:SmileLOL"></div>
+      <div class="jack" style="top:990px;font-size:130px" data-in="s5#1+0.45" data-anim="pop" data-buzz="s5#1+0.45~s5#4" data-sfx="boom">JACKPOT!</div>
+      <!-- монеты -->
+      <div class="coin" style="left:80px;top:1200px" data-in="s5#1+0.50" data-anim="fly" data-fly="-150,-900" data-spin="-200">K</div><div class="coin" style="left:172px;top:1290px" data-in="s5#1+0.55" data-anim="fly" data-fly="-120,-900" data-spin="200">K</div><div class="coin" style="left:264px;top:1380px" data-in="s5#1+0.60" data-anim="fly" data-fly="-90,-900" data-spin="-200">K</div><div class="coin" style="left:356px;top:1200px" data-in="s5#1+0.65" data-anim="fly" data-fly="-60,-900" data-spin="200">K</div><div class="coin" style="left:448px;top:1290px" data-in="s5#1+0.70" data-anim="fly" data-fly="-30,-900" data-spin="-200">K</div><div class="coin" style="left:540px;top:1380px" data-in="s5#1+0.75" data-anim="fly" data-fly="0,-900" data-spin="200">K</div><div class="coin" style="left:632px;top:1200px" data-in="s5#1+0.80" data-anim="fly" data-fly="30,-900" data-spin="-200">K</div><div class="coin" style="left:724px;top:1290px" data-in="s5#1+0.85" data-anim="fly" data-fly="60,-900" data-spin="200">K</div><div class="coin" style="left:816px;top:1380px" data-in="s5#1+0.90" data-anim="fly" data-fly="90,-900" data-spin="-200">K</div><div class="coin" style="left:908px;top:1200px" data-in="s5#1+0.95" data-anim="fly" data-fly="120,-900" data-spin="200">K</div><div class="coin" style="left:1000px;top:1290px" data-in="s5#1+1.00" data-anim="fly" data-fly="150,-900" data-spin="-200">K</div>
+      <div class="peep" data-peep="aibek" style="left:-60px;top:1100px;width:440px" data-in="s2#2" data-anim="up" data-expr="s2:Awe,s3#2:BigSmile,s4#2:Hectic,s5#1:SmileLOL"></div>
+      <div class="peep" data-peep="aiperi" style="left:680px;top:1110px;width:430px" data-face="left" data-in="s2#3" data-anim="up" data-expr="s2:Awe,s3#2:Cute,s4#2:SmileLOL,s5#1:Hectic"></div>
     </div>
 
-    <!-- 3. Три закрытые карточки -->
-    <div class="abs" style="inset:0" data-in="s4-0.1" data-anim="fade" data-out="s7-0.1">
-      <div class="card3" style="left:40px;top:430px" data-in="s4-0.1" data-anim="up">
-        <div class="num">1</div>
-        <div class="face"><div class="ic">💸</div><b>АРЗАН-<br>ДАТУУЛАР</b><i>жакында</i></div>
-        <div class="lock" data-out="s4#2" data-sfx="swoosh" data-sfx-at="s4#2">🔒</div>
-      </div>
-      <div class="card3" style="left:390px;top:430px" data-in="s4" data-anim="up">
-        <div class="num">2</div>
-        <div class="face"><div class="ic">🎬</div><b>ЖАҢЫ<br>КОНТЕНТ</b><i>химия · биология</i></div>
-        <div class="lock" data-out="s5#2" data-sfx="swoosh" data-sfx-at="s5#2">🔒</div>
-      </div>
-      <div class="card3" style="left:740px;top:430px" data-in="s4+0.1" data-anim="up" data-glow="s6#2~s7">
-        <div class="num">3</div>
-        <div class="face" style="background:#05081F"><div class="ic">✨</div><b style="color:#B6FFA8;text-shadow:0 0 18px #39FF14">ПАФОС<br>РУБРИКА</b><i>доскада</i></div>
-        <div class="lock" data-out="s6#2" data-sfx="ding" data-sfx-at="s6#2">🔒</div>
-      </div>
-      <!-- превью рубрики: светящаяся доска -->
-      <div class="neonbox" style="left:120px;top:930px;width:840px;height:420px" data-in="s6#2" data-anim="up"></div>
-      <div class="neon" style="left:180px;top:990px;font-size:76px" data-in="s6#2+0.2" data-write="s6#2+0.2|1.2">Өтө берет да. 😎</div>
-      <div class="peep" data-peep="agai" style="left:310px;top:1080px;width:460px" data-in="s6#2+0.1" data-anim="fade" data-expr="s6:Driven,s6#4:Cheeky"></div>
-      <div class="peep" data-peep="aibek" style="left:-80px;top:1180px;width:360px" data-in="s4#2" data-anim="up" data-expr="s4:BigSmile,s5:Awe,s6#2:Hectic"></div>
-      <div class="peep" data-peep="aiperi" style="left:800px;top:1190px;width:350px" data-face="left" data-in="s5#2" data-anim="up" data-expr="s5:Cute,s6#2:Awe"></div>
+    <!-- 3. Агай возвращается: «босс» -->
+    <div class="abs" style="inset:0" data-in="s6-0.1" data-anim="fade" data-out="s7-0.1">
+      <div class="abs" style="inset:0;background:radial-gradient(ellipse at 50% 55%,#4B4DFF,#14156A 70%)"></div>
+      <div class="jack" style="top:300px;font-size:72px;color:#fff" data-in="s6#3" data-anim="pop">⚡ BOSS RETURNS ⚡</div>
+      <div class="boss" style="top:420px" data-in="s6#3" data-anim="fade"><div class="bar" data-scale="s6#3:0.02,s6#5:1"></div><span>АГАЙ · LOADING…</span></div>
+      <div class="peep" data-peep="agai" style="left:150px;top:640px;width:780px" data-in="s6#4" data-anim="up" data-expr="s6:Driven,s6#5:Cheeky" data-sfx="swoosh"></div>
+      <div class="abs" style="left:110px;top:700px;font-size:90px" data-in="s6#5" data-anim="pop">🔥</div>
+      <div class="abs" style="left:880px;top:740px;font-size:90px" data-in="s6#5+0.1" data-anim="pop">⚡</div>
     </div>
 
-    <!-- 4. Отсчёт -->
+    <!-- 4. Таймер 24 часа -->
     <div class="abs" style="inset:0" data-in="s7-0.1" data-anim="fade">
-      <div class="cd" style="top:330px;font-size:64px;color:#FFC83D" data-in="s7" data-anim="up">⏳ АЗ КАЛДЫ</div>
-      <div class="cd" style="top:450px;font-size:300px" data-in="s7#2" data-anim="pop" data-count="s7#2|7|1|2.4|0" data-sfx="tickroll">7</div>
-      <div class="cd" style="top:780px;font-size:70px" data-in="s7#3" data-anim="up">КИЙИНКИ ЖУМАДА</div>
-      <div class="peep" data-peep="aibek" style="left:-60px;top:1040px;width:420px" data-in="s8" data-anim="up" data-expr="s8:BigSmile"></div>
-      <div class="peep" data-peep="agai" style="left:270px;top:960px;width:540px;z-index:2" data-in="s8" data-anim="up" data-expr="s8:Cheeky" data-talk="s8~s8$" data-sfx="swoosh"></div>
-      <div class="peep" data-peep="aiperi" style="left:700px;top:1050px;width:410px" data-face="left" data-in="s8+0.1" data-anim="up" data-expr="s8:SmileLOL"></div>
-      <div class="confetti" style="position:absolute;left:150px;top:300px;width:18px;height:30px;border-radius:4px;background:#FFC83D" data-in="s8" data-anim="fly" data-fly="0,-500" data-spin="200"></div>
-      <div class="confetti" style="position:absolute;left:880px;top:340px;width:18px;height:30px;border-radius:4px;background:#FF7AA8" data-in="s8+0.1" data-anim="fly" data-fly="0,-500" data-spin="-180"></div>
-      <div class="confetti" style="position:absolute;left:520px;top:900px;width:18px;height:30px;border-radius:4px;background:#7CFFB2" data-in="s8+0.2" data-anim="fly" data-fly="0,-600" data-spin="240"></div>
+      <div class="abs" style="inset:0;background:radial-gradient(ellipse at 50% 40%,#2A0A1A,#08081A 70%)"></div>
+      <div class="jack" style="top:300px;font-size:60px;color:#E5484D;text-shadow:0 0 24px rgba(229,72,77,.7)" data-in="s7" data-anim="up">⏳ ТАЙМЕР ИШТЕДИ</div>
+      <div class="timer" style="top:420px;font-size:136px" data-in="s7#0" data-anim="pop" data-buzz="s7#3~s7#6" id="clock">24:00:00<span class="ms">.00</span></div>
+      <div class="jack" style="top:680px;font-size:64px;color:#fff" data-in="s7#3" data-anim="up">КИЙИНКИ ЖУМАДА</div>
+      <div class="peep" data-peep="aibek" style="left:-60px;top:1060px;width:420px" data-in="s8" data-anim="up" data-expr="s8:BigSmile"></div>
+      <div class="peep" data-peep="agai" style="left:270px;top:980px;width:540px;z-index:2" data-in="s8" data-anim="up" data-expr="s8:Cheeky" data-talk="s8~s8$"></div>
+      <div class="peep" data-peep="aiperi" style="left:700px;top:1070px;width:410px" data-face="left" data-in="s8+0.1" data-anim="up" data-expr="s8:SmileLOL"></div>
       <div class="abs" style="left:0;right:0;top:1790px;display:flex;justify-content:center;gap:20px" data-in="s8#1" data-anim="up">
         <div class="tag y">🔔 Күтүп тургула</div><div class="tag">@kainap.kg</div>
       </div>
@@ -110,5 +111,19 @@
 <script src="../../engine/engine.js"></script>
 <script src="../../assets/peeps/cast.js"></script>
 <script src="../../engine/peeps.js"></script>
+<script>
+  // обратный таймер 24:00:00, идёт в реальном времени с сотыми
+  (function () {
+    const el = document.getElementById('clock'), t0 = window.AT('s7#0');
+    const prev = window.CHAR_UPDATE;
+    window.CHAR_UPDATE = (t) => {
+      if (prev) prev(t);
+      const left = Math.max(0, 86400 - Math.max(0, t - t0) * 37);   // ускорено ×37 для азарта
+      const h = Math.floor(left / 3600), m = Math.floor(left % 3600 / 60), s = Math.floor(left % 60), cs = Math.floor((left * 100) % 100);
+      const p = (n) => String(n).padStart(2, '0');
+      el.innerHTML = `${p(h)}:${p(m)}:${p(s)}<span class="ms">.${p(cs)}</span>`;
+    };
+  })();
+</script>
 </body>
 </html>

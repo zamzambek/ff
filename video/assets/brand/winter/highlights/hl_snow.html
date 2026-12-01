@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;overflow:hidden}
+#c{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 50%,#FFFFFF 0%,#EEF4FF 35%,#C9DBFF 70%,#A9C3FF 100%)}
+.ic{position:absolute;left:50%;top:50%;width:560px;height:560px;margin:-280px 0 0 -280px}
+</style></head><body><div id="c"></div>
+<script>
+const W=+new URLSearchParams(location.search).get('w')||1080, H=+new URLSearchParams(location.search).get('h')||1920, K=new URLSearchParams(location.search).get('k')||'info';
+const c=document.getElementById('c'); c.style.width=W+'px'; c.style.height=H+'px';
+const B='#3A3CF4', S='stroke="#3A3CF4" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" fill="none"';
+const snow=(d)=>`<path d="${d}" fill="#fff" style="filter:drop-shadow(0 6px 5px rgba(40,60,160,.25))"/>`;
+const ICONS={
+ info:`<circle cx="280" cy="280" r="190" ${S}/><circle cx="280" cy="190" r="22" fill="${B}"/><path d="M280 250 V390" ${S} stroke-width="34"/>
+   ${snow('M150 140 C150 100 210 80 250 92 C280 70 340 72 360 92 C400 84 430 110 420 140 C430 150 420 162 408 158 C404 180 386 182 382 164 C372 172 356 170 352 160 C342 178 322 180 318 164 C306 172 290 170 286 160 C276 176 256 176 252 162 C240 170 224 168 220 156 C208 168 190 166 188 154 C174 160 160 156 162 146 C150 150 146 146 150 140 Z')}`,
+ teach:`<rect x="140" y="110" width="320" height="220" rx="20" ${S}/><path d="M190 270 L260 200 L310 240 L400 160" ${S}/>
+   <circle cx="130" cy="380" r="44" fill="${B}"/><path d="M60 500 C60 430 200 430 200 500 Z" fill="${B}"/><path d="M180 420 L260 340" ${S}/>
+   <circle cx="330" cy="420" r="30" fill="${B}"/><path d="M280 500 C280 450 380 450 380 500 Z" fill="${B}"/><circle cx="440" cy="420" r="30" fill="${B}"/><path d="M390 500 C390 450 490 450 490 500 Z" fill="${B}"/>
+   ${snow('M132 116 C128 86 176 72 210 82 C240 62 300 64 320 84 C360 72 420 80 440 100 C470 96 478 120 466 130 C460 146 446 146 440 134 C434 152 416 154 410 138 C398 150 382 148 376 136 C366 154 344 154 340 138 C328 148 312 146 306 134 C296 152 274 152 270 136 C258 146 240 144 236 132 C226 150 204 150 200 136 C188 144 170 142 166 132 C154 146 132 140 132 128 Z')}`,
+ prog:`<rect x="140" y="90" width="280" height="390" rx="28" ${S}/><rect x="220" y="60" width="120" height="60" rx="14" fill="${B}"/>
+   <path d="M190 200 l22 22 l38 -42 M190 290 l22 22 l38 -42 M190 380 l22 22 l38 -42" ${S} stroke-width="18"/>
+   <path d="M290 205 H370 M290 295 H370 M290 385 H370" ${S} stroke-width="18"/>
+   ${snow('M200 70 C196 40 240 30 270 40 C296 24 340 30 356 46 C386 40 400 60 390 76 C392 90 378 92 372 82 C366 100 348 102 344 86 C332 98 316 96 312 84 C300 100 280 100 276 86 C264 96 246 94 242 84 C230 96 210 94 208 82 C198 86 196 78 200 70 Z')}`,
+ mail:`<rect x="90" y="190" width="330" height="230" rx="20" ${S}/><path d="M90 210 L255 330 L420 210" ${S}/>
+   <path d="M330 170 L480 90 L440 250 L400 200 Z" fill="${B}"/><path d="M400 200 L480 90" stroke="#fff" stroke-width="8"/>
+   ${snow('M84 196 C80 168 126 156 160 164 C190 146 246 148 266 166 C300 154 350 158 370 176 C402 172 430 184 426 204 C430 218 416 222 408 212 C402 230 382 232 378 216 C366 228 348 226 344 214 C332 232 310 232 306 216 C294 228 276 226 272 214 C260 232 238 232 234 216 C222 228 204 226 200 214 C188 230 166 230 162 216 C150 226 132 224 128 214 C116 228 92 222 92 210 C82 212 80 204 84 196 Z')}`,
+ result:`<rect x="110" y="330" width="70" height="150" rx="12" fill="${B}"/><rect x="220" y="260" width="70" height="220" rx="12" fill="${B}"/><rect x="330" y="190" width="70" height="290" rx="12" fill="${B}"/>
+   <path d="M100 260 L230 160 L300 200 L440 90" ${S}/><path d="M380 86 H446 V152" ${S}/><path d="M90 500 H470" ${S} stroke-width="16"/>
+   ${snow('M104 334 C100 312 130 306 146 312 C160 302 186 306 186 324 C192 334 184 342 176 338 C172 352 158 352 156 340 C146 348 130 346 126 338 C112 346 100 342 104 334 Z')}
+   ${snow('M214 264 C210 242 240 236 256 242 C270 232 296 236 296 254 C302 264 294 272 286 268 C282 282 268 282 266 270 C256 278 240 276 236 268 C222 276 210 272 214 264 Z')}
+   ${snow('M324 194 C320 172 350 166 366 172 C380 162 406 166 406 184 C412 194 404 202 396 198 C392 212 378 212 376 200 C366 208 350 206 346 198 C332 206 320 202 324 194 Z')}`
+};
+const flake=(x,y,s,r)=>`<g transform="translate(${x} ${y}) scale(${s}) rotate(${r})" stroke="#8DB0FF" stroke-width="6" stroke-linecap="round" fill="none"><path d="M0 -40 V40 M-35 -20 L35 20 M-35 20 L35 -20 M0 -40 l-10 -10 M0 -40 l10 -10 M0 40 l-10 10 M0 40 l10 10"/></g>`;
+const cx=W/2, cy=H/2;
+let fl=''; [[-330,-330,.8,0],[320,-300,.6,15],[-360,300,.5,30],[340,330,.55,0],[0,-430,.4,10],[420,0,.4,0],[-430,20,.4,20]].forEach(([x,y,s,r])=>fl+=flake(cx+x,cy+y,s,r));
+let dots=''; for(let i=0;i<26;i++){const a=i*2.4, rr=380+((i*97)%260); dots+=`<circle cx="${cx+Math.cos(a)*rr}" cy="${cy+Math.sin(a)*rr*(H/W)}" r="${4+(i%4)*2}" fill="#fff" opacity=".9"/>`;}
+c.innerHTML=`<svg style="position:absolute;inset:0" width="${W}" height="${H}">${fl}${dots}
+ <circle cx="${cx}" cy="${cy}" r="400" fill="rgba(255,255,255,.55)"/><circle cx="${cx}" cy="${cy}" r="400" fill="none" stroke="#fff" stroke-width="10"/></svg>
+ <svg style="position:absolute;inset:0" width="${W}" height="${H}">${(()=>{let s="";for(let i=0;i<22;i++){const a=i*2.7,r=110+((i*53)%270);const x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r;s+=`<circle cx="${x}" cy="${y}" r="${5+(i%3)*3}" fill="#9DB8FF" opacity=".55"/>`;}return s})()}</svg>
+ <svg class="ic" viewBox="0 0 560 560" style="overflow:visible">${ICONS[K]}</svg>`;
+</script></body></html>

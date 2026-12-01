@@ -1,7 +1,7 @@
 <!doctype html><html><head><meta charset="utf-8"><style>
 html,body{margin:0;width:1080px;height:1080px;overflow:hidden}
 #c{position:relative;width:1080px;height:1080px;overflow:hidden}
-.logo{position:absolute;left:178px;top:330px;width:724px}
+.logo{position:absolute;left:var(--lx,178px);top:var(--ly,330px);width:var(--lw,724px)}
 </style></head><body><div id="c"></div>
 <script>
 const v=new URLSearchParams(location.search).get('v')||'winter';
@@ -9,18 +9,28 @@ const c=document.getElementById('c');
 const flake=(x,y,s,r,o)=>`<g transform="translate(${x} ${y}) scale(${s}) rotate(${r})" stroke="#FFFFFF" stroke-opacity="${o}" stroke-width="7" stroke-linecap="round" fill="none"><path d="M0 -40 V40 M-35 -20 L35 20 M-35 20 L35 -20 M0 -40 l-10 -10 M0 -40 l10 -10 M0 40 l-10 10 M0 40 l10 10"/></g>`;
 const snow=(d)=>`<path d="${d}" fill="#FFFFFF" stroke="#C9DBFF" stroke-width="4" style="filter:drop-shadow(0 8px 6px rgba(10,10,80,.45))"/>`;
 // шапки посчитаны под логотип: left 178, top 330, width 724 (масштаб 724/478 = 1.515)
-const k=724/478, X=(x)=>178+x*k, Y=(y)=>330+y*k;
+const big=(v==='winter2'||v==='santa'); const LW=big?800:724, LX=(1080-LW)/2, LY=big?(1080-301*LW/478)/2+10:330; const k=LW/478, X=(x)=>LX+x*k, Y=(y)=>LY+y*k;
+c.style.setProperty('--lx',LX+'px');c.style.setProperty('--ly',LY+'px');c.style.setProperty('--lw',LW+'px');
 const cap=(x0,x1,y)=>{const x=X(x0),w=X(x1)-X(x0),yy=Y(y);const n=Math.max(3,Math.round(w/55));
  let d=`M${x-10} ${yy+8} C${x-12} ${yy-26} ${x+w*0.2} ${yy-34} ${x+w*0.35} ${yy-24} C${x+w*0.5} ${yy-40} ${x+w*0.8} ${yy-34} ${x+w+10} ${yy+2} C${x+w+20} ${yy+16} ${x+w+8} ${yy+26} ${x+w} ${yy+22}`;
  for(let i=n;i>0;i--){const cx=x+w*(i-0.5)/n,dep=(i%2?32:18);d+=` C${cx+12} ${yy+dep} ${cx-12} ${yy+dep} ${cx-16} ${yy+16}`;}
  return snow(d+` C${x} ${yy+24} ${x-14} ${yy+20} ${x-10} ${yy+8} Z`);};
 let bg='',fx='',over='',logo='../kainap-logo-white.png';
-if(v==='winter'){
+if(v==='winter'||v==='winter2'||v==='santa'){
  bg='radial-gradient(circle at 50% 45%,#5C5EFF 0%,#3A3CF4 45%,#2526B8 80%,#1A1B8F 100%)';
  [[230,200,.9,0,.55],[860,220,.7,15,.5],[170,860,.55,30,.45],[900,840,.6,0,.45],[540,150,.45,10,.4],[960,540,.4,0,.4],[110,540,.4,20,.4]].forEach(a=>fx+=flake(...a));
  for(let i=0;i<26;i++){const a=i*2.4,r=380+((i*97)%170);fx+=`<circle cx="${540+Math.cos(a)*r}" cy="${540+Math.sin(a)*r}" r="${5+(i%4)*2}" fill="#fff" opacity=".7"/>`;}
- over=cap(160,236,15)+cap(268,470,15)+`<g>${snow(`M${X(48)} ${Y(22)} C${X(46)} ${Y(4)} ${X(66)} ${Y(-4)} ${X(78)} ${Y(4)} C${X(90)} ${Y(-2)} ${X(104)} ${Y(8)} ${X(100)} ${Y(24)} C${X(96)} ${Y(34)} ${X(84)} ${Y(32)} ${X(80)} ${Y(26)} C${X(70)} ${Y(36)} ${X(56)} ${Y(34)} ${X(48)} ${Y(22)} Z`)}</g>`;
- fx+=`<path d="M0 900 C150 850 290 885 400 868 C520 846 640 885 760 860 C880 835 990 865 1080 850 V1080 H0 Z" fill="#FFFFFF" opacity=".95"/><path d="M0 945 C180 910 320 940 470 920 C620 900 760 935 900 912 C980 900 1040 908 1080 906 V1080 H0 Z" fill="#DCE6FF"/>`;
+ over=cap(160,236,15)+(v==='santa'?'':cap(268,470,15))+`<g>${snow(`M${X(48)} ${Y(22)} C${X(46)} ${Y(4)} ${X(66)} ${Y(-4)} ${X(78)} ${Y(4)} C${X(90)} ${Y(-2)} ${X(104)} ${Y(8)} ${X(100)} ${Y(24)} C${X(96)} ${Y(34)} ${X(84)} ${Y(32)} ${X(80)} ${Y(26)} C${X(70)} ${Y(36)} ${X(56)} ${Y(34)} ${X(48)} ${Y(22)} Z`)}</g>`;
+ if(v==='winter')fx+=`<path d="M0 900 C150 850 290 885 400 868 C520 846 640 885 760 860 C880 835 990 865 1080 850 V1080 H0 Z" fill="#FFFFFF" opacity=".95"/><path d="M0 945 C180 910 320 940 470 920 C620 900 760 935 900 912 C980 900 1040 908 1080 906 V1080 H0 Z" fill="#DCE6FF"/>`;
+}
+if(v==='santa'){
+ // шапка Санты на P: красный колпак набекрень, белая опушка, помпон
+ const x0=X(262), x1=X(478), y=Y(18), w=x1-x0;
+ over+=`<g style="filter:drop-shadow(0 10px 8px rgba(10,10,80,.45))">
+  <path d="M${x0+w*0.05} ${y+4} C${x0+w*0.1} ${y-140} ${x0+w*0.55} ${y-190} ${x0+w*0.98} ${y-120} C${x0+w*1.08} ${y-100} ${x0+w*1.1} ${y-60} ${x0+w*1.02} ${y-30} C${x0+w*0.9} ${y-80} ${x0+w*0.75} ${y-70} ${x0+w*0.98} ${y+4} Z" fill="#E5242F"/>
+  <path d="M${x0+w*0.3} ${y-120} C${x0+w*0.5} ${y-160} ${x0+w*0.7} ${y-160} ${x0+w*0.85} ${y-130}" stroke="#FF5A63" stroke-width="10" fill="none" stroke-linecap="round" opacity=".7"/>
+  <rect x="${x0-14}" y="${y-22}" width="${w+28}" height="62" rx="31" fill="#FFFFFF" stroke="#DCE6FF" stroke-width="4"/>
+  <circle cx="${x0+w*1.04}" cy="${y-20}" r="40" fill="#FFFFFF" stroke="#DCE6FF" stroke-width="4"/></g>`;
 }
 if(v==='clean'){
  bg='radial-gradient(circle at 50% 42%,#5C5EFF 0%,#3A3CF4 50%,#2526B8 100%)';

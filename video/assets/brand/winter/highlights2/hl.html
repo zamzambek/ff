@@ -1,0 +1,38 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;overflow:hidden}
+#c{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 50%,#5C5EFF 0%,#3A3CF4 40%,#2526B8 80%,#1A1B8F 100%)}
+.ic{position:absolute;left:50%;top:50%;width:640px;height:640px;margin:-320px 0 0 -320px;overflow:visible}
+</style></head><body><div id="c"></div>
+<script>
+const q=new URLSearchParams(location.search), W=+q.get('w')||1080, H=+q.get('h')||1920, K=q.get('k')||'info';
+const c=document.getElementById('c'); c.style.width=W+'px'; c.style.height=H+'px';
+const WH='#FFFFFF', BL='#3A3CF4';
+const snow=(d)=>`<path d="${d}" fill="#FFFFFF" stroke="#C9DBFF" stroke-width="4" style="filter:drop-shadow(0 8px 6px rgba(10,10,80,.45))"/>`;
+const cap=(x,y,w)=>{ // снежная шапка шириной w с верхним краем y
+  const n=Math.max(3,Math.round(w/60)); let d=`M${x-12} ${y+10} C${x-14} ${y-26} ${x+w*0.2} ${y-34} ${x+w*0.35} ${y-24} C${x+w*0.5} ${y-40} ${x+w*0.8} ${y-34} ${x+w+12} ${y+2} C${x+w+22} ${y+16} ${x+w+10} ${y+26} ${x+w} ${y+22}`;
+  for(let i=n;i>0;i--){const cx=x+w*(i-0.5)/n, dep=(i%2?34:20); d+=` C${cx+14} ${y+dep} ${cx-14} ${y+dep} ${cx-18} ${y+18}`;}
+  return snow(d+` C${x} ${y+26} ${x-16} ${y+22} ${x-12} ${y+10} Z`);
+};
+const I={
+ info:`<circle cx="320" cy="330" r="250" fill="${WH}"/><circle cx="320" cy="210" r="38" fill="${BL}"/><rect x="286" y="275" width="68" height="190" rx="30" fill="${BL}"/>${cap(160,92,320)}`,
+ teach:`<rect x="150" y="70" width="440" height="300" rx="30" fill="${WH}"/><path d="M220 300 L320 210 L390 260 L510 150" stroke="${BL}" stroke-width="34" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+   <circle cx="120" cy="410" r="66" fill="${WH}"/><path d="M20 600 C20 470 220 470 220 600 Z" fill="${WH}"/><path d="M190 470 L270 380" stroke="${WH}" stroke-width="30" stroke-linecap="round"/>
+   <circle cx="400" cy="480" r="44" fill="${WH}"/><path d="M330 600 C330 520 470 520 470 600 Z" fill="${WH}"/><circle cx="540" cy="480" r="44" fill="${WH}"/><path d="M470 600 C470 520 610 520 610 600 Z" fill="${WH}"/>${cap(150,70,440)}`,
+ prog:`<rect x="140" y="80" width="360" height="500" rx="40" fill="${WH}"/><rect x="240" y="40" width="160" height="80" rx="22" fill="${WH}" stroke="${BL}" stroke-width="16"/>
+   <path d="M200 230 l34 34 l56 -62 M200 350 l34 34 l56 -62 M200 470 l34 34 l56 -62" stroke="${BL}" stroke-width="28" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M330 245 H440 M330 365 H440 M330 485 H440" stroke="${BL}" stroke-width="28" stroke-linecap="round"/>${cap(230,40,180)}`,
+ mail:`<rect x="60" y="200" width="440" height="320" rx="34" fill="${WH}"/><path d="M80 230 L280 380 L480 230" stroke="${BL}" stroke-width="30" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M400 150 L620 40 L560 290 L500 220 Z" fill="${WH}"/><path d="M500 220 L620 40" stroke="${BL}" stroke-width="14"/>${cap(60,200,440)}`,
+ result:`<rect x="70" y="370" width="120" height="220" rx="20" fill="${WH}"/><rect x="250" y="270" width="120" height="320" rx="20" fill="${WH}"/><rect x="430" y="170" width="120" height="420" rx="20" fill="${WH}"/>
+   <path d="M60 300 L230 160 L330 220 L540 50" stroke="${WH}" stroke-width="36" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M450 40 H560 V150" stroke="${WH}" stroke-width="36" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+   ${cap(70,370,120)}${cap(250,270,120)}${cap(430,170,120)}`
+};
+const cx=W/2, cy=H/2;
+let fx='';
+const flake=(x,y,s,r)=>`<g transform="translate(${x} ${y}) scale(${s}) rotate(${r})" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="7" stroke-linecap="round" fill="none"><path d="M0 -40 V40 M-35 -20 L35 20 M-35 20 L35 -20 M0 -40 l-10 -10 M0 -40 l10 -10 M0 40 l-10 10 M0 40 l10 10"/></g>`;
+[[-400,-380,.8,0],[390,-360,.6,15],[-420,360,.55,30],[400,380,.6,0],[0,-470,.45,10],[470,0,.45,0],[-470,40,.45,20]].forEach(([x,y,s,r])=>fx+=flake(cx+x,cy+y,s,r));
+for(let i=0;i<30;i++){const a=i*2.4, rr=360+((i*97)%300); fx+=`<circle cx="${cx+Math.cos(a)*rr}" cy="${cy+Math.sin(a)*rr*(H/W)}" r="${5+(i%4)*2}" fill="#fff" opacity=".75"/>`;}
+c.innerHTML=`<svg style="position:absolute;inset:0" width="${W}" height="${H}">${fx}
+  <circle cx="${cx}" cy="${cy}" r="470" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="10"/></svg>
+  <svg class="ic" viewBox="0 0 640 640">${I[K]}</svg>`;
+</script></body></html>

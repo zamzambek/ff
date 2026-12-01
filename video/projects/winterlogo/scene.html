@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ky">
+<head>
+<meta charset="utf-8">
+<title>KAINAP — кыш келди</title>
+<link rel="stylesheet" href="../../engine/style.css">
+<style>
+  #stage { background: #FFFFFF; }
+  .abs { position: absolute; }
+  .scene.full { top: 0; height: 1920px; display: block; }
+  .icy { position: absolute; inset: 0; background: radial-gradient(circle at 50% 46%, #FFFFFF 0%, #EEF4FF 35%, #C9DBFF 72%, #A9C3FF 100%); }
+  .logo { position: absolute; left: 158px; top: 719px; width: 765px; }
+  .cap { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+  .flakes { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .ttl { position: absolute; left: 0; right: 0; text-align: center; }
+  .cap-box, .cap { }
+  .capx { display: none; }
+</style>
+</head>
+<body data-pops="off" data-smooth>
+<div id="stage">
+  <section class="scene full" data-from="s1">
+    <div class="icy" data-in="s1+1.2" data-anim="fade" style="--d:1"></div>
+    <div class="flakes" id="fl"></div>
+    <!-- сугроб -->
+    <svg class="abs" style="left:0;top:0" width="1080" height="1920" data-in="s1+3.2" data-anim="up">
+      <path d="M0 1560 C150 1500 290 1540 400 1520 C520 1496 640 1540 760 1510 C880 1482 990 1520 1080 1500 V1920 H0 Z" fill="#FFFFFF"/>
+      <path d="M0 1610 C180 1570 320 1605 470 1582 C620 1560 760 1600 900 1575 C980 1562 1040 1572 1080 1570 V1920 H0 Z" fill="#E3ECFF"/>
+    </svg>
+    <img class="logo" src="../../assets/brand/kainap-logo.png" alt="" data-in="s1" data-anim="pop" data-buzz="s1+4.1~s1+4.35">
+    <!-- шапки: падают сверху -->
+    <svg class="cap" data-in="s1+3.4" data-anim="fade" data-move="s1:0,-1100;s1+3.4:0,0,0.75" data-sfx="softpop" data-sfx-at="s1+4.1" style="filter:drop-shadow(0 6px 6px rgba(40,60,160,.22))">
+      <path transform="translate(0 420)" d="M406 330 C404 304 430 296 452 300 C470 286 500 290 512 302 C528 296 548 306 544 330 C548 342 540 350 530 346 C526 366 512 368 508 350 C496 356 486 352 482 344 C474 360 458 362 452 346 C440 352 428 350 424 340 C414 346 404 342 406 330 Z" fill="#fff"/>
+    </svg>
+    <svg class="cap" data-in="s1+3.6" data-anim="fade" data-move="s1:0,-1100;s1+3.6:0,0,0.75" data-sfx="softpop" data-sfx-at="s1+4.3" style="filter:drop-shadow(0 6px 6px rgba(40,60,160,.22))">
+      <path transform="translate(0 420)" d="M578 330 C572 300 606 288 632 296 C656 278 700 280 718 296 C744 282 790 286 806 302 C834 296 870 304 878 322 C900 320 912 336 906 350 C902 360 890 362 884 356 C880 384 862 388 856 362 C846 370 832 368 826 356 C818 380 800 384 794 360 C780 368 764 364 758 352 C748 372 728 374 722 350 C710 358 694 354 690 344 C680 360 660 362 654 346 C642 354 626 350 622 340 C612 356 590 356 588 342 C578 344 574 338 578 330 Z" fill="#fff"/>
+    </svg>
+    <svg class="cap" data-in="s1+3.2" data-anim="fade" data-move="s1:0,-1100;s1+3.2:0,0,0.75" data-sfx="softpop" data-sfx-at="s1+3.9" style="filter:drop-shadow(0 6px 6px rgba(40,60,160,.22))">
+      <path transform="translate(0 420)" d="M240 318 C238 300 258 292 270 298 C282 290 300 296 300 312 C306 320 300 330 290 328 C286 342 274 342 272 330 C262 336 248 334 246 326 C238 328 236 322 240 318 Z" fill="#fff"/>
+    </svg>
+    <!-- блёстки -->
+    <svg class="abs" style="left:0;top:0" width="1080" height="1920">
+      <path d="M880 840 l6 18 l18 6 l-18 6 l-6 18 l-6 -18 l-18 -6 l18 -6 Z" fill="#fff" data-in="s1+4.6" data-anim="pop" data-beat="60" data-sfx="ding"/>
+      <path d="M200 1060 l5 14 l14 5 l-14 5 l-5 14 l-5 -14 l-14 -5 l14 -5 Z" fill="#fff" data-in="s1+4.8" data-anim="pop" data-beat="70"/>
+      <path d="M720 1180 l5 14 l14 5 l-14 5 l-5 14 l-5 -14 l-14 -5 l14 -5 Z" fill="#9DB8FF" data-in="s1+5.0" data-anim="pop" data-beat="65"/>
+    </svg>
+    <!-- надписи -->
+    <div class="ttl" style="top:330px;font-weight:900;font-size:110px;color:#3A3CF4;letter-spacing:10px" data-in="s1+5.4" data-anim="up">KAINAP</div>
+    <div class="ttl" style="top:1290px;font-family:'Lora',serif;font-style:italic;font-weight:700;font-size:96px;color:#14156A" data-in="s1+6.0" data-anim="up" data-sfx="swoosh">Кыш келди ❄️</div>
+    <div class="ttl" style="top:1690px;font-weight:900;font-size:44px;color:#14156A" data-in="s1+6.8" data-anim="fade">@kainap.kg</div>
+  </section>
+  <div class="cap capx"></div>
+</div>
+<script src="build/timings.js"></script>
+<script src="../../engine/engine.js"></script>
+<script>
+  // снегопад: усиливается с 0.8 с, детерминированно по времени
+  (function () {
+    const box = document.getElementById('fl'), N = 140, fl = [];
+    const rnd = (i, k) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };
+    for (let i = 0; i < N; i++) {
+      const d = document.createElement('div'), s = 6 + rnd(i, 1) * 16;
+      d.style.cssText = `position:absolute;left:0;top:0;width:${s}px;height:${s}px;border-radius:50%;background:${rnd(i,6) > .55 ? '#FFFFFF' : '#9DB8FF'};box-shadow:0 0 6px rgba(120,150,255,.5)`;
+      box.appendChild(d);
+      fl.push({ d, x: rnd(i, 2) * 1080, sp: 90 + rnd(i, 3) * 160, ph: rnd(i, 4), sw: 20 + rnd(i, 5) * 40, start: 0.8 + rnd(i, 7) * 2.5 });
+    }
+    const prev = window.CHAR_UPDATE;
+    window.CHAR_UPDATE = (t) => {
+      if (prev) prev(t);
+      for (const f of fl) {
+        if (t < f.start) { f.d.style.opacity = 0; continue; }
+        const y = ((t - f.start) * f.sp + f.ph * 1920) % 2000 - 60;
+        f.d.style.opacity = Math.min(1, (t - f.start) * 2) * 0.9;
+        f.d.style.transform = `translate(${f.x + Math.sin(t * 1.3 + f.ph * 9) * f.sw}px, ${y}px)`;
+      }
+    };
+  })();
+</script>
+</body>
+</html>

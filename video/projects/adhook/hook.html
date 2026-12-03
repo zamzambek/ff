@@ -1,0 +1,61 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../engine/style.css">
+<style>
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;font-family:'Nunito',sans-serif;background:#000!important}
+#stage{display:none}
+svg{position:absolute;overflow:visible}
+.neon{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.gw{filter:drop-shadow(0 0 5px var(--c)) drop-shadow(0 0 16px var(--c))}
+.lab{position:absolute;font-weight:900;color:#fff;white-space:nowrap;opacity:0;text-align:center;transform:translateX(-50%)}
+.lab em{font-style:normal}
+</style></head><body>
+<svg id="ecg" width="1920" height="1080" style="left:0;top:0"><path id="ep" class="neon gw" style="--c:#8CFF5A" stroke="#8CFF5A" stroke-width="5"/><circle id="eh" r="9" fill="#fff" class="gw" style="--c:#8CFF5A"/></svg>
+<svg id="ul" width="1920" height="1080" style="left:0;top:0"><path id="up" class="neon gw" style="--c:#8CFF5A" stroke="#C9FFB0" stroke-width="6"/><g id="sp"></g></svg>
+<svg id="st" width="300" height="400" viewBox="0 0 300 400" style="left:120px;top:250px" class="gw">
+  <g style="--c:#9EA0FF" stroke="#fff" stroke-width="9" class="neon">
+  <path class="d" d="M90 34 C70 34 62 52 62 80 L62 170 C62 232 100 262 150 262 C200 262 238 232 238 170 L238 80 C238 52 230 34 210 34"/>
+  <path class="d" d="M150 262 C150 336 192 376 228 356"/>
+  <circle class="d" cx="254" cy="334" r="32"/><circle class="d" cx="254" cy="334" r="12"/>
+  <circle class="d" cx="90" cy="34" r="9"/><circle class="d" cx="210" cy="34" r="9"/></g></svg>
+<div class="lab" id="l1" style="left:270px;top:672px;font-size:44px;letter-spacing:6px">ВРАЧ</div>
+<svg id="ht" width="320" height="300" viewBox="0 0 300 280" style="left:1490px;top:270px" class="gw">
+  <g id="hg" style="--c:#FF4D6D;transform-origin:150px 150px">
+  <path class="d neon" stroke="#FF6F8A" stroke-width="9" d="M150 250 C40 170 20 110 50 70 C80 30 135 40 150 85 C165 40 220 30 250 70 C280 110 260 170 150 250 Z"/>
+  <path class="d neon" stroke="#fff" stroke-width="7" d="M62 150 L110 150 L124 114 L144 192 L164 98 L180 150 L238 150"/></g></svg>
+<div class="lab" id="l2" style="left:1650px;top:620px;font-size:40px">балаңыздын<br><em style="color:#FF6F8A;font-size:54px">кыялы</em></div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=x=>Math.min(1,Math.max(0,x)),eo=x=>1-Math.pow(1-cl(x),3),eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+// ЭКГ по всей ширине, пики по бокам от человека
+const Y=330;function beat(x){return `L${x} ${Y} L${x+18} ${Y-16} L${x+34} ${Y} L${x+52} ${Y} L${x+66} ${Y+40} L${x+86} ${Y-150} L${x+106} ${Y+70} L${x+122} ${Y} L${x+150} ${Y} L${x+178} ${Y-26} L${x+206} ${Y}`;}
+const ed=`M-20 ${Y} ${beat(170)} L560 ${Y} L1380 ${Y} ${beat(1470)} L1940 ${Y}`;
+const ep=$('ep');ep.setAttribute('d',ed);const EL=ep.getTotalLength();
+// подчёркивание надписи на лайтборде
+const U0=520,U1=1325,UY=764;const up=$('up');up.setAttribute('d',`M${U0} ${UY} C${U0+250} ${UY+14} ${U1-250} ${UY+10} ${U1} ${UY-4}`);const UL=up.getTotalLength();
+const sp=$('sp');const SP=[[U0-20,UY-30,0],[U1+16,UY-40,0.2],[U1-60,UY-150,0.35],[U0+40,UY-160,0.5]];
+SP.forEach(()=>{const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d','M0 -22 L5 -5 L22 0 L5 5 L0 22 L-5 5 L-22 0 L-5 -5 Z');p.setAttribute('fill','#E8FFD8');p.setAttribute('class','gw');p.style.setProperty('--c','#8CFF5A');sp.appendChild(p);});
+const D=[...document.querySelectorAll('.d')];D.forEach(p=>{const L=p.getTotalLength();p.dataset.L=L;p.style.strokeDasharray=L;p.style.strokeDashoffset=L;});
+function draw(sel,a,dur,stag){[...document.querySelectorAll(sel+' .d')].forEach((p,i)=>{const u=eio((t_-a-i*stag)/dur);p.style.strokeDashoffset=p.dataset.L*(1-u);});}
+let t_=0;const OUT=6.55;
+window.renderAt=t=>{t_=t;const o=1-eo((t-OUT)/0.5);
+  // ЭКГ: бегущая голова, хвост гаснет
+  const hp=eio((t-0.05)/1.55)*EL;const tail=520;
+  const vis=Math.max(0,hp-tail);
+  ep.style.strokeDasharray=`0 ${vis} ${hp-vis} ${EL}`;
+  ep.style.opacity=t<1.6?1:1-eo((t-1.6)/0.4);
+  const pt=ep.getPointAtLength(Math.min(hp,EL-1));$('eh').setAttribute('cx',pt.x);$('eh').setAttribute('cy',pt.y);
+  $('eh').style.opacity=(t>0.05&&t<1.62)?1:0;
+  // подчёркивание
+  const uu=eio((t-2.72)/0.6);up.style.strokeDasharray=UL;up.style.strokeDashoffset=UL*(1-uu);$('ul').style.opacity=o;
+  [...sp.children].forEach((p,i)=>{const s=SP[i];const k=(t-3.0-s[2])/0.7;const sc=k>0&&k<1?Math.sin(Math.PI*k):0;
+    p.setAttribute('transform',`translate(${s[0]} ${s[1]}) scale(${sc}) rotate(${k*90})`);});
+  // стетоскоп
+  draw('#st',3.9,0.8,0.12);$('st').style.opacity=o;
+  const l1=eo((t-4.15)/0.4);$('l1').style.opacity=Math.min(l1,o);$('l1').style.transform=`translate(-50%,${(1-l1)*20}px)`;
+  // сердце
+  draw('#ht',4.55,0.75,0.25);$('ht').style.opacity=o;
+  const bt=t>5.3?((t-5.3)%0.85)/0.85:1;const pulse=1+0.08*Math.exp(-bt*9)*(bt<1?1:0);$('hg').style.transform=`scale(${pulse})`;
+  const l2=eo((t-4.95)/0.45);$('l2').style.opacity=Math.min(l2,o);$('l2').style.transform=`translate(-50%,${(1-l2)*20}px)`;
+};
+</script></body></html>

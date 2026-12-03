@@ -1,0 +1,64 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../engine/style.css">
+<style>
+html,body{margin:0;width:1920px;height:1080px;background:#000!important;overflow:hidden;font-family:'Nunito',sans-serif}
+#stage{display:none}
+#col{position:absolute;left:1470px;top:240px;width:420px}
+.glow{filter:drop-shadow(0 0 6px rgba(37,211,102,.9)) drop-shadow(0 0 18px rgba(37,211,102,.55))}
+#icon{position:absolute;left:0;top:0;width:120px;height:120px;overflow:visible}
+.ring{position:absolute;left:60px;top:60px;width:120px;height:120px;margin:-60px 0 0 -60px;border:2px solid #25D366;border-radius:50%;opacity:0}
+#h1{position:absolute;left:146px;top:14px;font-weight:900;font-size:50px;color:#fff;line-height:1;white-space:nowrap}
+#h2{position:absolute;left:148px;top:70px;font-weight:800;font-size:30px;color:#25D366;letter-spacing:4px;text-transform:uppercase;white-space:nowrap}
+#line{position:absolute;left:59px;top:168px;width:2px;height:0;background:linear-gradient(#25D366,#4447FF)}
+.step{position:absolute;left:0;width:400px;height:64px;opacity:0}
+.dot{position:absolute;left:36px;top:8px;width:46px;height:46px;border-radius:50%;border:2.5px solid #fff;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:24px;color:#fff}
+.lab{position:absolute;left:104px;top:6px;font-weight:800;font-size:31px;color:#fff;white-space:nowrap;line-height:50px}
+.step.on .dot{background:#4447FF;border-color:#4447FF;box-shadow:0 0 18px rgba(68,71,255,.9)}
+.step.done .dot{border-color:#8CFF5A;color:#8CFF5A}
+.step.done .lab{color:#C9CBD6}
+</style></head><body>
+<div id="col">
+  <div class="ring" id="r1"></div><div class="ring" id="r2"></div>
+  <svg id="icon" class="glow" viewBox="0 0 120 120">
+    <path id="bub" d="M30 92 A46 46 0 1 1 44 103 L16 110 Z" fill="none" stroke="#25D366" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    <path id="ph" d="M46 36 c-5 1 -10 6 -9 13 c1 12 18 31 32 34 c7 2 12 -3 13 -8 c0 -2 -1 -3 -2 -4 l-9 -5 c-2 -1 -4 0 -5 1 l-3 4 c-7 -3 -13 -9 -16 -16 l4 -3 c1 -1 2 -3 1 -5 l-4 -9 c-1 -2 -2 -2 -3 -2 z" fill="#25D366"/>
+  </svg>
+  <div id="h1">Жазыңыз</div>
+  <div id="h2">WhatsApp</div>
+  <div id="line"></div>
+  <div class="step" id="s1" style="top:190px"><div class="dot">1</div><div class="lab">Консультация</div></div>
+  <div class="step" id="s2" style="top:290px"><div class="dot">2</div><div class="lab">Пробный сабак</div></div>
+  <div class="step" id="s3" style="top:390px"><div class="dot">3</div><div class="lab">Курска катталуу</div></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x)=>Math.min(1,Math.max(0,x));
+const eo=x=>1-Math.pow(1-cl(x),3);
+const back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);};
+const T0=28.55;                       // «анда бизге WhatsApp'тан»
+const ST=[30.88,32.44,36.12];          // консультация, пробный, курска
+const bub=$('bub'),L=bub.getTotalLength();bub.style.strokeDasharray=L;
+const chk='<svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#8CFF5A" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+window.renderAt=(t)=>{
+  const u=t-T0;
+  // иконка: рисуется линией, трубка «вспыхивает»
+  bub.style.strokeDashoffset=L*(1-eo(u/0.7));
+  $('icon').style.opacity=cl(u/0.15);
+  const p=back((u-0.45)/0.4);$('ph').style.transform=`scale(${p})`;$('ph').style.transformOrigin='60px 60px';
+  // пульс-кольца, пока не дошли до 1-го шага и далее мягко
+  [['r1',0],['r2',0.9]].forEach(([id,o])=>{const k=u>0.8?((u-0.8+o)%1.8)/1.8:-1;const r=$(id);
+    if(k<0){r.style.opacity=0;return;} r.style.transform=`scale(${1+k*0.9})`;r.style.opacity=(1-k)*0.7;});
+  // заголовок
+  [['h1',0.35],['h2',0.55]].forEach(([id,d])=>{const e=eo((u-d)/0.45);const el=$(id);el.style.opacity=e;el.style.transform=`translateX(${(1-e)*-24}px)`;
+    el.style.clipPath=`inset(0 ${(1-e)*100}% 0 0)`;});
+  // линия шагов
+  const ln=t<ST[0]-0.3?0:Math.min(1,(t-(ST[0]-0.3))/((ST[2])-(ST[0]-0.3)));
+  const lnPx=t<ST[0]-0.3?0: 250*eo((t-ST[0]+0.3)/0.5)+ (t>ST[1]-0.2?100*eo((t-ST[1]+0.2)/0.4):0)+(t>ST[2]-0.2?100*eo((t-ST[2]+0.2)/0.4):0);
+  $('line').style.height=Math.min(lnPx,260)+'px';
+  ST.forEach((s,i)=>{const el=$('s'+(i+1));const e=eo((t-s+0.1)/0.4);el.style.opacity=e;el.style.transform=`translateX(${(1-e)*30}px)`;
+    const on=t>=s-0.1&&(i===2||t<ST[i+1]-0.1),done=i<2&&t>=ST[i+1]-0.1;
+    el.classList.toggle('on',on);el.classList.toggle('done',done);
+    const d=el.querySelector('.dot');const want=done?chk:String(i+1);if(d.dataset.v!==want){d.innerHTML=want;d.dataset.v=want;}
+    const pop=on?1+0.12*Math.sin(Math.PI*cl((t-s+0.1)/0.3)):1;d.style.transform=`scale(${pop})`;});
+};
+</script></body></html>

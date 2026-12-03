@@ -1,0 +1,111 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../engine/style.css">
+<style>
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;font-family:'Nunito',sans-serif;background:#0B0D2A!important}
+#stage{display:none}
+#all{position:absolute;inset:0;transform-origin:50% 45%}
+#bg{position:absolute;inset:0;background:radial-gradient(900px 600px at 20% 20%,rgba(68,71,255,.28),transparent 70%),radial-gradient(800px 600px at 85% 80%,rgba(68,71,255,.22),transparent 70%),#0B0D2A}
+#dots{position:absolute;inset:-200px;background-image:radial-gradient(rgba(255,255,255,.08) 1.4px,transparent 1.6px);background-size:36px 36px}
+#phone{position:absolute;left:330px;top:95px;width:424px;height:890px;border-radius:62px;background:#050611;box-shadow:0 50px 140px rgba(0,0,0,.6),0 0 0 2px #2B2E66,inset 0 0 0 2px #1A1C40}
+#scr{position:absolute;left:12px;top:12px;width:400px;height:866px;border-radius:52px;overflow:hidden;background:#000}
+#isl{position:absolute;left:50%;top:12px;width:110px;height:30px;margin-left:-55px;border-radius:20px;background:#000;z-index:5}
+#tg{position:absolute;left:0;top:40px;width:400px}
+#test{position:absolute;left:0;top:40px;width:400px;opacity:0;background:#EEF0FA}
+#test img{width:400px;display:block}
+.ck{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:#4447FF;box-shadow:0 0 0 4px #fff,0 0 0 6px #4447FF,0 0 16px rgba(68,71,255,.8);transform:scale(0)}
+#tap{position:absolute;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;border:4px solid #fff;opacity:0}
+#les{position:absolute;overflow:hidden;opacity:0;box-shadow:0 40px 120px rgba(0,0,0,.6),0 0 0 2px rgba(110,113,255,.6)}
+#les img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.h{position:absolute;color:#fff;font-weight:900;white-space:nowrap;opacity:0}
+.h em{font-style:normal;color:#8CFF5A}
+.sub{color:#A9ABFF;font-weight:800}
+.chip{position:absolute;left:70px;display:flex;align-items:center;gap:14px;color:#fff;font-weight:900;font-size:34px;white-space:nowrap;opacity:0}
+.chip i{width:46px;height:46px;border-radius:50%;background:#4447FF;display:flex;align-items:center;justify-content:center;box-shadow:0 0 18px rgba(68,71,255,.7)}
+#bar{position:absolute;left:900px;top:520px;width:860px;height:26px;border-radius:20px;background:#1E2160;opacity:0}
+#fill{position:absolute;left:0;top:0;height:100%;width:0;border-radius:20px;background:linear-gradient(90deg,#4447FF,#8CFF5A);box-shadow:0 0 22px rgba(140,255,90,.6)}
+.nd{position:absolute;top:13px;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:#14163A;border:4px solid #3A3D90;box-sizing:border-box}
+.nl{position:absolute;top:44px;transform:translateX(-50%);color:#C9CBE8;font-weight:900;font-size:28px;white-space:nowrap}
+.nd.on{border-color:#8CFF5A;background:#8CFF5A;box-shadow:0 0 16px rgba(140,255,90,.8)}
+#shade{position:absolute;left:0;right:0;bottom:0;height:230px;background:linear-gradient(rgba(11,13,42,0),rgba(11,13,42,.92) 70%)}
+</style></head><body><div id="all">
+<div id="bg"><div id="dots"></div></div>
+<div class="h" id="h1" style="left:850px;top:300px;font-size:44px"><span class="sub">KAINAP</span></div>
+<div class="h" id="h2" style="left:850px;top:356px;font-size:84px;line-height:1">Онлайн<br><em>сабактар</em></div>
+<div class="h" id="h3" style="left:850px;top:560px;font-size:32px"><span class="sub">Телеграмда · ар бир тема өзүнчө</span></div>
+<div class="chip" id="c1" style="top:250px"><i>✓</i>Жөнөкөй</div>
+<div class="chip" id="c2" style="top:340px"><i>✓</i>Жалпак</div>
+<div class="chip" id="c3" style="top:430px"><i>✓</i>Современный</div>
+<div class="chip" id="c4" style="top:520px"><i>✓</i>Өз методикам</div>
+<div class="h" id="h4" style="left:900px;top:250px;font-size:62px;line-height:1.05">Ар сабактан кийин<br><em>тест</em></div>
+<div class="h" id="h5" style="left:900px;top:400px;font-size:46px"><em>0</em>дөн баштап</div>
+<div id="bar"><div id="fill"></div>
+  <div class="nd" id="n0" style="left:0%"></div><div class="nl" id="l0" style="left:0%">0</div>
+  <div class="nd" id="n1" style="left:38%"></div><div class="nl" id="l1" style="left:38%">Химия</div>
+  <div class="nd" id="n2" style="left:68%"></div><div class="nl" id="l2" style="left:68%">Биология</div>
+  <div class="nd" id="n3" style="left:100%"></div><div class="nl" id="l3" style="left:100%">ОРТ ✓</div>
+</div>
+<div id="phone"><div id="scr"><div id="isl"></div><img id="tg" src="tg/066.jpg">
+  <div id="test"><img src="img/test_tall.jpg"></div><div id="tap"></div></div></div>
+<div id="les"><img id="lesimg" src="les/001.jpg"></div>
+</div><div id="shade"></div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=x=>Math.min(1,Math.max(0,x)),eo=x=>1-Math.pow(1-cl(x),3),eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const back=x=>{x=cl(x);const c=1.6;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const pad=n=>String(n).padStart(3,'0');
+const T0=11.6, TEND=24.45;
+// проверки в тесте (координаты в test_tall 920 шир.)
+const KS=920/400, CK=[[126,407,19.85],[126,1299,20.55],[126,1567,21.35],[126,2313,22.1],[126,3059,22.85]];
+const test=$('test');CK.forEach(([x,y])=>{const d=document.createElement('div');d.className='ck';d.style.left=(x/KS)+'px';d.style.top=(y/KS)+'px';test.appendChild(d);});
+const cks=[...test.querySelectorAll('.ck')];
+function setImg(el,src){if(el.getAttribute('src')!==src){el.src=src;return el.decode().catch(()=>{});}return Promise.resolve();}
+function show(el,a,b,dy=30,dx=0){const e=eo((t_-a)/0.45),o=eo((t_-b)/0.3);el.style.opacity=Math.min(e,1-o);el.style.transform=`translate(${(1-e)*dx}px,${(1-e)*dy-o*16}px)`;}
+let t_=0;
+const PH={x:330+12,y:95+12}; // экран телефона
+const THUMB={x:PH.x+44,y:PH.y+143,w:344,h:195,r:16};
+const BIG={x:440,y:70,w:1380,h:776,r:26};
+window.renderAt=async t=>{
+  t_=t;const P=[];
+  $('dots').style.transform=`translate(${-t*12}px,${-t*5}px)`;
+  // --- телефон ---
+  const ph=$('phone');
+  const pin=back((t-T0-0.05)/0.6);              // въезд
+  const pout=eio((t-13.75)/0.5);                 // уходит влево при раскрытии урока
+  const pback=eio((t-18.85)/0.6);                // возвращается
+  let px=(1-pin)*-500 + (pout-pback)*-1000, rot=(1-pin)*-8;
+  ph.style.transform=`translateX(${px}px) rotate(${rot}deg) scale(${1-0.08*(pout-pback)})`;
+  ph.style.opacity=Math.min(cl((t-T0)/0.2),1-0.0);
+  // лента телеграма: скролл вверх к первому уроку
+  const f=Math.max(1,Math.round(66-(t-T0)*30*1.25));P.push(setImg($('tg'),`tg/${pad(f)}.jpg`));
+  // тап
+  const tp=$('tap'),tu=(t-13.3)/0.4;tp.style.left=(44+344/2)+'px';tp.style.top=(143+195/2+40-40)+'px';
+  tp.style.opacity=tu>0&&tu<1?(1-tu):0;tp.style.transform=`scale(${0.5+tu*0.9})`;
+  // тест в телефоне
+  const ts=eo((t-19.05)/0.35);test.style.opacity=ts;$('tg').style.opacity=1-ts;
+  const sc=eio((t-20.6)/2.4)*(1300/KS);test.style.transform=`translateY(${-sc}px)`;
+  cks.forEach((c,i)=>{c.style.transform=`scale(${Math.max(0,back((t-CK[i][2])/0.35))})`;});
+  // --- урок ---
+  const L=$('les');
+  const ex=eio((t-13.55)/0.6), sh=eio((t-18.75)/0.5);
+  if(t>13.5&&t<19.3){
+    const k=ex*(1-sh);const R={};for(const q of ['x','y','w','h','r'])R[q]=THUMB[q]+(BIG[q]-THUMB[q])*k;
+    // при сворачивании — к телефону (который возвращается слева)
+    Object.assign(L.style,{left:R.x+'px',top:R.y+'px',width:R.w+'px',height:R.h+'px',borderRadius:R.r+'px',opacity:Math.min(cl((t-13.5)/0.12),1-cl((sh-0.75)/0.25))});
+    const lf=Math.min(180,Math.max(1,Math.round((t-13.85)*30)+1));P.push(setImg($('lesimg'),`les/${pad(lf)}.jpg`));
+  } else L.style.opacity=0;
+  // --- тексты ---
+  show($('h1'),11.95,13.4);show($('h2'),12.3,13.4);show($('h3'),12.8,13.4);
+  [['c1',14.6],['c2',15.25],['c3',16.05],['c4',17.4]].forEach(([id,a])=>show($(id),a,18.8,0,-60));
+  show($('h4'),19.3,20.75);show($('h5'),20.8,99);
+  // прогресс
+  const bar=$('bar');const be=eo((t-20.9)/0.4);bar.style.opacity=be;
+  const fv=t<21.0?0:(t<21.6?0.04*eo((t-21)/0.3):(t<22.2?0.04+0.34*eio((t-21.6)/0.4):(t<23.5?0.38+0.30*eio((t-22.2)/0.4):0.68+0.32*eio((t-23.5)/0.5))));
+  $('fill').style.width=(fv*100)+'%';
+  [0,0.38,0.68,1].forEach((v,i)=>{$('n'+i).classList.toggle('on',fv>=v-0.001&&t>21);});
+  // вход/выход камеры
+  const ein=eo((t-T0)/0.35),eo2=eio((t-24.15)/0.3);
+  const all=$('all');all.style.transform=`scale(${1.25-0.25*ein+eo2*0.5})`;
+  const bl=(1-ein)*22+eo2*26;all.style.filter=bl>0.3?`blur(${bl}px)`:'none';
+  await Promise.all(P);
+};
+</script></body></html>

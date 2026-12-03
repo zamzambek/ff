@@ -1,0 +1,87 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../engine/style.css">
+<style>
+html,body{margin:0;width:1920px;height:1080px;background:#00FF00!important;overflow:hidden;font-family:'Nunito',sans-serif}
+#stage{display:none}
+.card{position:absolute;background:#fff;padding:10px 10px 10px;box-sizing:border-box;border-radius:14px;opacity:0}
+.card .ph{width:100%;height:100%;border-radius:8px;overflow:hidden}
+.card img{width:100%;height:100%;object-fit:cover;display:block;transform-origin:50% 40%}
+#A{left:60px;top:120px;width:380px;height:508px}
+#B{left:270px;top:320px;width:310px;height:415px}
+#badge{position:absolute;left:560px;top:325px;width:128px;height:128px;margin:-64px 0 0 -64px;border-radius:50%;background:#4447FF;border:6px solid #fff;box-sizing:border-box;color:#fff;text-align:center;opacity:0}
+#badge b{display:block;font-weight:900;font-size:58px;line-height:1;margin-top:14px}
+#badge i{display:block;font-style:normal;font-weight:900;font-size:19px;letter-spacing:2px}
+#cap{position:absolute;left:60px;top:770px;background:#14163A;border-radius:16px;padding:12px 22px;color:#fff;opacity:0;white-space:nowrap}
+#cap .s{font-weight:800;font-size:20px;letter-spacing:3px;color:#A9ABFF;text-transform:uppercase}
+#cap .m{font-weight:900;font-size:32px;line-height:1.15}
+#ring{position:absolute;left:1500px;top:150px;width:300px;height:300px;opacity:0}
+#ring .t{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff}
+#ring .l{font-weight:900;font-size:26px;letter-spacing:6px;color:#A9ABFF}
+#ring .n{font-weight:900;font-size:104px;line-height:1;font-variant-numeric:tabular-nums}
+#ring .o{font-weight:800;font-size:28px;color:#fff;margin-top:2px}
+#chip{position:absolute;left:1650px;top:478px;transform:translateX(-50%);background:#4447FF;color:#fff;border-radius:40px;padding:10px 26px;font-weight:900;font-size:30px;white-space:nowrap;opacity:0}
+#art{position:absolute;left:1440px;top:580px;width:420px;background:#fff;border-radius:16px;padding:16px 18px 18px;box-sizing:border-box;opacity:0}
+#art .hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;padding-bottom:10px;border-bottom:2px solid #E6E7F5}
+#art .hd img{height:30px}
+#art .tag{background:#14163A;color:#fff;font-weight:900;font-size:15px;letter-spacing:1px;padding:6px 12px;border-radius:20px;white-space:nowrap}
+#art .hl{position:relative}
+#art .hl img{width:100%;display:block;position:relative}
+.mk{position:absolute;background:#B9BBFF;mix-blend-mode:multiply;z-index:2;border-radius:4px;transform-origin:0 50%;transform:scaleX(0)}
+</style></head><body>
+<div class="card" id="A"><div class="ph"><img src="img/olymp.jpg"></div></div>
+<div class="card" id="B"><div class="ph"><img src="img/diploma.jpg"></div></div>
+<div id="badge"><b>1</b><i>ОРУН</i></div>
+<div id="cap"><div class="s">Химия · 2023</div><div class="m">Республикалык олимпиада</div></div>
+<div id="ring"><svg width="300" height="300" viewBox="0 0 300 300">
+  <circle cx="150" cy="150" r="146" fill="#14163A"/>
+  <circle cx="150" cy="150" r="122" fill="none" stroke="#2C2F7A" stroke-width="14"/>
+  <circle id="arc" cx="150" cy="150" r="122" fill="none" stroke="#4447FF" stroke-width="14" stroke-linecap="round" transform="rotate(-90 150 150)"/>
+  <circle id="tip" cx="150" cy="28" r="9" fill="#fff"/>
+ </svg><div class="t"><div class="l">ОРТ</div><div class="n" id="num">0</div><div class="o">/ 150 упай</div></div></div>
+<div id="chip">4 жылдык тажрыйба</div>
+<div id="art"><div class="hd"><img src="img/limon_logo.png"><span class="tag">МЕН ЖӨНҮНДӨ ЖАЗЫШТЫ</span></div>
+ <div class="hl"><div class="mk" id="m1"></div><div class="mk" id="m2"></div><img src="img/headline.png"></div></div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=x=>Math.min(1,Math.max(0,x)), eo=x=>1-Math.pow(1-cl(x),3), eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const back=x=>{x=cl(x);const c=1.6;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);};
+const OUT=11.25;
+const arc=$('arc'),C=2*Math.PI*122;arc.style.strokeDasharray=C;
+// маркер: строки 3 и 4 заголовка (в долях картинки 1020×330)
+const hl=document.querySelector('#art .hl');
+function place(m,x0,x1,y0,y1){m.style.left=x0*100+'%';m.style.width=(x1-x0)*100+'%';m.style.top=y0*100+'%';m.style.height=(y1-y0)*100+'%';}
+place($("m1"),0.248,0.715,0.56,0.74);place($('m2'),0,0.945,0.80,0.985);
+function inout(el,tin,dx,dy,rot,outDx){
+  return t=>{const e=back((t-tin)/0.55),f=eo((t-tin)/0.3),o=eio((t-OUT)/0.4);
+    el.style.opacity=Math.min(f,1-o);
+    el.style.transform=`translate(${(1-e)*dx+o*outDx}px,${(1-e)*dy}px) rotate(${rot*(e)}deg)`;};
+}
+const fA=inout($('A'),0.15,-120,30,-3,-500), fB=inout($('B'),1.9,-90,60,4,-500);
+window.renderAt=t=>{
+  fA(t);fB(t);
+  // медленный наезд в фото
+  document.querySelectorAll('.card img').forEach((im,i)=>{im.style.transform=`scale(${1.04+0.006*t})`;});
+  const o=eio((t-OUT)/0.4);
+  // бейдж 1-орун
+  const bE=back((t-2.62)/0.45);$('badge').style.opacity=Math.min(cl((t-2.62)/0.12),1-o);
+  $('badge').style.transform=`scale(${Math.max(0,bE)*(1-o)}) rotate(${(1-cl((t-2.62)/0.45))*-25}deg)`;
+  // подпись
+  const cE=eo((t-1.25)/0.5);$('cap').style.opacity=Math.min(cE,1-o);$('cap').style.transform=`translate(${-o*500}px,${(1-cE)*20}px)`;
+  $('cap').style.clipPath=`inset(0 ${(1-cE)*100}% 0 0 round 16px)`;
+  // кольцо ОРТ
+  const rE=back((t-3.85)/0.55);$('ring').style.opacity=Math.min(cl((t-3.85)/0.2),1-o);
+  $('ring').style.transform=`translateX(${o*500}px) scale(${0.6+0.4*rE})`;
+  const k=eio((t-4.45)/0.9);const v=148*k;$('num').textContent=Math.round(v);
+  arc.style.strokeDashoffset=C*(1-v/150);
+  const a=(v/150)*2*Math.PI-Math.PI/2;$('tip').setAttribute('cx',150+122*Math.cos(a));$('tip').setAttribute('cy',150+122*Math.sin(a));
+  $('tip').style.opacity=k>0.01?1:0;
+  const pop=t>5.35?1+0.08*Math.sin(Math.PI*cl((t-5.35)/0.3)):1;$('num').style.transform=`scale(${pop})`;
+  // 4 жыл
+  const hE=back((t-6.6)/0.5);$('chip').style.opacity=Math.min(cl((t-6.6)/0.2),1-o);
+  $('chip').style.transform=`translateX(calc(-50% + ${o*500}px)) translateY(${(1-hE)*24}px) scale(${0.8+0.2*hE})`;
+  // статья
+  const aE=back((t-7.35)/0.6);$('art').style.opacity=Math.min(cl((t-7.35)/0.25),1-o);
+  $('art').style.transform=`translate(${(1-aE)*140+o*560}px,0) rotate(${(1-eo((t-7.35)/0.6))*4}deg)`;
+  $('m1').style.transform=`scaleX(${eio((t-8.3)/0.45)})`;$('m2').style.transform=`scaleX(${eio((t-8.7)/0.6)})`;
+};
+</script></body></html>

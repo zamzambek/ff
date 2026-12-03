@@ -4,3 +4,5 @@ video/projects/*/voice/*
 !video/projects/*/voice/.gitkeep
 video/samples/
 video/projects/*/voice-archive/
+video/projects/adsubs/*.mov
+video/projects/adsubs/*.mp4

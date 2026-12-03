@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../engine/style.css">
+<style>
+html,body{margin:0;width:1920px;height:1080px;background:transparent!important;overflow:hidden}
+#stage{display:none}
+#cap{position:absolute;left:120px;right:120px;bottom:92px;text-align:center;font-family:'Nunito',sans-serif;font-weight:900;font-size:68px;line-height:1.2;color:#FFFFFF;letter-spacing:.3px}
+#cap .k{color:#8CFF5A}
+</style></head><body><div id="cap"></div>
+<script>
+let CAPS=[];
+function setCaps(c){
+  // перенос маркеров *…* через границы фраз
+  let open=false;
+  CAPS=c.map(([a,b,txt])=>{const words=txt.split(' ').map(w=>{let s=w,k=open;if(s.startsWith('*')){k=true;s=s.slice(1);}let close=false;if(s.endsWith('*')||/\*[^*]*$/.test(s)&&s.includes('*')){close=true;s=s.replace('*','');}open=close?false:k;return {w:s,k};});return {a,b,words};});
+}
+const cap=document.getElementById('cap');
+let shown=null;
+window.renderAt=(t)=>{
+  const c=CAPS.find(c=>t>=c.a&&t<c.b);
+  if(!c){cap.style.opacity=0;shown=null;return;}
+  if(shown!==c){cap.replaceChildren();c.words.forEach((w,i)=>{const s=document.createElement('span');if(w.k)s.className='k';s.textContent=w.w+(i<c.words.length-1?' ':'');cap.append(s);});shown=c;}
+  const fi=Math.min(1,(t-c.a)/0.18), fo=Math.min(1,(c.b-t)/0.12);
+  const e=1-Math.pow(1-fi,3);
+  cap.style.opacity=Math.min(e,fo);
+  cap.style.transform=`translateY(${(1-e)*14}px)`;
+};
+</script></body></html>

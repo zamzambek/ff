@@ -1,0 +1,52 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../engine/style.css">
+<style>
+html,body{margin:0;width:1080px;height:1440px;background:transparent;overflow:hidden;font-family:'Nunito',sans-serif}
+.c{position:absolute;left:0;width:1080px;display:flex;justify-content:center}
+#t1{top:214px;font-size:84px;font-weight:900;color:#fff;line-height:1.1;letter-spacing:-1px;white-space:nowrap}
+#t1 span{display:inline-block;filter:drop-shadow(0 4px 16px rgba(0,0,0,.7))}
+#w3{color:#fff;position:relative;overflow:hidden;background:linear-gradient(180deg,#FF5A67,#E8243A);border-radius:20px;padding:0 20px 8px;margin-left:4px;box-shadow:0 8px 28px rgba(232,36,58,.45)}
+#gl{position:absolute;top:-20px;bottom:-20px;width:70px;left:-120px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg)}
+#pill{top:340px}
+#pillin{display:flex;align-items:center;gap:14px;background:#4447FF;border-radius:999px;padding:10px 30px;font-size:36px;font-weight:800;color:#fff;box-shadow:0 6px 24px rgba(0,0,0,.45)}
+.em{display:inline-block;font-family:'Noto Color Emoji';font-size:40px;line-height:1}
+#btn{top:1052px}
+#btnin{position:relative;display:flex;align-items:center;gap:20px;background:#25D366;border-radius:999px;padding:20px 50px 20px 32px;box-shadow:0 0 44px rgba(37,211,102,.5),0 8px 24px rgba(0,0,0,.4)}
+#btnin span{font-size:58px;font-weight:900;color:#fff;line-height:1}
+#ring{position:absolute;inset:0;border-radius:999px;border:5px solid #25D366}
+#sub{top:1166px;font-size:33px;font-weight:800;color:#fff}
+#sub div{filter:drop-shadow(0 3px 12px rgba(0,0,0,.8))}
+#sub b{color:#25D366;font-weight:900}
+#arr{top:1222px}
+</style></head><body>
+<div class="c" id="t1"><span id="w1">Урматтуу</span>&nbsp;<span id="w3"><i id="gl"></i>ата-энелер!</span></div>
+<div class="c" id="pill"><div id="pillin"><span class="em" id="e1">🧪</span>Химия · Биология курстары<span class="em" id="e2">🧬</span></div></div>
+<div class="c" id="btn"><div id="btnin"><div id="ring"></div><svg width="72" height="72" viewBox="0 0 120 120"><path d="M30 92 A46 46 0 1 1 44 103 L16 110 Z" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><path d="M46 36 c-5 1 -10 6 -9 13 c1 12 18 31 32 34 c7 2 12 -3 13 -8 c0 -2 -1 -3 -2 -4 l-9 -5 c-2 -1 -4 0 -5 1 l-3 4 c-7 -3 -13 -9 -16 -16 l4 -3 c1 -1 2 -3 1 -5 l-4 -9 c-1 -2 -2 -2 -3 -2 z" fill="#fff"/></svg><span>Курска катталыңыз</span></div></div>
+<div class="c" id="sub"><div>Курс боюнча маалымат — <b>WhatsApp</b> аркылуу 👇</div></div>
+<div class="c" id="arr"><svg width="54" height="40" viewBox="0 0 54 40" style="filter:drop-shadow(0 3px 10px rgba(0,0,0,.7))"><path d="M6 8 L27 30 L48 8" fill="none" stroke="#25D366" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<script>
+const $=id=>document.getElementById(id), cl=x=>Math.max(0,Math.min(1,x));
+const eo=x=>1-Math.pow(1-cl(x),3), back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const L=4, TAU=Math.PI*2;
+function set(id,o,tr){const e=$(id);e.style.opacity=o;e.style.transform=tr}
+window.renderAt=function(t,mode){
+  // entrance (intro only)
+  let a=k=>1; if(mode==='intro'){a=k=>k}
+  const I=(d,dur=0.5)=>mode==='intro'?cl((t-d)/dur):1;
+  const lt=mode==='intro'?0:t; const p=lt/L; // loop phase 0..1
+  set('w1',eo(I(0)),`translateY(${(1-back(I(0)))*40}px)`);
+  set('w3',eo(I(0.15)),`translateY(${(1-back(I(0.15)))*40}px) scale(${0.85+0.15*back(I(0.15))}) rotate(-2deg)`);
+  set('pill',eo(I(0.35)),`translateY(${(1-eo(I(0.35)))*30}px)`);
+  set('btn',eo(I(0.5)),`scale(${(0.6+0.4*back(I(0.5,0.6)))*(1+0.035*Math.pow(Math.sin(Math.PI*p*2),2))})`);
+  set('sub',eo(I(0.75)),`translateY(${(1-eo(I(0.75)))*20}px)`);
+  set('arr',eo(I(0.9)),`translateY(${Math.sin(TAU*p*2)*8}px)`);
+  // gleam across red word
+  const g=cl((p-0.05)/0.3); $('gl').style.left=(-120+g*620)+'px';
+  // emojis wobble
+  $('e1').style.transform=`rotate(${Math.sin(TAU*p*2)*10}deg)`;
+  $('e2').style.transform=`rotate(${-Math.sin(TAU*p*2)*10}deg)`;
+  // ring wave from button, twice per loop
+  const r=(p*2)%1; $('ring').style.opacity=mode==='intro'?0:(1-r)*0.9*(r>0?1:0);
+  $('ring').style.transform=`scale(${1+r*0.18},${1+r*0.6})`;
+};
+</script></body></html>

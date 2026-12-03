@@ -1,5 +1,5 @@
 const {chromium}=require('playwright');const {spawn}=require('child_process');
-(async()=>{const END=7.333,only=process.argv[2];
+(async()=>{const END=7.9,only=process.argv[2];
  const b=await chromium.launch();const p=await b.newPage({viewport:{width:1920,height:1080},deviceScaleFactor:only?1:2});
  await p.goto('file://'+process.cwd()+'/full.html');await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(400);
  if(only){for(const t of only.split(',')){await p.evaluate(t=>renderAt(t),+t);await p.screenshot({path:`/tmp/claude-0/fu_${t}.png`});}await b.close();return;}

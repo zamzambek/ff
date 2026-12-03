@@ -20,7 +20,7 @@ html,body{margin:0;width:1920px;height:1080px;overflow:hidden;font-family:'Nunit
 #cnt{position:absolute;inset:0;opacity:0}
 #ringw{position:absolute;left:960px;top:500px;width:560px;height:560px;margin:-280px 0 0 -280px}
 #ringw .t{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff}
-#ringw .l{font-weight:900;font-size:40px;letter-spacing:12px;color:#A9ABFF}
+#ringw .l{font-weight:900;font-size:30px;letter-spacing:4px;color:#A9ABFF;text-align:center;line-height:1.15}#ringw .l b{display:block;color:#8CFF5A;font-size:36px;letter-spacing:3px}
 #ringw .n{font-weight:900;font-size:200px;line-height:1;font-variant-numeric:tabular-nums}
 #ringw .o{font-weight:800;font-size:44px;margin-top:4px}
 #yr{position:absolute;left:1120px;top:500px;transform:translateY(-50%);color:#fff;opacity:0;white-space:nowrap}
@@ -46,7 +46,7 @@ html,body{margin:0;width:1920px;height:1080px;overflow:hidden;font-family:'Nunit
     <circle cx="280" cy="280" r="220" fill="none" stroke="#24276B" stroke-width="22"/>
     <circle id="arc" cx="280" cy="280" r="220" fill="none" stroke="#4447FF" stroke-width="22" stroke-linecap="round" transform="rotate(-90 280 280)" style="filter:drop-shadow(0 0 12px rgba(68,71,255,.9))"/>
     <circle id="tip" cx="280" cy="60" r="15" fill="#fff"/></svg>
-    <div class="t"><div class="l">ОРТ</div><div class="n" id="num">0</div><div class="o">/ 150 упай</div></div></div>
+    <div class="t"><div class="l">ОРТ<b>ХИМИЯ</b></div><div class="n" id="num">0</div><div class="o">/ 150 упай</div></div></div>
   <div id="yr"><div class="b">4</div><div class="s">жылдан бери</div><div class="m">окуучуларды даярдайм</div></div>
 </div>
 <div id="shade"></div>
@@ -91,11 +91,11 @@ window.renderAt=t=>{
   $('phimg').style.transform=`scale(${1+0.02*t})`;
   // сцена счётчика
   const c=$('cnt'),ce=eio((t-W-0.08)/0.3),cv=Math.sin(Math.PI*cl((t-W-0.08)/0.3));
-  const ex=eio((t-7.05)/0.28);
+  const ex=eio((t-7.3)/0.6);
   c.style.opacity=t<W?0:1;
-  c.style.transform=`translateX(${(1-ce)*1600}px) scale(${1+0.015*(t-W)+ex*0.6})`;
-  c.style.filter=(cv>0.02||ex>0.02)?`blur(${cv*18+ex*24}px)`:'none';
-  c.style.opacity=Math.min(t<W?0:1,1-ex);
+  c.style.transform=`translateX(${(1-ce)*1600}px) scale(${1+0.015*(t-W)+ex*0.12})`;
+  c.style.filter=(cv>0.02||ex>0.02)?`blur(${cv*18+ex*8}px)`:'none';
+  c.style.opacity=t<W?0:1;
   const k=eio((t-4.45)/0.9);const v=148*k;$('num').textContent=Math.round(v);
   arc.style.strokeDashoffset=C*(1-v/150);const a=(v/150)*2*Math.PI-Math.PI/2;
   $('tip').setAttribute('cx',280+220*Math.cos(a));$('tip').setAttribute('cy',280+220*Math.sin(a));$('tip').style.opacity=k>0.01?1:0;

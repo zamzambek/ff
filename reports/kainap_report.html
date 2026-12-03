@@ -1,0 +1,252 @@
+<title>KAINAP окуучу отчету</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+  /* Layout: fixed 1080×1440 report sheet, scaled to fit the screen; toolbar outside the sheet.
+     Single deliberate light look: the report is a printed-style document. */
+  :root {
+    --navy: #0B1F4D;
+    --ink: #121A2E;
+    --muted: #6B7590;
+    --line: #E4E8F0;
+    --soft: #F5F7FB;
+    --green: #12A46B;
+    --green-soft: #E7F6EF;
+    --paper: #FFFFFF;
+    --desk: #E9ECF2;
+    --font: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    color-scheme: light;
+  }
+  body { background: var(--desk); color: var(--ink); font-family: var(--font); }
+  .wrap { padding-block: 24px 40px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; align-items: center; gap: 18px; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: center; }
+  .btn { font: 600 15px/1 var(--font); color: var(--paper); background: var(--navy); border: 0; border-radius: 12px; padding: 14px 22px; cursor: pointer; }
+  .btn:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+  .btn[disabled] { opacity: .6; cursor: progress; }
+  .status { font: 500 14px/1.4 var(--font); color: var(--muted); min-height: 1.4em; text-align: center; }
+  .stage { width: 100%; max-width: 1080px; }
+  .scaler { width: 1080px; height: 1440px; transform-origin: 0 0; }
+  .sizer { position: relative; overflow: hidden; border-radius: 6px; box-shadow: 0 20px 60px rgba(11,31,77,.12); }
+
+  /* ---------- отчёт ---------- */
+  .sheet { width: 1080px; height: 1440px; background: var(--paper); color: var(--ink); font-family: var(--font); padding: 60px 68px 52px; box-sizing: border-box; display: flex; flex-direction: column; gap: 26px; font-variant-numeric: tabular-nums; }
+  .top { display: flex; justify-content: space-between; align-items: center; }
+  .brand { font-weight: 800; font-size: 26px; letter-spacing: 6px; color: var(--navy); }
+  .date { font-weight: 500; font-size: 18px; color: var(--muted); }
+  .head h1 { margin: 0; font-weight: 700; font-size: 46px; line-height: 1.1; color: var(--navy); letter-spacing: -.5px; text-wrap: balance; }
+  .meta { display: flex; gap: 28px; margin-top: 16px; font-size: 19px; color: var(--muted); }
+  .meta b { color: var(--ink); font-weight: 600; margin-left: 6px; }
+  .rule { height: 1px; background: var(--line); }
+  .label { font-weight: 600; font-size: 14px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--muted); }
+
+  .hero { display: grid; grid-template-columns: 300px 1fr; gap: 48px; align-items: center; }
+  .ring { position: relative; width: 300px; height: 300px; }
+  .ring svg { display: block; }
+  .ring .val { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .ring .num { font-weight: 800; font-size: 70px; line-height: 1; color: var(--navy); letter-spacing: -2px; }
+  .ring .cap { margin-top: 10px; font-weight: 500; font-size: 17px; color: var(--muted); }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+  .cell { padding: 20px 0 20px 0; border-bottom: 1px solid var(--line); }
+  .cell .v { font-weight: 700; font-size: 38px; line-height: 1; color: var(--navy); letter-spacing: -.5px; }
+  .cell .v small { font-size: 22px; color: var(--muted); font-weight: 600; letter-spacing: 0; }
+  .cell .k { margin-top: 10px; font-size: 15px; line-height: 1.3; color: var(--muted); padding-right: 18px; }
+  .cell.ok .v { color: var(--green); }
+
+  .sec { display: flex; flex-direction: column; gap: 14px; }
+  .tops { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; }
+  .trow { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+  .trow .n { font-size: 18px; font-weight: 500; color: var(--ink); min-width: 0; }
+  .trow .s { flex: none; font-weight: 700; font-size: 16px; color: var(--green); background: var(--green-soft); border-radius: 8px; padding: 5px 10px; }
+
+  .facts { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--soft); border-radius: 18px; }
+  .fact { padding: 24px 24px; border-left: 1px solid var(--line); }
+  .fact:first-child { border-left: 0; }
+  .fact .v { font-weight: 800; font-size: 34px; line-height: 1; color: var(--navy); letter-spacing: -.5px; }
+  .fact .t { margin-top: 12px; font-size: 15px; line-height: 1.4; color: var(--muted); }
+
+  .pair { display: grid; grid-template-columns: 360px 1fr; gap: 40px; }
+  .grow .topic { display: flex; justify-content: space-between; align-items: baseline; margin-top: 4px; }
+  .grow .topic .n { font-weight: 600; font-size: 22px; color: var(--navy); }
+  .grow .topic .s { font-weight: 700; font-size: 20px; color: var(--navy); }
+  .bar { height: 8px; border-radius: 4px; background: var(--line); margin-top: 12px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--navy); border-radius: 4px; }
+  .grow p { margin: 14px 0 0; font-size: 16px; line-height: 1.5; color: var(--ink); }
+  .note { font-size: 17.5px; line-height: 1.58; color: var(--ink); margin: 0; }
+  .note::before { content: "“"; color: var(--green); font-weight: 800; margin-right: 2px; }
+  .note::after { content: "”"; color: var(--green); font-weight: 800; margin-left: 2px; }
+  .teacher { margin-top: 12px; font-size: 16px; color: var(--muted); }
+  .teacher b { color: var(--navy); font-weight: 600; }
+
+  .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding-top: 22px; border-top: 1px solid var(--line); }
+  .foot .b { font-weight: 800; font-size: 22px; letter-spacing: 5px; color: var(--navy); }
+  .foot .m { margin-top: 6px; font-size: 16px; color: var(--ink); }
+  .foot .ig { font-weight: 600; font-size: 16px; color: var(--navy); text-align: right; }
+  .foot .fine { margin-top: 6px; font-size: 12.5px; color: var(--muted); text-align: right; max-width: 420px; }
+
+  .preview { width: 100%; max-width: 540px; display: flex; flex-direction: column; gap: 10px; align-items: center; }
+  .preview img { width: 100%; border-radius: 8px; box-shadow: 0 10px 30px rgba(11,31,77,.15); }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <div class="toolbar">
+    <button class="btn" id="save-png" type="button">PNG сактоо (2160×2880)</button>
+  </div>
+  <div class="status" id="status" role="status"></div>
+  <div class="stage" id="stage">
+    <div class="sizer" id="sizer"><div class="scaler" id="scaler"><div class="sheet" id="sheet"></div></div></div>
+  </div>
+  <div class="preview" id="preview" hidden>
+    <div class="status">Сүрөттү басып кармап же оң баскыч менен сактаңыз:</div>
+    <img id="preview-img" alt="Отчеттун PNG сүрөтү">
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+/* ================= ДАННЫЕ УЧЕНИКА (менять только здесь) ================= */
+const REPORT = {
+  brand: "KAINAP",
+  title: "Окуучунун жеке жетишкендиктери",
+  student: "Омурзакова Аида",
+  firstName: "Аида",
+  subject: "Химия",
+  date: "03.12.2026",
+  average: 80.7,                         // орточо көрсөткүч, %
+  stats: [
+    { v: "22",          k: "Тапшырган тесттер" },
+    { v: "213", sub: "/264", k: "Топтогон балл" },
+    { v: "6",           k: "Катасыз тапшырган тесттер", ok: true },
+    { v: "13",          k: "10–12 балл алган тесттер" },
+    { v: "213",         k: "Туура жооптордун саны" },
+    { v: "51",          k: "Ката жооптордун саны" }
+  ],
+  topResults: [
+    { topic: "Химиялык байланыштын түрлөрү", score: "12/12" },
+    { topic: "Органикалык эмес заттардын негизги класстары", score: "12/12" },
+    { topic: "Электролиттик диссоциация", score: "12/12" },
+    { topic: "Кычкылдануу даражасы", score: "12/12" },
+    { topic: "Органикалык эмес химияга киришүү", score: "12/12" },
+    { topic: "Суутек жана анын касиеттери", score: "12/12" }
+  ],
+  facts: [
+    { v: "213/264", t: "Аида 264 тесттик суроонун 213үнө туура жооп берген." },
+    { v: "9,7",     t: "Ар бир тесттен орточо 9,7 балл топтогон." },
+    { v: "59,1%",   t: "Тапшырган тесттеринин 59,1%ында 10 же андан жогору балл алган." },
+    { v: "6 тема",  t: "Алты тема боюнча бир дагы ката кетирген эмес." }
+  ],
+  growth: {
+    topic: "Эритмелер", score: "6/12", percent: 50,
+    text: "Эритмелер темасын кошумча кайталап, практикалык тапшырмаларды аткаруу сунушталат."
+  },
+  teacherNote: "Аиданын химия боюнча тесттик жыйынтыктары жакшы деңгээлде. Ал бир катар маанилүү темалар боюнча максималдуу балл топтой алды. Айрыкча химиялык байланыш, электролиттик диссоциация жана кычкылдануу даражасы боюнча көрсөткүчтөрү кубандырат. Кошумча кайталоо жана үзгүлтүксүз практика аркылуу мындан да жогорку натыйжаларга жетүүгө мүмкүнчүлүгү бар.",
+  teacher: "Замзамбек Ахматов",
+  motto: "Ар бир окуучунун жетишкендиги биз үчүн маанилүү.",
+  instagram: "@kainap.kg",
+  fine: "Маалымат окуучунун тапшырган тесттеринин жыйынтыгынын негизинде даярдалды."
+};
+
+/* ================= ШАБЛОН ================= */
+function h(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function fmt(n) { return String(n).replace('.', ','); }
+
+function render(R) {
+  const s = document.getElementById('sheet'); s.replaceChildren();
+  const top = h('div', 'top'); top.append(h('div', 'brand', R.brand), h('div', 'date', R.date)); s.append(top);
+
+  const head = h('div', 'head'); head.append(h('h1', null, R.title));
+  const meta = h('div', 'meta');
+  const m1 = h('div', null, 'Окуучу:'); m1.append(h('b', null, R.student));
+  const m2 = h('div', null, 'Сабак:'); m2.append(h('b', null, R.subject));
+  meta.append(m1, m2); head.append(meta); s.append(head, h('div', 'rule'));
+
+  // круговая диаграмма
+  const hero = h('div', 'hero');
+  const ring = h('div', 'ring');
+  const r = 130, c = 2 * Math.PI * r, p = Math.max(0, Math.min(100, R.average)) / 100;
+  ring.innerHTML = `<svg width="300" height="300" viewBox="0 0 300 300" aria-hidden="true">
+      <circle cx="150" cy="150" r="${r}" fill="none" stroke="#E4E8F0" stroke-width="18"/>
+      <circle cx="150" cy="150" r="${r}" fill="none" stroke="#12A46B" stroke-width="18" stroke-linecap="round"
+        stroke-dasharray="${(c * p).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 150 150)"/></svg>`;
+  const val = h('div', 'val'); val.append(h('div', 'num', fmt(R.average) + '%'), h('div', 'cap', 'Орточо көрсөткүч'));
+  ring.append(val);
+  const grid = h('div', 'grid');
+  R.stats.forEach((st) => {
+    const cell = h('div', 'cell' + (st.ok ? ' ok' : ''));
+    const v = h('div', 'v', st.v); if (st.sub) v.append(h('small', null, st.sub));
+    cell.append(v, h('div', 'k', st.k)); grid.append(cell);
+  });
+  hero.append(ring, grid); s.append(hero);
+
+  // эң жогорку жыйынтыктар
+  const sec1 = h('div', 'sec'); sec1.append(h('div', 'label', 'Эң жогорку жыйынтыктар · 100%'));
+  const tops = h('div', 'tops');
+  R.topResults.forEach((t) => { const row = h('div', 'trow'); row.append(h('div', 'n', t.topic), h('div', 's', t.score)); tops.append(row); });
+  sec1.append(tops); s.append(sec1);
+
+  // өзгөчө жетишкендиктер
+  const sec2 = h('div', 'sec'); sec2.append(h('div', 'label', 'Өзгөчө жетишкендиктер'));
+  const facts = h('div', 'facts');
+  R.facts.forEach((f) => { const d = h('div', 'fact'); d.append(h('div', 'v', f.v), h('div', 't', f.t)); facts.append(d); });
+  sec2.append(facts); s.append(sec2);
+
+  // өнүгүү мүмкүнчүлүгү + мугалимдин пикири
+  const pair = h('div', 'pair');
+  const g = h('div', 'sec grow'); g.append(h('div', 'label', 'Кийинки өсүү чекити'));
+  const tp = h('div', 'topic'); tp.append(h('div', 'n', R.growth.topic), h('div', 's', `${R.growth.score} · ${R.growth.percent}%`));
+  const bar = h('div', 'bar'); const bi = h('i'); bi.style.width = R.growth.percent + '%'; bar.append(bi);
+  g.append(tp, bar, h('p', null, R.growth.text));
+  const n = h('div', 'sec'); n.append(h('div', 'label', 'Мугалимдин жеке пикири'), h('p', 'note', R.teacherNote));
+  const tch = h('div', 'teacher', 'Мугалим: '); tch.append(h('b', null, R.teacher)); n.append(tch);
+  pair.append(g, n); s.append(pair);
+
+  // футер
+  const foot = h('div', 'foot');
+  const l = h('div'); l.append(h('div', 'b', R.brand), h('div', 'm', R.motto));
+  const rr = h('div'); rr.append(h('div', 'ig', 'Instagram: ' + R.instagram), h('div', 'fine', R.fine));
+  foot.append(l, rr); s.append(foot);
+}
+
+/* ================= масштаб под экран ================= */
+function fit() {
+  const w = document.getElementById('stage').clientWidth, k = Math.min(1, w / 1080);
+  document.getElementById('scaler').style.transform = `scale(${k})`;
+  const sz = document.getElementById('sizer'); sz.style.width = 1080 * k + 'px'; sz.style.height = 1440 * k + 'px';
+}
+
+/* ================= PNG ================= */
+const statusEl = document.getElementById('status');
+async function exportPng() {
+  const btn = document.getElementById('save-png');
+  if (!window.html2canvas) { statusEl.textContent = 'Сүрөт куралы жүктөлгөн жок. Баракты кайра ачып көрүңүз.'; return; }
+  btn.disabled = true; statusEl.textContent = 'PNG даярдалууда…';
+  try {
+    await document.fonts.ready;
+    const canvas = await html2canvas(document.getElementById('sheet'), {
+      scale: 2, backgroundColor: '#FFFFFF', useCORS: true,
+      onclone: (doc) => { const sc = doc.getElementById('scaler'); sc.style.transform = 'none'; const sz = doc.getElementById('sizer'); sz.style.width = '1080px'; sz.style.height = '1440px'; }
+    });
+    const blob = await new Promise((res) => canvas.toBlob(res, 'image/png'));
+    const name = `KAINAP_${REPORT.student.replace(/\s+/g, '_')}_${REPORT.date}.png`;
+    const dl = window.claude ? await window.claude.use('downloads') : null;
+    if (dl) {
+      try { await dl.save({ filename: name, data: blob }); statusEl.textContent = 'PNG сакталды.'; }
+      catch (e) {
+        if (e && e.code === 'declined') statusEl.textContent = 'Сактоо жокко чыгарылды.';
+        else showPreview(blob, 'Түз сактоо мүмкүн болгон жок.');
+      }
+    } else showPreview(blob, '');
+  } catch (e) { statusEl.textContent = 'PNG түзүүдө ката кетти. Кайра аракет кылыңыз.'; }
+  btn.disabled = false;
+}
+function showPreview(blob, msg) {
+  const img = document.getElementById('preview-img'); img.src = URL.createObjectURL(blob);
+  document.getElementById('preview').hidden = false;
+  statusEl.textContent = (msg ? msg + ' ' : '') + 'Төмөндөгү сүрөттү сактаңыз.';
+}
+
+render(REPORT); fit();
+window.addEventListener('resize', fit);
+document.getElementById('save-png').addEventListener('click', exportPng);
+</script>

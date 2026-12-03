@@ -1,0 +1,108 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../engine/style.css">
+<style>
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;font-family:'Nunito',sans-serif;background:#0B0D2A!important}
+#stage{display:none}
+#bg{position:absolute;inset:0;background:radial-gradient(900px 600px at 20% 20%,rgba(68,71,255,.28),transparent 70%),radial-gradient(800px 600px at 85% 85%,rgba(68,71,255,.22),transparent 70%),#0B0D2A}
+#dots{position:absolute;inset:-200px;background-image:radial-gradient(rgba(255,255,255,.09) 1.4px,transparent 1.6px);background-size:36px 36px}
+#persp{position:absolute;inset:0;perspective:2200px}
+#world{position:absolute;left:0;top:0;width:10px;height:10px;transform-style:preserve-3d}
+#page{position:absolute;left:0;top:0;width:760px;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 40px 120px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.1)}
+#page>img,#page .ph img{display:block;width:100%}
+#page .ph{position:relative;margin:20px 22px 22px;border-radius:6px;overflow:hidden}
+.mk{position:absolute;background:#A6F77B;mix-blend-mode:multiply;border-radius:6px;transform-origin:0 50%;transform:scaleX(0)}
+#circ{position:absolute;left:0;top:0;overflow:visible;filter:drop-shadow(0 0 6px rgba(140,255,90,.9)) drop-shadow(0 0 16px rgba(140,255,90,.5))}
+#lbl{position:absolute;left:500px;top:1150px;background:#4447FF;color:#fff;font-weight:900;font-size:34px;padding:10px 22px;border-radius:40px;white-space:nowrap;box-shadow:0 10px 30px rgba(68,71,255,.5);transform-origin:0 50%}
+#lbl small{font-size:22px;opacity:.85;letter-spacing:2px;margin-left:8px}
+#stagec{position:absolute;left:900px;top:1020px;width:470px;background:#fff;padding:12px;border-radius:18px;box-shadow:0 40px 120px rgba(0,0,0,.55)}
+#stagec img{display:block;width:100%;border-radius:10px}
+#stagec .t{position:absolute;left:24px;bottom:-26px;background:#14163A;color:#fff;font-weight:900;font-size:28px;padding:8px 20px;border-radius:30px;border:2px solid #4447FF}
+#cnt{position:absolute;inset:0;opacity:0}
+#ringw{position:absolute;left:960px;top:500px;width:560px;height:560px;margin:-280px 0 0 -280px}
+#ringw .t{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff}
+#ringw .l{font-weight:900;font-size:40px;letter-spacing:12px;color:#A9ABFF}
+#ringw .n{font-weight:900;font-size:200px;line-height:1;font-variant-numeric:tabular-nums}
+#ringw .o{font-weight:800;font-size:44px;margin-top:4px}
+#yr{position:absolute;left:1120px;top:500px;transform:translateY(-50%);color:#fff;opacity:0;white-space:nowrap}
+#yr .b{font-weight:900;font-size:250px;line-height:.85;color:#8CFF5A;text-shadow:0 0 30px rgba(140,255,90,.55)}
+#yr .s{font-weight:900;font-size:76px;line-height:1.05}
+#yr .m{font-weight:800;font-size:38px;color:#A9ABFF;margin-top:8px}
+#shade{position:absolute;left:0;right:0;bottom:0;height:320px;background:linear-gradient(rgba(11,13,42,0),rgba(11,13,42,.92) 75%)}
+</style></head><body>
+<div id="bg"><div id="dots"></div></div>
+<div id="persp"><div id="world">
+  <div id="page">
+    <img src="img/p_header.png"><img src="img/p_title.png"><img src="img/p_lead.png">
+    <div class="ph"><img src="img/article_photo.jpg" id="phimg"></div>
+    <div class="mk" id="m1"></div><div class="mk" id="m2"></div>
+    <svg id="circ" width="760" height="1800"><path id="cp" fill="none" stroke="#8CFF5A" stroke-width="7" stroke-linecap="round"/></svg>
+  </div>
+  <div id="lbl">1-ОРУН<small>ХИМИЯ</small></div>
+  <div id="stagec"><img src="img/olymp.jpg"><div class="t">Бишкек · 2023</div></div>
+</div></div>
+<div id="cnt">
+  <div id="ringw"><svg width="560" height="560" viewBox="0 0 560 560">
+    <circle cx="280" cy="280" r="250" fill="#14163A"/>
+    <circle cx="280" cy="280" r="220" fill="none" stroke="#24276B" stroke-width="22"/>
+    <circle id="arc" cx="280" cy="280" r="220" fill="none" stroke="#4447FF" stroke-width="22" stroke-linecap="round" transform="rotate(-90 280 280)" style="filter:drop-shadow(0 0 12px rgba(68,71,255,.9))"/>
+    <circle id="tip" cx="280" cy="60" r="15" fill="#fff"/></svg>
+    <div class="t"><div class="l">ОРТ</div><div class="n" id="num">0</div><div class="o">/ 150 упай</div></div></div>
+  <div id="yr"><div class="b">4</div><div class="s">жылдан бери</div><div class="m">окуучуларды даярдайм</div></div>
+</div>
+<div id="shade"></div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=x=>Math.min(1,Math.max(0,x)),eo=x=>1-Math.pow(1-cl(x),3),eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const back=x=>{x=cl(x);const c=1.6;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+// раскладка страницы: header 101, title 504, lead 170
+const K=760/1206, Y0=101+504+170+20, PW=716, PK=PW/1200;
+// маркеры (в координатах страницы)
+function box(el,x0,y0,x1,y1){Object.assign(el.style,{left:x0+'px',top:y0+'px',width:(x1-x0)+'px',height:(y1-y0)+'px'});}
+const ty=101; // строка 3 и 4 заголовка в p_title: (y src 439–517, 520–599)
+box($("m1"),300*K-6,ty+439*K+4,754*K+6,ty+517*K+2);
+box($('m2'),37*K-6,ty+520*K+4,986*K+6,ty+599*K+2);
+// круг вокруг диплома
+const dx0=22+500*PK,dx1=22+765*PK,dy0=Y0+820*PK,dy1=Y0+1010*PK,ccx=(dx0+dx1)/2,ccy=(dy0+dy1)/2,rx=(dx1-dx0)/2+34,ry=(dy1-dy0)/2+30;
+let d='';for(let i=0;i<=80;i++){const a=-2.2+i/80*2*Math.PI*1.08;const w=1+0.04*Math.sin(i*0.5);d+=(i?'L':'M')+(ccx+rx*w*Math.cos(a)).toFixed(1)+' '+(ccy+ry*w*Math.sin(a)).toFixed(1);}
+const cp=$('cp');cp.setAttribute('d',d);const CL=cp.getTotalLength();cp.style.strokeDasharray=CL;
+$('lbl').style.left=(dx1+40)+'px';$('lbl').style.top=(dy1+10)+'px';
+// камера: [t, cx, cy, s, rotY, rotX]
+const KF=[[0,380,40,2.6,-7,5],[1.0,380,300,1.55,-10,6],[1.95,380,370,1.42,-8,5],[2.55,420,ccy,1.12,-6,4],[3.25,440,ccy+10,1.02,-4,3],[3.82,720,ccy-120,0.74,-6,3]];
+function cam(t){let i=0;while(i<KF.length-1&&t>KF[i+1][0])i++;const A=KF[i],B=KF[Math.min(i+1,KF.length-1)];
+  const u=B===A?0:eio((t-A[0])/(B[0]-A[0]));return A.map((v,j)=>v+(B[j]-v)*u).slice(1);}
+const arc=$('arc'),C=2*Math.PI*220;arc.style.strokeDasharray=C;
+const W=3.8; // вжух к счётчику
+window.renderAt=t=>{
+  const [cx,cy,s,ry_,rx_]=cam(Math.min(t,W));
+  // вжух: мир уезжает влево с размытием
+  const w=eio((t-W)/0.32), wv=Math.sin(Math.PI*cl((t-W)/0.32));
+  const world=$('world');
+  world.style.transformOrigin=`${cx}px ${cy}px`;
+  world.style.transform=`translate(${960-cx-w*2600}px,${520-cy}px) scale(${s}) rotateY(${ry_}deg) rotateX(${rx_}deg)`;
+  world.style.filter=wv>0.02?`blur(${wv*18}px)`:'none';world.style.opacity=t>W+0.32?0:1;
+  $('dots').style.transform=`translate(${-t*14-w*400}px,${-t*6}px)`;
+  // маркер
+  $('m1').style.transform=`scaleX(${eio((t-1.1)/0.4)})`;$('m2').style.transform=`scaleX(${eio((t-1.45)/0.5)})`;
+  // круг и подпись
+  cp.style.strokeDashoffset=CL*(1-eio((t-2.55)/0.5));
+  const lE=back((t-2.9)/0.45);$('lbl').style.opacity=cl((t-2.9)/0.15);$('lbl').style.transform=`scale(${Math.max(0,lE)})`;
+  // фото сцены
+  const sE=eo((t-3.2)/0.55);$('stagec').style.opacity=sE;$('stagec').style.transform=`translate(${(1-sE)*500}px,${(1-sE)*40}px) rotate(${3*sE}deg)`;
+  $('phimg').style.transform=`scale(${1+0.02*t})`;
+  // сцена счётчика
+  const c=$('cnt'),ce=eio((t-W-0.08)/0.3),cv=Math.sin(Math.PI*cl((t-W-0.08)/0.3));
+  const ex=eio((t-7.05)/0.28);
+  c.style.opacity=t<W?0:1;
+  c.style.transform=`translateX(${(1-ce)*1600}px) scale(${1+0.015*(t-W)+ex*0.6})`;
+  c.style.filter=(cv>0.02||ex>0.02)?`blur(${cv*18+ex*24}px)`:'none';
+  c.style.opacity=Math.min(t<W?0:1,1-ex);
+  const k=eio((t-4.45)/0.9);const v=148*k;$('num').textContent=Math.round(v);
+  arc.style.strokeDashoffset=C*(1-v/150);const a=(v/150)*2*Math.PI-Math.PI/2;
+  $('tip').setAttribute('cx',280+220*Math.cos(a));$('tip').setAttribute('cy',280+220*Math.sin(a));$('tip').style.opacity=k>0.01?1:0;
+  const pop=t>5.35?1+0.06*Math.sin(Math.PI*cl((t-5.35)/0.3)):1;$('num').style.transform=`scale(${pop})`;
+  // 4 жыл: кольцо уходит влево
+  const y=eio((t-6.5)/0.45);
+  $('ringw').style.transform=`translateX(${-y*420}px) scale(${1-0.22*y})`;
+  const yb=back((t-6.62)/0.5);$('yr').style.opacity=cl((t-6.62)/0.2);$('yr').style.transform=`translate(${(1-yb)*80-120*0}px,-50%)`;
+};
+</script></body></html>

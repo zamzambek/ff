@@ -13,18 +13,7 @@ html,body{margin:0;width:1920px;height:1080px;background:#000!important;overflow
 <script>
 let CAPS=[];
 const ease=x=>{x=Math.min(1,Math.max(0,x));return 1-Math.pow(1-x,3)};
-function setCaps(c,stt){
-  let open=false;
-  CAPS=c.map(([a,b,txt])=>{
-    const words=txt.split(' ').map(w=>{let s=w,k=open;if(s.startsWith('*')){k=true;s=s.slice(1);}let close=false;if(s.includes('*')){close=true;s=s.replace('*','');}open=close?false:k;return {w:s,k};});
-    const st=stt.filter(x=>x.start>=a-0.05&&x.start<b-0.05);
-    words.forEach((w,i)=>{
-      if(st.length===words.length){w.s=st[i].start;w.e=st[i].end;}
-      else if(st.length){const j=Math.min(st.length-1,Math.floor(i*st.length/words.length));const j2=Math.min(st.length-1,Math.floor((i+1)*st.length/words.length-1e-9));w.s=st[j].start;w.e=st[j2].end;if(i&&w.s<words[i-1].s+0.08)w.s=words[i-1].s+0.08;}
-      else {w.s=a+(b-a)*i/words.length;w.e=a+(b-a)*(i+1)/words.length;}
-    });
-    return {a,b,words};});
-}
+function setCaps(c){CAPS=c.map(([a,b,ws])=>({a,b,words:ws.map(([w,k,s,e])=>({w,k,s,e}))}));}
 const cap=document.getElementById('cap'),pill=document.getElementById('pill');
 let shown=null,spans=[];
 window.renderAt=(t)=>{

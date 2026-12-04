@@ -1,0 +1,57 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;width:1080px;height:1080px;overflow:hidden}
+#c{position:relative;width:1080px;height:1080px;overflow:hidden;background:radial-gradient(circle at 50% 42%,#4A55FF 0%,#3A3CF4 45%,#2C2ED6 100%)}
+.logo{position:absolute}
+</style></head><body><div id="c"></div>
+<script>
+const LW=780,k=LW/478,LX=(1080-LW)/2+6,LY=(1080-301*k)/2+48,X=x=>LX+x*k,Y=y=>LY+y*k;
+const c=document.getElementById('c');
+// tiny snow dots (deterministic)
+let s=7;const R=()=>(s=(s*16807)%2147483647)/2147483647;
+let dots='';for(let i=0;i<150;i++){const x=R()*1080,y=R()*1080,r=1.5+R()*3.5;dots+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="#fff" opacity="${(0.35+R()*0.55).toFixed(2)}"/>`;}
+const snow=(d)=>`<path d="${d}" fill="#FFFFFF" stroke="#D3E0FF" stroke-width="3" style="filter:drop-shadow(0 6px 5px rgba(10,10,80,.4))"/>`;
+const cap=(x0,x1,y)=>{const x=X(x0),w=X(x1)-X(x0),yy=Y(y);const n=Math.max(3,Math.round(w/55));
+ let d=`M${x-8} ${yy+8} C${x-10} ${yy-22} ${x+w*0.2} ${yy-30} ${x+w*0.35} ${yy-20} C${x+w*0.5} ${yy-34} ${x+w*0.8} ${yy-30} ${x+w+8} ${yy+2} C${x+w+16} ${yy+14} ${x+w+6} ${yy+22} ${x+w} ${yy+18}`;
+ for(let i=n;i>0;i--){const cx=x+w*(i-0.5)/n,dep=(i%2?26:14);d+=` C${cx+12} ${yy+dep} ${cx-12} ${yy+dep} ${cx-16} ${yy+14}`;}
+ return snow(d+` C${x} ${yy+20} ${x-12} ${yy+18} ${x-8} ${yy+8} Z`);};
+const defs=`<defs>
+ <pattern id="knit" width="18" height="16" patternUnits="userSpaceOnUse">
+  <rect width="18" height="16" fill="#D42330"/>
+  <path d="M1 1 L9 13 M17 1 L9 13" stroke="#B0141F" stroke-width="7" stroke-linecap="round"/>
+  <path d="M2 2 L8 10 M16 2 L10 10" stroke="#EF4450" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+ </pattern>
+ <pattern id="rib" width="14" height="10" patternUnits="userSpaceOnUse">
+  <rect width="14" height="10" fill="#C91D2A"/><rect x="0" width="7" height="10" fill="#E2333F"/><rect x="1.5" width="2" height="10" fill="#F25A64" opacity=".7"/>
+ </pattern>
+ <pattern id="ribh" width="10" height="14" patternUnits="userSpaceOnUse">
+  <rect width="10" height="14" fill="#C91D2A"/><rect y="0" width="10" height="7" fill="#E2333F"/>
+ </pattern>
+ <radialGradient id="shade" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#3a0006" stop-opacity=".45"/></radialGradient>
+ <linearGradient id="shadeV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#3a0006" stop-opacity=".35"/></linearGradient>
+ <filter id="fuzz" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter>
+ <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#0A0A50" flood-opacity=".45"/></filter>
+</defs>`;
+// beanie, local coords: brim bottom center at 0,0 ; width 220
+const dome='M-96 -40 C-104 -120 -60 -178 0 -180 C60 -178 104 -120 96 -40 Z';
+const hat=`<g filter="url(#sh)">
+ <path d="${dome}" fill="url(#knit)"/><path d="${dome}" fill="url(#shade)"/>
+ <g filter="url(#fuzz)"><circle cx="0" cy="-192" r="44" fill="#E83845"/></g>
+ <g filter="url(#fuzz)" opacity=".9">${Array.from({length:40},(_,i)=>{const a=i*2.4,r=8+(i%5)*7;return `<circle cx="${(Math.cos(a)*r).toFixed(1)}" cy="${(-192+Math.sin(a)*r).toFixed(1)}" r="${5+(i%3)*2}" fill="${i%3?'#C41C28':'#F2626C'}"/>`}).join('')}</g>
+ <rect x="-110" y="-52" width="220" height="56" rx="24" fill="url(#rib)"/><rect x="-110" y="-52" width="220" height="56" rx="24" fill="url(#shadeV)"/>
+</g>`;
+// hat sits on P top-left corner, tilted
+const hx=X(292),hy=Y(44);
+// scarf around P stem (x 272..328 logo), y ~ 228..262
+const sx0=X(264),sx1=X(338),sy=Y(224),sh=Y(262)-Y(224);
+const band=`M${sx0} ${sy+6} C${(sx0+sx1)/2} ${sy+20} ${(sx0+sx1)/2} ${sy+20} ${sx1} ${sy+4} L${sx1+4} ${sy+sh} C${(sx0+sx1)/2} ${sy+sh+18} ${(sx0+sx1)/2} ${sy+sh+18} ${sx0-4} ${sy+sh+2} Z`;
+const kx=sx1-6,ky=sy+sh/2+6;
+const tail=(ang,len,w)=>{const fr=Array.from({length:6},(_,i)=>`<path d="M${-w/2+4+i*(w-8)/5} ${len} l${(i%2?2:-2)} 22" stroke="#C91D2A" stroke-width="6" stroke-linecap="round"/>`).join('');
+ return `<g transform="translate(${kx} ${ky}) rotate(${ang})"><rect x="${-w/2}" y="0" width="${w}" height="${len}" rx="8" fill="url(#ribh)"/><rect x="${-w/2}" y="${len-46}" width="${w}" height="12" fill="#8E0F19" opacity=".8"/><rect x="${-w/2}" y="${len-26}" width="${w}" height="8" fill="#8E0F19" opacity=".8"/><rect x="${-w/2}" y="0" width="${w}" height="${len}" rx="8" fill="url(#shadeV)"/>${fr}</g>`;};
+const scarf=`<g filter="url(#sh)">${tail(-28,150,58)}${tail(-6,120,54)}
+ <path d="${band}" fill="url(#ribh)"/><path d="${band}" fill="url(#shadeV)"/>
+ <g filter="url(#fuzz)"><ellipse cx="${kx}" cy="${ky}" rx="30" ry="34" fill="#D42330"/></g><ellipse cx="${kx-6}" cy="${ky-8}" rx="12" ry="10" fill="#F25A64" opacity=".5"/></g>`;
+const over=cap(160,236,15)+cap(390,470,15)+cap(52,90,20);
+c.innerHTML=`<svg style="position:absolute;inset:0" width="1080" height="1080">${defs}${dots}</svg>
+<img class="logo" src="../kainap-logo-white.png" style="left:${LX}px;top:${LY}px;width:${LW}px;filter:drop-shadow(0 10px 18px rgba(10,10,80,.4))">
+<svg style="position:absolute;inset:0" width="1080" height="1080">${defs}${over}<g transform="translate(${hx} ${hy}) rotate(-15) scale(1.05)">${hat}</g>${scarf}</svg>`;
+</script></body></html>

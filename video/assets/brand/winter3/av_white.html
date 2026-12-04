@@ -1,0 +1,38 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;width:1080px;height:1080px;overflow:hidden}#c{position:relative;width:1080px;height:1080px;overflow:hidden}
+</style></head><body><div id="c"></div><script>
+const v='white';
+const LW=760,k=LW/478,LX=(1080-LW)/2,LY=(1080-301*k)/2+(v==='garland'?30:10),X=x=>LX+x*k,Y=y=>LY+y*k;
+let s=11;const R=()=>(s=(s*16807)%2147483647)/2147483647;
+const dots=(n,col,op)=>{let d='';for(let i=0;i<n;i++){const x=R()*1080,y=R()*1080,r=1.5+R()*3.5;d+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="${col}" opacity="${(op*(0.4+R()*0.6)).toFixed(2)}"/>`;}return d;};
+const flake=(x,y,sz,col,op,sw=4)=>{let p='';for(let i=0;i<6;i++){const a=i*Math.PI/3,ex=Math.cos(a)*sz,ey=Math.sin(a)*sz,mx=ex*.55,my=ey*.55;
+ p+=`M0 0 L${ex} ${ey} `;for(const t of[-1,1]){const b=a+t*Math.PI/3;p+=`M${mx} ${my} L${mx+Math.cos(b)*sz*.32} ${my+Math.sin(b)*sz*.32} `;}}
+ return `<path transform="translate(${x} ${y})" d="${p}" stroke="${col}" stroke-opacity="${op}" stroke-width="${sw}" stroke-linecap="round" fill="none"/>`;};
+const snowCap=(x0,x1,y,stroke='#D3E0FF')=>{const x=X(x0),w=X(x1)-X(x0),yy=Y(y);const n=Math.max(3,Math.round(w/55));
+ let d=`M${x-8} ${yy+8} C${x-10} ${yy-20} ${x+w*0.2} ${yy-28} ${x+w*0.35} ${yy-19} C${x+w*0.5} ${yy-32} ${x+w*0.8} ${yy-28} ${x+w+8} ${yy+2} C${x+w+16} ${yy+14} ${x+w+6} ${yy+20} ${x+w} ${yy+17}`;
+ for(let i=n;i>0;i--){const cx=x+w*(i-0.5)/n,dep=(i%2?24:13);d+=` C${cx+12} ${yy+dep} ${cx-12} ${yy+dep} ${cx-16} ${yy+13}`;}
+ return `<path d="${d} C${x} ${yy+19} ${x-12} ${yy+17} ${x-8} ${yy+8} Z" fill="#fff" stroke="${stroke}" stroke-width="3" style="filter:drop-shadow(0 5px 4px rgba(10,10,80,.35))"/>`;};
+const icicles=(x0,x1,y,n,maxL,col='#EAF2FF')=>{let d='';const w=X(x1)-X(x0);for(let i=0;i<n;i++){const cx=X(x0)+w*(i+0.5)/n,L=maxL*(0.45+((i*37)%10)/18),hw=w/n*0.34;
+ d+=`<path d="M${cx-hw} ${Y(y)-2} Q${cx-hw*0.3} ${Y(y)+L*0.6} ${cx} ${Y(y)+L} Q${cx+hw*0.3} ${Y(y)+L*0.6} ${cx+hw} ${Y(y)-2} Z" fill="${col}" opacity=".95"/><path d="M${cx-hw*0.35} ${Y(y)+4} L${cx-hw*0.05} ${Y(y)+L*0.7}" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/>`;}return d;};
+const parts=(new URLSearchParams(location.search).get('p')||'flake').split(',');const has=p=>parts.includes(p);
+const BL='#3A3CF4';
+let bg='radial-gradient(circle at 50% 40%,#FFFFFF 0%,#F4F6FF 60%,#E6ECFF 100%)',logo='../kainap-logo.png',back='',front='',lf='filter:drop-shadow(0 10px 18px rgba(40,40,160,.22))';
+back=dots(70,'#A9B6FF',.75)+flake(175,205,40,'#9AA8FF',.55,3.5)+flake(905,240,28,'#9AA8FF',.5,3.5)+flake(915,880,46,'#9AA8FF',.45,3.5)+flake(160,870,32,'#9AA8FF',.5,3.5);
+if(has('flake')){const br=(vx,vy,ang)=>{const a=ang*Math.PI/180,L=36,ex=vx+Math.cos(a)*L,ey=vy+Math.sin(a)*L,mx=vx+Math.cos(a)*L*.5,my=vy+Math.sin(a)*L*.5;let d=`M${X(vx)} ${Y(vy)} L${X(ex)} ${Y(ey)}`;
+  for(const t of[-1,1]){const b=a+t*Math.PI/3;d+=` M${X(mx)} ${Y(my)} L${X(mx+Math.cos(b)*15)} ${Y(my+Math.sin(b)*15)}`;}return d;};
+ const tw=(x,y,dir)=>{let q='';for(const t of[-1,1]){q+=` M${X(x)} ${Y(y)} L${X(x+t*14)} ${Y(y+dir*12)}`;}return q;};
+ front+=`<path d="${br(122,104,-30)+br(122,162,30)+br(13,162,150)+br(13,104,210)}${tw(68,58,-1)}" stroke="${BL}" stroke-width="${12*k}" stroke-linecap="round" fill="none"/>`;}
+if(has('snow'))front+=snowCap(160,240,17,'#C7D3FF')+snowCap(272,470,17,'#C7D3FF')+(has('flake')?'':snowCap(52,90,22,'#C7D3FF'));
+if(has('ice')){const ic=(x0,x1,y,n,maxL)=>{let d='';const w=X(x1)-X(x0);for(let i=0;i<n;i++){const cx=X(x0)+w*(i+0.5)/n,L=maxL*(0.45+((i*37)%10)/18),hw=w/n*0.34;
+  d+=`<path d="M${cx-hw} ${Y(y)-2} Q${cx-hw*0.3} ${Y(y)+L*0.6} ${cx} ${Y(y)+L} Q${cx+hw*0.3} ${Y(y)+L*0.6} ${cx+hw} ${Y(y)-2} Z" fill="url(#icg)"/><path d="M${cx-hw*0.35} ${Y(y)+4} L${cx-hw*0.05} ${Y(y)+L*0.7}" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".95"/>`;}return d;};
+ front+=`<defs><linearGradient id="icg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FA2FF"/><stop offset="1" stop-color="#CFE0FF"/></linearGradient></defs>`+ic(330,400,201,4,95)+ic(168,248,286,3,105)+ic(276,326,286,2,80);}
+if(has('lights')){let w=`M${X(60)} ${Y(14)} Q${X(115)} ${Y(70)} ${X(198)} ${Y(4)} Q${X(230)} ${Y(-14)} ${X(262)} ${Y(28)} Q${X(370)} ${Y(-40)} ${X(488)} ${Y(30)}`;
+ if(has('flake'))w=`M${X(150)} ${Y(30)} Q${X(198)} ${Y(-24)} ${X(250)} ${Y(30)} Q${X(370)} ${Y(-40)} ${X(488)} ${Y(30)}`;
+ const P=document.createElementNS('http://www.w3.org/2000/svg','path');P.setAttribute('d',w);const st=document.createElementNS('http://www.w3.org/2000/svg','svg');st.appendChild(P);document.body.appendChild(st);
+ const cols=['#FFC21A','#FF3D52','#22C77A','#2FA8FF','#FF8A1F','#FF3D52','#22C77A','#FFC21A','#2FA8FF'];const L=P.getTotalLength();let bl='';
+ for(let i=0;i<cols.length;i++){const p=P.getPointAtLength(L*(i+0.5)/cols.length),c=cols[i];
+  bl+=`<circle cx="${p.x}" cy="${p.y+22}" r="28" fill="${c}" opacity=".28" style="filter:blur(9px)"/><rect x="${p.x-6}" y="${p.y-2}" width="12" height="10" rx="2" fill="#5A5F8C"/><ellipse cx="${p.x}" cy="${p.y+23}" rx="14" ry="19" fill="${c}"/><ellipse cx="${p.x-3}" cy="${p.y+16}" rx="3.5" ry="5.5" fill="#fff" opacity=".75"/>`;}
+ st.remove();front+=`<path d="${w}" stroke="#1C1F5E" stroke-width="4" fill="none"/>${bl}`;}
+const c=document.getElementById('c');c.style.background=bg;
+c.innerHTML=`<svg style="position:absolute;inset:0" width="1080" height="1080">${back}</svg><img src="${logo}" style="position:absolute;left:${LX}px;top:${LY}px;width:${LW}px;${lf}"><svg style="position:absolute;inset:0" width="1080" height="1080">${front}</svg>`;
+</script></body></html>

@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;width:1080px;height:1080px;overflow:hidden}#c{position:relative;width:1080px;height:1080px;overflow:hidden}
+</style></head><body><div id="c"></div><script>
+const q=new URLSearchParams(location.search);const pal=q.get('pal')||'multi',opt=(q.get('o')||'').split(',');const has=x=>opt.includes(x);
+const LW=740,k=LW/478,LX=(1080-LW)/2,LY=(1080-301*k)/2+40,X=x=>LX+x*k,Y=y=>LY+y*k;
+let s=5;const R=()=>(s=(s*16807)%2147483647)/2147483647;
+let back='';
+for(let i=0;i<90;i++){const x=R()*1080,y=R()*1080,r=1.2+R()*3;back+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="#fff" opacity="${(0.2+R()*0.5).toFixed(2)}"/>`;}
+const PAL={multi:['#FFC21A','#FF3D52','#22D37F','#38B2FF','#FF8A1F','#C86BFF'],warm:['#FFD36B','#FFC24A','#FFE29A'],brand:['#8CFF5A','#FFFFFF','#6E8BFF','#8CFF5A','#5CC8FF']};
+const cols=PAL[pal];
+if(has('bokeh')){const sc=pal==='warm'?'#FFE29A':'#FFFFFF';for(let i=0;i<10;i++){const x=R()*1080,y=R()*1080;if(Math.hypot(x-540,y-560)<330){i--;continue;}const z=8+R()*12;back+=`<path transform="translate(${x} ${y})" d="M0 ${-z} Q${z*0.15} ${-z*0.15} ${z} 0 Q${z*0.15} ${z*0.15} 0 ${z} Q${-z*0.15} ${z*0.15} ${-z} 0 Q${-z*0.15} ${-z*0.15} 0 ${-z} Z" fill="${sc}" opacity="${0.5+R()*0.4}" style="filter:drop-shadow(0 0 6px ${sc})"/>`;}}
+const flake=(x,y,sz,op)=>{let p='';for(let i=0;i<6;i++){const a=i*Math.PI/3,ex=Math.cos(a)*sz,ey=Math.sin(a)*sz,mx=ex*.55,my=ey*.55;p+=`M0 0 L${ex} ${ey} `;for(const t of[-1,1]){const b=a+t*Math.PI/3;p+=`M${mx} ${my} L${mx+Math.cos(b)*sz*.32} ${my+Math.sin(b)*sz*.32} `;}}
+ return `<path transform="translate(${x} ${y})" d="${p}" stroke="#fff" stroke-opacity="${op}" stroke-width="3.5" stroke-linecap="round" fill="none"/>`;};
+if(!has('bokeh'))back+=flake(170,200,38,.18)+flake(920,230,26,.2)+flake(910,880,44,.16)+flake(165,880,30,.18);
+let front='';
+const snowCap=(x0,x1,y)=>{const x=X(x0),w=X(x1)-X(x0),yy=Y(y);const n=Math.max(3,Math.round(w/55));
+ let d=`M${x-8} ${yy+8} C${x-10} ${yy-20} ${x+w*0.2} ${yy-28} ${x+w*0.35} ${yy-19} C${x+w*0.5} ${yy-32} ${x+w*0.8} ${yy-28} ${x+w+8} ${yy+2} C${x+w+16} ${yy+14} ${x+w+6} ${yy+20} ${x+w} ${yy+17}`;
+ for(let i=n;i>0;i--){const cx=x+w*(i-0.5)/n,dep=(i%2?24:13);d+=` C${cx+12} ${yy+dep} ${cx-12} ${yy+dep} ${cx-16} ${yy+13}`;}
+ return `<path d="${d} C${x} ${yy+19} ${x-12} ${yy+17} ${x-8} ${yy+8} Z" fill="#fff" stroke="#D3E0FF" stroke-width="3" style="filter:drop-shadow(0 5px 4px rgba(0,0,30,.45))"/>`;};
+if(has('flake')){const br=(vx,vy,ang)=>{const a=ang*Math.PI/180,L=36,ex=vx+Math.cos(a)*L,ey=vy+Math.sin(a)*L,mx=vx+Math.cos(a)*L*.5,my=vy+Math.sin(a)*L*.5;let d=`M${X(vx)} ${Y(vy)} L${X(ex)} ${Y(ey)}`;
+ for(const t of[-1,1]){const b=a+t*Math.PI/3;d+=` M${X(mx)} ${Y(my)} L${X(mx+Math.cos(b)*15)} ${Y(my+Math.sin(b)*15)}`;}return d;};
+ front+=`<path d="${br(122,104,-30)+br(122,162,30)+br(13,162,150)+br(13,104,210)}" stroke="#fff" stroke-width="${12*k}" stroke-linecap="round" fill="none" style="filter:drop-shadow(0 0 14px rgba(140,150,255,.6))"/>`;}
+if(has('snow'))front+=snowCap(160,240,17)+snowCap(272,470,17)+snowCap(52,90,22);
+// garland: hooked on molecule top atom, sag, over K, sag, over P top-right, short tail down
+const mode=q.get('w')||'drape';
+let w;
+if(mode==='drape')w=`M${X(70)} ${Y(14)} Q${X(124)} ${Y(110)} ${X(196)} ${Y(14)} Q${X(258)} ${Y(-8)} ${X(276)} ${Y(14)} Q${X(372)} ${Y(118)} ${X(468)} ${Y(14)} Q${X(486)} ${Y(4)} ${X(484)} ${Y(70)}`;
+if(mode==='arc')w=`M${X(-40)} ${Y(-150)} Q${X(239)} ${Y(-30)} ${X(520)} ${Y(-150)}`;
+if(mode==='wrap')w=`M${X(-10)} ${Y(250)} C${X(100)} ${Y(330)} ${X(200)} ${Y(-40)} ${X(300)} ${Y(-10)} C${X(400)} ${Y(20)} ${X(420)} ${Y(140)} ${X(500)} ${Y(110)}`;
+const P=document.createElementNS('http://www.w3.org/2000/svg','path');P.setAttribute('d',w);const st=document.createElementNS('http://www.w3.org/2000/svg','svg');st.appendChild(P);document.body.appendChild(st);
+const L=P.getTotalLength(),N=+(q.get('n')||11);let bl='';
+for(let i=0;i<N;i++){const t=(i+0.5)/N,p=P.getPointAtLength(L*t),p2=P.getPointAtLength(Math.min(L,L*t+2));const ang=Math.atan2(p2.y-p.y,p2.x-p.x)*180/Math.PI;const c=cols[i%cols.length];
+ bl+=`<g transform="translate(${p.x} ${p.y}) rotate(${ang*0.35})"><circle cx="0" cy="22" r="30" fill="${c}" opacity=".45" style="filter:blur(10px)"/><rect x="-6" y="-2" width="12" height="11" rx="2" fill="#2A2E6E"/><ellipse cx="0" cy="24" rx="14" ry="19" fill="${c}"/><ellipse cx="-4" cy="17" rx="3.5" ry="6" fill="#fff" opacity=".75"/></g>`;}
+st.remove();
+front+=`<path d="${w}" stroke="#0B0C2E" stroke-width="4.5" fill="none" stroke-linecap="round"/>${bl}`;
+const bgs={navy:'radial-gradient(circle at 50% 45%,#2A2D9E 0%,#17196B 55%,#0C0D40 100%)',night:'radial-gradient(circle at 50% 40%,#1E2370 0%,#10123F 60%,#070820 100%)',brand:'radial-gradient(circle at 50% 42%,#3E41E8 0%,#2426B0 55%,#14157A 100%)'};
+const c=document.getElementById('c');c.style.background=bgs[q.get('bg')||'navy'];
+c.innerHTML=`<svg style="position:absolute;inset:0" width="1080" height="1080">${back}</svg><img src="../kainap-logo-white.png" style="position:absolute;left:${LX}px;top:${LY}px;width:${LW}px;filter:drop-shadow(0 0 24px rgba(120,130,255,.5))"><svg style="position:absolute;inset:0" width="1080" height="1080">${front}</svg>`;
+</script></body></html>

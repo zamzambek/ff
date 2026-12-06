@@ -2,43 +2,48 @@
 <html lang="ky">
 <head>
 <meta charset="utf-8">
-<title>KAINAP.KG — промо</title>
+<title>KAINAP.KG — промо v2</title>
 <style>
 @font-face{font-family:Osw;font-weight:700;src:url(../../assets/fonts/oswald-cyrillic-ext-700-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C88,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
 @font-face{font-family:Osw;font-weight:700;src:url(../../assets/fonts/oswald-cyrillic-700-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:Osw;font-weight:700;src:url(../../assets/fonts/oswald-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-:root{--blue:#3A3CF4;--blue2:#6B6DFF;--ink:#0A0A0F;--paper:#F3F2EE;--green:#25D366}
+:root{--blue:#3A3CF4;--paper:#F3F2EE;--green:#25D366}
 *{box-sizing:border-box}
 html,body{margin:0;background:#000}
 #stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#05061A;font-family:Inter,sans-serif;color:#fff}
+#cam{position:absolute;inset:0;transform-origin:50% 50%}
 .abs{position:absolute}
 .osw{font-family:Osw,Inter,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
-/* фон */
-#bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#12145A 0%,#070826 55%,#03040F 100%)}
-#bg .glow{position:absolute;width:1100px;height:1100px;border-radius:50%;filter:blur(120px);opacity:.55}
+.layer{position:absolute;inset:0;overflow:hidden;display:none}
+#bg{position:absolute;inset:-60px;background:radial-gradient(ellipse at 50% 40%,#16189A 0%,#080A33 55%,#03040F 100%)}
+#bg .glow{position:absolute;width:1100px;height:1100px;border-radius:50%;filter:blur(120px);opacity:.6}
 #bg .dots{position:absolute;inset:-100px;background-image:radial-gradient(rgba(140,150,255,.16) 2px,transparent 2.5px);background-size:44px 44px}
-.pt{position:absolute;border-radius:50%;background:#8C90FF;filter:blur(1px)}
-/* интро */
-#intro{position:absolute;inset:0;overflow:hidden}
-#intro img{position:absolute;height:1920px;left:50%;top:0;transform-origin:50% 40%}
-#intro .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,4,15,.55) 0%,rgba(3,4,15,.1) 35%,rgba(3,4,15,.55) 62%,rgba(3,4,15,.95) 100%)}
+.pt{position:absolute;border-radius:50%;background:#8C90FF}
 .big{position:absolute;left:0;right:0;text-align:center;line-height:.95}
-.big span{display:inline-block}
-#blue{position:absolute;inset:0;background:var(--blue);overflow:hidden}
-.sticker{display:inline-block;background:#fff;color:var(--blue);padding:4px 34px 10px;border-radius:18px}
+.sticker{display:inline-block;background:#fff;color:var(--blue);padding:4px 34px 12px;border-radius:18px}
+.stk2{display:inline-block;background:var(--blue);color:#fff;padding:4px 34px 12px;border-radius:18px}
+/* интро-видео */
+#intro img{position:absolute;top:0;height:1920px;left:0;transform-origin:50% 45%}
+#intro .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 26%,rgba(0,0,0,0) 62%,rgba(0,0,0,.75) 100%)}
+#blue{background:radial-gradient(ellipse at 50% 45%,#5557FF,#3A3CF4 50%,#2224B8)}
+#blue .ring{position:absolute;left:540px;top:900px;border-radius:50%;border:6px solid rgba(255,255,255,.35)}
 /* устройства */
-#world{position:absolute;inset:0;perspective:2600px;perspective-origin:50% 45%}
-#phone{position:absolute;left:0;top:0;width:636px;height:1340px;border-radius:92px;background:linear-gradient(145deg,#2B2C36,#0B0B10 40%,#1B1C24);padding:18px;
-  box-shadow:0 0 0 3px #3A3B48 inset,0 60px 120px rgba(0,0,0,.65),0 0 140px rgba(58,60,244,.35);transform-style:preserve-3d}
+#world{position:absolute;inset:0;perspective:2600px;perspective-origin:50% 45%;display:none}
+#phone{position:absolute;left:0;top:0;width:636px;height:1340px;border-radius:92px;background:linear-gradient(145deg,#2B2C36,#0B0B10 40%,#1B1C24);padding:18px;box-shadow:0 0 0 3px #3A3B48 inset,0 60px 120px rgba(0,0,0,.65),0 0 140px rgba(58,60,244,.35)}
 #scr{position:relative;width:600px;height:1304px;border-radius:74px;overflow:hidden;background:var(--paper)}
 #scr .status{position:absolute;left:0;top:0;width:600px;height:92px;background:var(--paper);z-index:5;font:600 30px Inter;color:#111}
 #scr .status .tm{position:absolute;left:66px;top:30px}
 #scr .status .isl{position:absolute;left:206px;top:20px;width:188px;height:54px;border-radius:30px;background:#000}
 #scr .status .ic{position:absolute;right:50px;top:34px;display:flex;gap:8px;align-items:flex-end}
-#scr .hdr{position:absolute;left:0;top:92px;width:600px;z-index:5}
-#scr .hdr img{width:600px;display:block}
+.hdr{position:absolute;left:0;top:92px;width:600px;height:97px;z-index:5;background:var(--paper);border-bottom:1px solid #DDDCD6}
+.hdr .lg{position:absolute;left:24px;top:22px;height:52px}
+.hdr .nav{position:absolute;left:186px;top:36px;font:600 20px Inter;letter-spacing:1.5px;color:#333}
+.hdr .tg2{position:absolute;left:294px;top:26px;width:147px;height:44px;border:2px solid #D5D4CE;display:flex;padding:3px}
+.hdr .tg2 span{flex:1;display:grid;place-items:center;font:600 19px Inter;letter-spacing:1px;color:#555;position:relative;z-index:1}
+.hdr .tg2 .knob{position:absolute;top:3px;left:3px;width:69px;height:34px;background:#000}
+.hdr .btn{position:absolute;left:457px;top:18px;width:119px;height:60px;background:var(--blue);color:#fff;font:600 20px Inter;letter-spacing:1.5px;display:grid;place-items:center}
 #view{position:absolute;left:0;top:189px;width:600px;height:1115px;overflow:hidden;background:var(--paper)}
-.scrn{position:absolute;left:0;top:0;width:600px;height:1115px;overflow:hidden;background:var(--paper)}
+.scrn{position:absolute;left:0;top:0;width:600px;height:1115px;overflow:hidden;background:var(--paper);display:none}
 .pg{position:absolute;left:0;top:0;width:1206px;transform-origin:0 0}
 .pg>img{display:block;width:1206px}
 .fab{position:absolute;right:28px;bottom:118px;width:62px;height:62px;border-radius:50%;background:#5FD068;display:grid;place-items:center;z-index:6;box-shadow:0 6px 16px rgba(0,0,0,.25)}
@@ -46,31 +51,28 @@ html,body{margin:0;background:#000}
 .qbar{position:absolute;left:0;bottom:86px;width:600px;z-index:5}
 .qbar img{width:600px;display:block}
 .glare{position:absolute;inset:0;border-radius:74px;background:linear-gradient(115deg,rgba(255,255,255,.18) 0%,rgba(255,255,255,0) 30%);pointer-events:none;z-index:9}
-.tap{position:absolute;width:130px;height:130px;margin:-65px 0 0 -65px;border-radius:50%;border:8px solid rgba(58,60,244,.8);background:rgba(58,60,244,.18);z-index:8;opacity:0}
-/* варианты ответа (в пикселях скриншота) */
+.tap{position:absolute;width:130px;height:130px;margin:-65px 0 0 -65px;border-radius:50%;border:8px solid rgba(58,60,244,.85);background:rgba(58,60,244,.2);z-index:8;opacity:0}
 .opt{position:absolute;left:111px;width:984px;height:162px;border:4px solid #E3E7F0;border-radius:36px;background:#fff;font:500 46px Inter;color:#1A1D29}
 .opt b{position:absolute;left:38px;top:30px;width:94px;height:94px;border-radius:20px;background:#F1F3F8;color:#5A6478;font:600 40px Inter;display:grid;place-items:center}
 .opt span{position:absolute;left:172px;top:50%;transform:translateY(-50%)}
 .opt.sel{border-color:#5B55F0;background:#EEF0FD}
 .opt.sel b{background:var(--blue);color:#fff}
-/* ноутбук */
-#laptop{position:absolute;left:0;top:0;width:860px;height:560px;transform-style:preserve-3d}
+#laptop{position:absolute;left:0;top:0;width:860px;height:560px}
 #laptop .lid{position:absolute;left:0;top:0;width:860px;height:530px;border-radius:30px;background:#16171E;padding:22px;box-shadow:0 0 0 3px #34353F inset,0 50px 100px rgba(0,0,0,.6)}
 #laptop .lid img{width:816px;height:486px;object-fit:cover;object-position:0 0;border-radius:10px;display:block}
 #laptop .base{position:absolute;left:-60px;top:526px;width:980px;height:34px;border-radius:0 0 40px 40px;background:linear-gradient(#C9CAD3,#7E808C)}
-/* заголовки сверху */
-.head{position:absolute;left:60px;right:60px;top:0;text-align:center;z-index:30}
+/* заголовки */
+.head{position:absolute;left:50px;right:50px;top:0;text-align:center;z-index:30;opacity:0}
 .ln{display:block;overflow:hidden;padding:4px 0}
 .ln>i{display:block;font-style:normal}
 .h1{font-size:104px;line-height:1.02}
 .h2{font-size:64px;line-height:1.05}
-.bl{color:#8F91FF}
-.chip{display:inline-flex;align-items:center;gap:18px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.18);border-radius:999px;padding:12px 30px;font:600 34px Inter;color:#D9DBFF}
-/* карточки */
-.card{position:absolute;background:rgba(14,16,48,.82);border:2px solid rgba(143,145,255,.45);border-radius:36px;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 60px rgba(58,60,244,.35);backdrop-filter:blur(10px)}
+.bl{color:#9395FF}
+.chip{display:inline-flex!important;align-items:center;gap:18px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.22);border-radius:999px;padding:12px 30px;font:700 32px Inter;letter-spacing:3px;color:#E0E1FF}
+.card{position:absolute;background:rgba(14,16,48,.85);border:2px solid rgba(143,145,255,.5);border-radius:36px;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 60px rgba(58,60,244,.35);z-index:31;opacity:0}
 .cnt{font-family:Osw;font-weight:700;color:#fff;line-height:1}
-.lbl{font:800 30px Inter;letter-spacing:3px;color:#B9BBFF;text-transform:uppercase}
-#res{position:absolute;left:120px;width:840px;background:#fff;color:#14152B;border-radius:44px;padding:46px 50px;box-shadow:0 40px 120px rgba(0,0,0,.6)}
+.lbl{font:800 30px Inter;letter-spacing:3px;color:#C2C4FF;text-transform:uppercase}
+#res{position:absolute;left:120px;width:840px;background:#fff;color:#14152B;border-radius:44px;padding:46px 50px;box-shadow:0 40px 120px rgba(0,0,0,.6);z-index:31;opacity:0}
 #res .t{font:800 30px Inter;letter-spacing:4px;color:var(--blue)}
 #res .ring{position:absolute;right:50px;top:40px;width:190px;height:190px}
 #res .sc{font-family:Osw;font-weight:700;font-size:120px;line-height:1.05;margin-top:10px}
@@ -82,90 +84,100 @@ html,body{margin:0;background:#000}
 #res .row .y{background:#1FB45A}
 #res .row .n{background:#F0435A}
 #res .row em{font-style:normal;margin-left:auto;color:#6A6C88;font-weight:600;font-size:28px}
-#res .ex{margin-top:16px;border-left:8px solid var(--blue);background:#EEF0FD;border-radius:16px;padding:22px 26px;font:500 30px/1.4 Inter;color:#23244A;overflow:hidden}
+#res .ex{border-left:8px solid var(--blue);background:#EEF0FD;border-radius:16px;font:500 30px/1.4 Inter;color:#23244A;overflow:hidden}
 #res .ex b{display:block;font:800 26px Inter;letter-spacing:3px;color:var(--blue);margin-bottom:6px}
-.stamp{position:absolute;font-family:Osw;font-weight:700;font-size:150px;line-height:1;padding:18px 46px 28px;border:12px solid;border-radius:28px;text-transform:uppercase}
-/* lightboard */
-#lb{position:absolute;inset:0;overflow:hidden;background:#000}
-#lb img{position:absolute;height:1920px;left:50%;top:0;transform-origin:50% 0}
-#lb .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.75) 0%,rgba(0,0,0,0) 28%,rgba(0,0,0,0) 60%,rgba(0,0,0,.85) 100%)}
+.stamp{position:absolute;font-family:Osw;font-weight:700;font-size:150px;line-height:1;padding:18px 46px 28px;border:12px solid;border-radius:28px;text-transform:uppercase;z-index:31;opacity:0}
+/* видео-вставки */
+.vframe{position:absolute;overflow:hidden;border-radius:44px;box-shadow:0 40px 120px rgba(0,0,0,.6),0 0 0 4px rgba(255,255,255,.12)}
+.vframe img{display:block;width:100%;height:100%;object-fit:cover}
+.rec{position:absolute;display:flex;align-items:center;gap:14px;font:800 28px Inter;letter-spacing:3px;color:#fff;background:rgba(0,0,0,.45);padding:10px 22px;border-radius:999px}
+.rec i{width:20px;height:20px;border-radius:50%;background:#FF3B4E}
+.word{display:inline-block;margin:0 8px}
+#tablet{position:absolute;width:1000px;height:640px;border-radius:46px;background:#111217;padding:22px;box-shadow:0 0 0 3px #34353F inset,0 50px 120px rgba(0,0,0,.6)}
+#tablet .in{width:100%;height:100%;border-radius:26px;overflow:hidden;position:relative;background:#000}
+#tablet img{position:absolute;left:0;top:0;width:956px;height:596px;transform-origin:0 0}
 .tg{display:inline-flex;align-items:center;gap:22px;background:#2AABEE;color:#fff;font:700 48px Inter;padding:26px 54px;border-radius:999px;box-shadow:0 20px 50px rgba(42,171,238,.5)}
-.ico{position:absolute;width:200px;height:200px;border-radius:56px;display:grid;place-items:center;box-shadow:0 30px 70px rgba(0,0,0,.5)}
-/* финал */
-#end{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 38%,#5254FF 0%,#3A3CF4 45%,#1E1FA8 100%);overflow:hidden}
-#bigtype{position:absolute;inset:0;background:#050508}
-#bigtype .abs{white-space:nowrap;font-size:175px!important}
-#bigtype #k5{font-size:110px!important}
-.flash{position:absolute;inset:0;background:#fff;pointer-events:none}
+.ico{position:absolute;width:200px;height:200px;border-radius:56px;display:grid;place-items:center;box-shadow:0 30px 70px rgba(0,0,0,.5);z-index:31;opacity:0}
+.flash{position:absolute;inset:0;background:#fff;pointer-events:none;z-index:99}
 .wa{display:inline-flex;align-items:center;gap:20px;background:var(--green);color:#fff;font:700 46px Inter;padding:26px 56px;border-radius:999px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
-.url{display:inline-block;background:#fff;color:#111;font:600 50px Inter;padding:18px 60px;border-radius:999px}
+#bigtype .abs{white-space:nowrap;font-size:175px}
+.it{opacity:0}
 </style>
 </head>
 <body>
-<div id="stage">
+<div id="stage"><div id="cam">
   <div id="bg"><div class="dots"></div><div class="glow" id="g1" style="background:#3A3CF4"></div><div class="glow" id="g2" style="background:#7B3CF4"></div><div id="pts"></div></div>
 
-  <!-- 1. интро: фото с Lightboard -->
-  <div id="intro">
-    <img id="introImg" src="img/intro_bg.jpg">
-    <div class="shade"></div>
-    <div class="big osw" id="i1" style="top:1150px;font-size:230px"><span>АК</span> <span>ХАЛАТ</span></div>
-    <div class="big" id="i1b" style="top:1400px;font:700 62px Inter;color:#E6E7FF">кийүүнү кыялданасыңбы?</div>
-    <div class="big osw" id="w1" style="top:700px;font-size:150px">Медакадемия</div>
-    <div class="big osw" id="w2" style="top:880px;font-size:230px;color:#8F91FF">ЖРТ</div>
-    <div class="big osw" id="w3" style="top:1130px;font-size:130px">Жогорку балл…</div>
+  <!-- 1. интро: живое видео Lightboard -->
+  <div class="layer" id="intro"><img id="introImg"><div class="shade"></div>
+    <div class="big osw it" id="i1" style="top:150px;font-size:150px">Медакадемия</div>
+    <div class="big osw it" id="i2" style="top:1540px;font-size:110px"><span class="stk2">кыялыңбы?</span></div>
   </div>
 
-  <!-- 2. синий экран: «эми жеңил» -->
-  <div id="blue">
-    <div class="big" id="b0" style="top:520px;font:800 44px Inter;letter-spacing:8px;color:#C9CAFF">ХИМИЯ · БИОЛОГИЯ · ЖРТ</div>
-    <div class="big osw" id="b1" style="top:640px;font-size:170px">Эми</div>
-    <div class="big osw" id="b2" style="top:820px;font-size:150px">даярдануу</div>
-    <div class="big osw" id="b3" style="top:1010px;font-size:110px;color:#C9CAFF">алда канча</div>
-    <div class="big osw" id="b4" style="top:1170px;font-size:220px"><span class="sticker">жеңил.</span></div>
+  <!-- 2. синий: логотип -->
+  <div class="layer" id="blue">
+    <div class="ring" id="rg1"></div><div class="ring" id="rg2"></div>
+    <div class="big it" id="b0" style="top:520px;font:800 64px Inter;color:#DADBFF">Анда сага</div>
+    <div class="big it" id="b1" style="top:660px"><img src="../../assets/brand/kainap-logo-white.png" style="width:520px"></div>
+    <div class="big osw it" id="b2" style="top:1020px;font-size:200px">kainap.kg</div>
+    <div class="big osw it" id="b3" style="top:1290px;font-size:120px"><span class="sticker">керек!</span></div>
   </div>
 
   <!-- 3. устройства -->
   <div id="world">
     <div id="laptop"><div class="lid"><img src="img/desk_hero.jpg"></div><div class="base"></div></div>
-    <div id="phone">
-      <div id="scr">
-        <div class="status"><span class="tm">9:41</span><div class="isl"></div>
-          <div class="ic"><svg width="34" height="22" viewBox="0 0 34 22"><rect x="0" y="14" width="6" height="8" rx="1.5" fill="#111"/><rect x="9" y="10" width="6" height="12" rx="1.5" fill="#111"/><rect x="18" y="5" width="6" height="17" rx="1.5" fill="#111"/><rect x="27" y="0" width="6" height="22" rx="1.5" fill="#111"/></svg>
-          <svg width="52" height="24" viewBox="0 0 52 24"><rect x="1" y="1" width="44" height="22" rx="6" fill="none" stroke="#111" stroke-width="2" opacity=".5"/><rect x="4" y="4" width="34" height="16" rx="3.5" fill="#111"/><rect x="47" y="8" width="3" height="8" rx="1.5" fill="#111" opacity=".5"/></svg></div>
-        </div>
-        <div class="hdr"><img src="img/header.png"></div>
-        <div id="view">
-          <div class="scrn" id="sA"><div class="pg"><img src="img/pageA.jpg"></div></div>
-          <div class="scrn" id="sT"><div class="pg"><img src="img/tests.jpg"></div></div>
-          <div class="scrn" id="sQ"><div class="pg"><img src="img/pageQ1.jpg">
-              <div class="opt" id="o1b" style="top:1088px"><b>Б</b><span>Алтын (Au)</span></div>
-              <div class="opt" id="o1v" style="top:1280px"><b>В</b><span>Цинк (Zn)</span></div>
-              <div class="opt" id="o2v" style="top:2418px"><b>В</b><span>Al +3, Zn +2</span></div>
-            </div>
-            <div class="qbar"><img src="img/qbar.png"></div>
-          </div>
-          <div class="scrn" id="sC"><div class="pg"><img src="img/pageC.jpg"></div></div>
-          <div class="tap" id="tap"></div>
-        </div>
-        <div class="fab"><svg width="36" height="36" viewBox="0 0 24 24"><path fill="none" stroke="#fff" stroke-width="2" d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.6 21.4l4.7-1.2A9.5 9.5 0 1 0 12 2.5z"/><path fill="#fff" d="M8.7 7.3c.3 0 .5 0 .7.5l.9 2.1c.1.3 0 .5-.1.7l-.6.7c-.2.2-.2.4 0 .6.8 1.3 1.8 2.2 3.1 2.8.2.1.4.1.6-.1l.8-.9c.2-.2.4-.3.7-.2l2 .9c.3.1.4.3.4.6 0 .9-.7 1.9-1.8 2-1 .1-2.4-.2-4.4-1.6-2-1.5-3.3-3.4-3.6-4.7-.3-1.2.3-2.6 1.3-3.4z"/></svg></div>
-        <div class="pill">kainap.kg</div>
-        <div class="glare"></div>
+    <div id="phone"><div id="scr">
+      <div class="status"><span class="tm">9:41</span><div class="isl"></div>
+        <div class="ic"><svg width="34" height="22" viewBox="0 0 34 22"><rect x="0" y="14" width="6" height="8" rx="1.5" fill="#111"/><rect x="9" y="10" width="6" height="12" rx="1.5" fill="#111"/><rect x="18" y="5" width="6" height="17" rx="1.5" fill="#111"/><rect x="27" y="0" width="6" height="22" rx="1.5" fill="#111"/></svg>
+        <svg width="52" height="24" viewBox="0 0 52 24"><rect x="1" y="1" width="44" height="22" rx="6" fill="none" stroke="#111" stroke-width="2" opacity=".5"/><rect x="4" y="4" width="34" height="16" rx="3.5" fill="#111"/><rect x="47" y="8" width="3" height="8" rx="1.5" fill="#111" opacity=".5"/></svg></div></div>
+      <div class="hdr"><img class="lg" src="../../assets/brand/kainap-logo.png"><span class="nav" id="navT">ТЕСТТЕР</span>
+        <div class="tg2"><div class="knob" id="knob"></div><span id="lk">КЫР</span><span id="lr">РУС</span></div>
+        <div class="btn" id="navB">КИРҮҮ</div></div>
+      <div id="view">
+        <div class="scrn" id="sA"><div class="pg"><img src="img/pageA.jpg"></div></div>
+        <div class="scrn" id="sR" style="background:#0A0A0A"><div class="pg"><img src="img/hero_ru.jpg"></div></div>
+        <div class="scrn" id="sT"><div class="pg"><img src="img/tests.jpg"></div></div>
+        <div class="scrn" id="sQ"><div class="pg"><img src="img/pageQ1.jpg">
+            <div class="opt" id="o1b" style="top:1088px"><b>Б</b><span>Алтын (Au)</span></div>
+            <div class="opt" id="o1v" style="top:1280px"><b>В</b><span>Цинк (Zn)</span></div>
+            <div class="opt" id="o2v" style="top:2418px"><b>В</b><span>Al +3, Zn +2</span></div></div>
+          <div class="qbar"><img src="img/qbar.png"></div></div>
+        <div class="scrn" id="sC"><div class="pg"><img src="img/pageC.jpg"></div></div>
+        <div class="tap" id="tap"></div>
       </div>
-    </div>
+      <div class="fab"><svg width="36" height="36" viewBox="0 0 24 24"><path fill="none" stroke="#fff" stroke-width="2" d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.6 21.4l4.7-1.2A9.5 9.5 0 1 0 12 2.5z"/><path fill="#fff" d="M8.7 7.3c.3 0 .5 0 .7.5l.9 2.1c.1.3 0 .5-.1.7l-.6.7c-.2.2-.2.4 0 .6.8 1.3 1.8 2.2 3.1 2.8.2.1.4.1.6-.1l.8-.9c.2-.2.4-.3.7-.2l2 .9c.3.1.4.3.4.6 0 .9-.7 1.9-1.8 2-1 .1-2.4-.2-4.4-1.6-2-1.5-3.3-3.4-3.6-4.7-.3-1.2.3-2.6 1.3-3.4z"/></svg></div>
+      <div class="pill">kainap.kg</div>
+      <div class="glare"></div>
+    </div></div>
   </div>
 
-  <!-- 4. заголовки сверху -->
-  <div class="head" id="hKa" style="top:120px"><img id="logoW" src="../../assets/brand/kainap-logo-white.png" style="width:300px"><span class="ln"><i class="osw h1">kainap<span class="bl">.kg</span></i></span></div>
-  <div class="head" id="hTe" style="top:120px"><span class="ln"><i class="osw h1">Тест чеч —</i></span><span class="ln"><i class="osw h2 bl">жыйынтыгыңды даана көр</i></span></div>
-  <div class="head" id="hLb" style="top:1330px"><span class="ln"><i class="chip">СТУДИЯ</i></span><span class="ln"><i class="osw" style="font-size:150px;line-height:1.05">Lightboard</i></span><span class="ln"><i class="osw h2 bl">сабактар</i></span></div>
-  <div class="head" id="hFo" style="top:110px"><span class="ln"><i class="chip">НЕГИЗДӨӨЧҮ</i></span><span class="ln"><i class="osw" style="font-size:96px;line-height:1.08">Ахматов Замзамбек</i></span></div>
-  <div class="head" id="hCo" style="top:130px"><span class="ln"><i class="osw h1">Суроо барбы?</i></span><span class="ln"><i class="osw h2 bl">бизге жаз</i></span></div>
+  <!-- 4. Lightboard-видео -->
+  <div class="layer" id="lbv">
+    <div class="vframe" id="lbFrame" style="left:40px;top:470px;width:1000px;height:1000px"><img id="lbImg"><div class="rec" style="left:30px;top:30px"><i></i>LIGHTBOARD</div></div>
+    <div class="big it" id="lw1" style="top:1530px;font:800 54px Inter"><span class="word">мугалим</span><span class="word">тунук</span><span class="word">тактага</span><span class="word">жазып,</span></div>
+    <div class="big it" id="lw2" style="top:1610px;font:800 54px Inter"><span class="word">түз</span><span class="word" style="color:#7CFF4F">сага</span><span class="word">карап</span><span class="word">түшүндүрөт</span></div>
+  </div>
 
-  <!-- 5. карточки -->
+  <!-- 5. запись урока -->
+  <div class="layer" id="les">
+    <div id="tablet" style="left:40px;top:560px"><div class="in"><img id="lesImg"><div class="rec" style="left:24px;bottom:24px;font-size:24px"><i></i>САБАК</div></div></div>
+    <div class="big osw it" id="lc1" style="top:1300px;font-size:96px"><span class="stk2">түшүнүктүү</span></div>
+    <div class="big osw it" id="lc2" style="top:1460px;font-size:96px"><span class="sticker">жандуу</span></div>
+  </div>
+
+  <!-- 6. Telegram -->
+  <div class="layer" id="tgl"><img src="img/lb_video.jpg" id="tgImg" style="position:absolute;height:1920px;left:50%;top:0;transform-origin:50% 0;filter:brightness(.8)">
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.2),rgba(0,0,0,0) 40%,rgba(0,0,0,.85))"></div>
+    <div class="big osw it" id="tg1" style="top:1180px;font-size:120px">Сынамык сабак<br><span style="color:#7CFF4F">акысыз</span></div>
+    <div class="big it" id="tg2" style="top:1520px"><span class="tg"><svg width="52" height="52" viewBox="0 0 24 24"><path fill="#fff" d="M21.5 3.6 2.9 10.8c-1.3.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.8.8.4 0 .6-.2.9-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.4-1.5zM9.3 13.5l8.9-5.6c.4-.3.8-.1.5.2l-7.4 6.7-.3 3.2z"/></svg>Бекер сабакты көрүү</span></div>
+    <div class="tap" id="tap2"></div>
+  </div>
+
+  <!-- заголовки и карточки -->
+  <div class="head" id="hJ" style="top:110px"><span class="ln"><i class="chip">ХИМИЯ · БИОЛОГИЯ</i></span><span class="ln"><i class="osw h1">ЖРТга даярдануу</i></span><span class="ln"><i class="osw" style="font-size:96px"><span class="sticker" id="jen">эми жеңил!</span></i></span></div>
   <div class="card" id="c51" style="left:60px;top:150px;width:460px;height:280px;padding:36px 40px"><div class="cnt" id="n51" style="font-size:150px">0</div><div class="lbl">химия темасы</div></div>
   <div class="card" id="c612" style="left:560px;top:150px;width:460px;height:280px;padding:36px 40px"><div class="cnt" id="n612" style="font-size:150px">0</div><div class="lbl">тесттик суроо</div></div>
-
+  <div class="head" id="hTe" style="top:120px"><span class="ln"><i class="osw h1">Тест чеч —</i></span><span class="ln"><i class="osw h2 bl">жыйынтыгыңды даана көр</i></span></div>
   <div id="res" style="top:520px">
     <div class="t">ЖЫЙЫНТЫК · ТЕМА 24</div>
     <svg class="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="#ECEDF7" stroke-width="10"/><circle id="ringArc" cx="50" cy="50" r="42" fill="none" stroke="#3A3CF4" stroke-width="10" stroke-linecap="round" transform="rotate(-90 50 50)" stroke-dasharray="263.9" stroke-dashoffset="263.9"/><text id="ringTx" x="50" y="58" text-anchor="middle" font-family="Osw" font-weight="700" font-size="26" fill="#14152B">0%</text></svg>
@@ -178,44 +190,40 @@ html,body{margin:0;background:#000}
     </div>
     <div class="ex" id="ex"><b>ТҮШҮНДҮРМӨ</b>Al₂O₃ жана ZnO кислоталар менен да, щелочтор менен да реакцияга кирет — ошондуктан алар <u>амфотердик</u> оксиддер.</div>
   </div>
-
-  <div class="stamp" id="st1" style="left:90px;top:600px;color:#fff;border-color:#fff;background:rgba(5,6,26,.55)">Каттоосуз</div>
-  <div class="stamp" id="st2" style="left:240px;top:1050px;color:#1FE07A;border-color:#1FE07A;background:rgba(5,6,26,.55);font-size:210px">Бекер!</div>
-
-  <!-- 6. lightboard на весь экран -->
-  <div id="lb"><img id="lbImg" src="img/lb_video.jpg"><div class="shade"></div>
-    <div class="big" id="lbT" style="top:1520px"><span class="tg"><svg width="52" height="52" viewBox="0 0 24 24"><path fill="#fff" d="M21.5 3.6 2.9 10.8c-1.3.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.8.8.4 0 .6-.2.9-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.4-1.5zM9.3 13.5l8.9-5.6c.4-.3.8-.1.5.2l-7.4 6.7-.3 3.2z"/></svg>Бекер сабакты көрүү</span></div>
-    <div class="big osw" id="lbF" style="top:1180px;font-size:110px">Сынамык сабак<br><span style="color:#7CFF4F">акысыз</span></div>
-  </div>
-  <div class="tap" id="tap2" style="z-index:20"></div>
-
-  <!-- достижения / 1000+ / контакты -->
+  <div class="stamp" id="st1" style="left:90px;top:600px;color:#fff;border-color:#fff;background:rgba(5,6,26,.6)">Каттоосуз</div>
+  <div class="stamp" id="st2" style="left:240px;top:1050px;color:#1FE07A;border-color:#1FE07A;background:rgba(5,6,26,.6);font-size:210px">Бекер!</div>
+  <div class="head" id="hLang" style="top:150px"><span class="ln"><i class="osw h2">Сабактар эки тилде</i></span><span class="ln"><i><span class="chip" id="chK" style="margin-right:20px">КЫРГЫЗЧА</span><span class="chip" id="chR">ОРУСЧА</span></i></span></div>
+  <div class="head" id="hLb" style="top:120px"><span class="ln"><i class="osw" style="font-size:150px;line-height:1.05">Lightboard</i></span><span class="ln"><i class="osw h2 bl">технологиясы</i></span></div>
+  <div class="head" id="hLes" style="top:150px"><span class="ln"><i class="chip">ОНЛАЙН САБАК</i></span><span class="ln"><i class="osw h1" style="font-size:92px">Сабактар мына ушундай</i></span></div>
+  <div class="head" id="hFo" style="top:110px"><span class="ln"><i class="chip">НЕГИЗДӨӨЧҮ</i></span><span class="ln"><i class="osw" style="font-size:96px;line-height:1.08">Ахматов Замзамбек</i></span></div>
   <div class="card" id="a1" style="left:40px;top:1180px;width:520px;padding:28px 34px"><div class="cnt" style="font-size:80px;color:#FFD54A">2023</div><div style="font:700 32px/1.3 Inter">Республикалык химия олимпиадасы — <b style="color:#FFD54A">1-орун</b></div></div>
   <div class="card" id="a2" style="left:520px;top:1470px;width:520px;padding:28px 34px"><div class="cnt" style="font-size:80px;color:#C9D3E6">2025</div><div style="font:700 32px/1.3 Inter">ЖОЖ студенттеринин олимпиадасы — <b style="color:#C9D3E6">2-орун</b></div></div>
   <div class="card" id="k1000" style="left:90px;top:140px;width:900px;height:330px;text-align:center;padding-top:20px"><div class="cnt" id="n1000" style="font-size:200px">0</div><div class="lbl" style="font-size:34px">окуучу ЖРТга даярданды</div></div>
+  <div class="head" id="hCo" style="top:130px"><span class="ln"><i class="osw h1">Суроо барбы?</i></span><span class="ln"><i class="osw h2 bl">бизге жаз</i></span></div>
   <div class="ico" id="icW" style="left:70px;top:1260px;background:#25D366"><svg width="120" height="120" viewBox="0 0 24 24"><path fill="none" stroke="#fff" stroke-width="1.8" d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.6 21.4l4.7-1.2A9.5 9.5 0 1 0 12 2.5z"/><path fill="#fff" d="M8.7 7.3c.3 0 .5 0 .7.5l.9 2.1c.1.3 0 .5-.1.7l-.6.7c-.2.2-.2.4 0 .6.8 1.3 1.8 2.2 3.1 2.8.2.1.4.1.6-.1l.8-.9c.2-.2.4-.3.7-.2l2 .9c.3.1.4.3.4.6 0 .9-.7 1.9-1.8 2-1 .1-2.4-.2-4.4-1.6-2-1.5-3.3-3.4-3.6-4.7-.3-1.2.3-2.6 1.3-3.4z"/></svg></div>
   <div class="ico" id="icT" style="left:440px;top:1560px;background:#2AABEE"><svg width="120" height="120" viewBox="0 0 24 24"><path fill="#fff" d="M21.5 3.6 2.9 10.8c-1.3.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.8.8.4 0 .6-.2.9-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.4-1.5zM9.3 13.5l8.9-5.6c.4-.3.8-.1.5.2l-7.4 6.7-.3 3.2z"/></svg></div>
   <div class="ico" id="icI" style="left:810px;top:1260px;background:linear-gradient(45deg,#F9CE34,#EE2A7B 50%,#6228D7)"><svg width="120" height="120" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="#fff"/></svg></div>
 
   <!-- 7. крупная типографика -->
-  <div id="bigtype">
-    <div class="abs osw" id="k1" style="left:70px;top:440px;font-size:200px;line-height:1">Ак халатка</div>
-    <div class="abs osw" id="k2" style="left:70px;top:650px;font-size:200px;line-height:1">карай</div>
-    <div class="abs osw" id="k3" style="left:70px;top:860px;font-size:200px;line-height:1">биринчи</div>
-    <div class="abs osw" id="k4" style="left:70px;top:1070px;font-size:200px;line-height:1">кадам<span style="color:#3A3CF4">.</span></div>
-    <div class="abs osw" id="k5" style="left:70px;top:1340px;font-size:120px"><span class="sticker" style="background:#3A3CF4;color:#fff">бүгүн жаса!</span></div>
+  <div class="layer" id="bigtype" style="background:#050508">
+    <div class="abs osw it" id="k1" style="left:70px;top:440px;line-height:1">Ак халатка</div>
+    <div class="abs osw it" id="k2" style="left:70px;top:650px;line-height:1">карай</div>
+    <div class="abs osw it" id="k3" style="left:70px;top:860px;line-height:1">биринчи</div>
+    <div class="abs osw it" id="k4" style="left:70px;top:1070px;line-height:1">кадам<span style="color:#3A3CF4">.</span></div>
+    <div class="abs osw it" id="k5" style="left:70px;top:1340px;font-size:110px!important"><span class="stk2">бүгүн жаса!</span></div>
   </div>
 
   <!-- 8. финал -->
-  <div id="end">
-    <div class="glow abs" id="eg" style="left:-200px;top:200px;width:1500px;height:900px;border-radius:50%;background:radial-gradient(#8A8CFF,transparent 65%);opacity:.5"></div>
-    <div class="big" id="e0" style="top:470px"><img src="../../assets/brand/kainap-logo-white.png" style="width:560px"></div>
-    <div class="big osw" id="e1" style="top:880px;font-size:190px">kainap.kg</div>
-    <div class="big" id="e2" style="top:1110px;font:800 40px Inter;letter-spacing:8px;color:#D7D8FF">ХИМИЯ · БИОЛОГИЯ · ЖРТ</div>
-    <div class="big" id="e3" style="top:1260px"><span class="wa"><svg width="56" height="56" viewBox="0 0 24 24"><path fill="none" stroke="#fff" stroke-width="2" d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.6 21.4l4.7-1.2A9.5 9.5 0 1 0 12 2.5z"/><path fill="#fff" d="M8.7 7.3c.3 0 .5 0 .7.5l.9 2.1c.1.3 0 .5-.1.7l-.6.7c-.2.2-.2.4 0 .6.8 1.3 1.8 2.2 3.1 2.8.2.1.4.1.6-.1l.8-.9c.2-.2.4-.3.7-.2l2 .9c.3.1.4.3.4.6 0 .9-.7 1.9-1.8 2-1 .1-2.4-.2-4.4-1.6-2-1.5-3.3-3.4-3.6-4.7-.3-1.2.3-2.6 1.3-3.4z"/></svg>Биз менен байланышуу</span></div>
-    <div class="big" id="e4" style="top:1480px;font:600 38px Inter;color:#E4E5FF">Тесттер · Бекер сабактар · Курстар</div>
+  <div class="layer" id="end" style="background:radial-gradient(ellipse at 50% 38%,#5254FF 0%,#3A3CF4 45%,#1E1FA8 100%)">
+    <div class="abs" id="eg" style="left:-200px;top:200px;width:1500px;height:900px;border-radius:50%;background:radial-gradient(#8A8CFF,transparent 65%);opacity:.5"></div>
+    <div class="big it" id="e0" style="top:470px"><img src="../../assets/brand/kainap-logo-white.png" style="width:560px"></div>
+    <div class="big osw it" id="e1" style="top:880px;font-size:190px">kainap.kg</div>
+    <div class="big it" id="e2" style="top:1110px;font:800 40px Inter;letter-spacing:8px;color:#D7D8FF">ХИМИЯ · БИОЛОГИЯ · ЖРТ</div>
+    <div class="big it" id="e3" style="top:1260px"><span class="wa"><svg width="56" height="56" viewBox="0 0 24 24"><path fill="none" stroke="#fff" stroke-width="2" d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.6 21.4l4.7-1.2A9.5 9.5 0 1 0 12 2.5z"/><path fill="#fff" d="M8.7 7.3c.3 0 .5 0 .7.5l.9 2.1c.1.3 0 .5-.1.7l-.6.7c-.2.2-.2.4 0 .6.8 1.3 1.8 2.2 3.1 2.8.2.1.4.1.6-.1l.8-.9c.2-.2.4-.3.7-.2l2 .9c.3.1.4.3.4.6 0 .9-.7 1.9-1.8 2-1 .1-2.4-.2-4.4-1.6-2-1.5-3.3-3.4-3.6-4.7-.3-1.2.3-2.6 1.3-3.4z"/></svg>Биз менен байланышуу</span></div>
+    <div class="big it" id="e4" style="top:1480px;font:600 38px Inter;color:#E4E5FF">Тесттер · Бекер сабактар · Кыргызча / Орусча</div>
   </div>
-  <div class="flash" id="flash"></div>
+</div>
+<div class="flash" id="flash"></div>
 </div>
 
 <script src="build/timings.js"></script>
@@ -230,202 +238,221 @@ const $=id=>document.getElementById(id);
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
 const ss=x=>{x=cl(x);return x*x*x*(x*(x*6-15)+10)};
 const oc=x=>1-Math.pow(1-cl(x),3);
+const eo=x=>1-Math.pow(1-cl(x),5);
 const ob=x=>{x=cl(x);const c1=1.8,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
-const lerp=(a,b,u)=>a+(b-a)*u;
-function keys(t,ks){const v={...ks[0][1]};for(let i=1;i<ks.length;i++){const [kt,kv,du=.8,ez]=ks[i];const k=at(kt);if(t<k)break;const u=(ez||ss)((t-k)/du);for(const p in kv){v[p]=v[p]+(kv[p]-v[p])*u;}}return v;}
-// окно видимости: 0..1
-function win(t,a,b,fi=.35,fo=.3){a=at(a);b=b==null?1e9:at(b);if(t<a||t>b+fo)return 0;return Math.min(oc((t-a)/fi),1-cl((t-b)/fo));}
+function keys(t,ks){const v={...ks[0][1]};for(let i=1;i<ks.length;i++){const [kt,kv,du=.8]=ks[i];const k=at(kt);if(t<k)break;const u=ss((t-k)/du);for(const p in kv){v[p]=v[p]+(kv[p]-v[p])*u;}}return v;}
 const k=600/1206;
+const vis=(id,on,disp='block')=>{$(id).style.display=on?disp:'none';};
 
-// частицы фона
+// фон: частицы
 const pts=$('pts'),P=[];
-for(let i=0;i<34;i++){const d=document.createElement('div');d.className='pt';const r=((i*7919)%97)/97,q=((i*104729)%89)/89;const sz=3+((i*31)%7);d.style.width=d.style.height=sz+'px';pts.appendChild(d);P.push({d,x:r*1080,y:q*1920,sp:12+((i*13)%30),ph:i});}
+for(let i=0;i<34;i++){const d=document.createElement('div');d.className='pt';const r=((i*7919)%97)/97,q=((i*104729)%89)/89;const sz=3+((i*31)%7);d.style.width=d.style.height=sz+'px';pts.appendChild(d);P.push({d,x:r*1080,y:q*1920,sp:20+((i*13)%40),ph:i});}
 
-// --- элементы с появлением ---
-// [id, in, out, anim, dur]
+// ---------- монтажные точки ----------
+const C={
+  intro0:0, blue:at('s2')-0.05, dev:at('s3')-0.15, lbv:at('s9')-0.08, les:at('s10')-0.08, tgl:at('s11')-0.08,
+  dev2:at('s12')-0.1, big:at('s15')-0.1, end:at('s16')-0.08, drop:at('s2#2')
+};
+const CUTS=[C.blue,C.dev,at('s5')-0.3,at('s7')-0.2,at('s8')-0.25,C.lbv,C.les,C.tgl,C.dev2,at('s14')-0.15,C.big,C.end];
+
+// ---------- элементы ----------
 const ITEMS=[
- ['i1','s1#0','s1$+0.05','chars',.5],['i1b','s1#2','s1$+0.05','up',.5],
- ['w1','s2#0','s2$','slam',.35],['w2','s2#1','s2$','slam',.35],['w3','s2#2','s2$','slam',.35],
- ['b0','s3#0','s3$','up',.5],['b1','s3#0','s3$','slam',.3],['b2','s3#4-0.15','s3$','slam',.3],['b3','s3#5-0.1','s3$','up',.4],['b4','s3#7-0.05','s3$','stamp',.4],
- ['hKa','s4#0+0.3','s5#0-0.2','mask',.6],
- ['c51','s5#0','s6-0.35','pop',.5],['c612','s5#3','s6-0.35','pop',.5],
- ['hTe','s6-0.3','s8-0.2','mask',.5],
- ['res','s6#4-0.1','s8-0.15','rise',.6],
- ['st1','s8#0','s9-0.2','stamp',.35],['st2','s8#4-0.05','s9-0.2','stamp',.35],
- ['hLb','s9#1+0.4','s10-0.25','mask',.6],
- ['lbF','s10#0','s11-0.5','up',.5],['lbT','s10#3-0.1','s11-0.5','pop',.5],
- ['hFo','s11-0.2','s12-0.25','mask',.6],
- ['a1','s11#3-0.1','s12-0.2','left',.5],['a2','s11#4','s12-0.2','right',.5],
- ['k1000','s12#0-0.1','s13-0.25','pop',.5],
- ['hCo','s13#0','s14-0.25','mask',.5],
- ['icW','s13#2','s14-0.2','fly',.55],['icT','s13#3','s14-0.2','fly',.55],['icI','s13#5','s14-0.2','fly',.55],
- ['k1','s14#0','s15-0.1','mask1',.45],['k2','s14#2','s15-0.1','mask1',.45],['k3','s14#3','s15-0.1','mask1',.45],['k4','s14#4','s15-0.1','mask1',.45],['k5','s14#5','s15-0.1','stamp',.35],
- ['e0','s15-0.05',null,'pop',.7],['e1','s15#0+0.25',null,'mask1',.5],['e2','s15#0+0.6',null,'up',.5],['e3','s15#0+0.95',null,'pop',.6],['e4','s15#0+1.3',null,'up',.5],
+ ['i1','s1#0+0.05',C.blue,'slam',.35],['i2','s1#2','C',0,0],
+ ['b0','s2#0',C.dev,'up',.35],['b1','s2#2-0.05',C.dev,'slam',.3],['b2','s2#2+0.15',C.dev,'mask1',.4],['b3','s2#3',C.dev,'stamp',.3],
+ ['hJ','s3#0',at('s4')-0.15,'mask',.45],
+ ['c51','s4#0',at('s5')-0.3,'pop',.45],['c612','s4#3',at('s5')-0.3,'pop',.45],
+ ['hTe','s5-0.25',at('s7')-0.2,'mask',.45],
+ ['res','s5#4-0.12',at('s7')-0.15,'rise',.5],
+ ['st1','s7#0',at('s8')-0.25,'stamp',.3],['st2','s7#2-0.05',at('s8')-0.25,'stamp',.3],
+ ['hLang','s8-0.2',C.lbv,'mask',.45],
+ ['hLb','s9#0',C.les,'mask',.45],['lw1','s9#2',C.les,'words',.3],['lw2','s9#6',C.les,'words',.3],
+ ['hLes','s10#0',C.tgl,'mask',.45],['lc1','s10#5',C.tgl,'stamp',.3],['lc2','s10#7',C.tgl,'stamp',.3],
+ ['tg1','s11#0',C.dev2,'up',.4],['tg2','s11#2-0.1',C.dev2,'pop',.45],
+ ['hFo','s12-0.1',at('s13')-0.2,'mask',.5],['a1','s12#3-0.1',at('s13')-0.2,'left',.45],['a2','s12#4',at('s13')-0.2,'right',.45],
+ ['k1000','s13#0-0.1',at('s14')-0.2,'pop',.45],
+ ['hCo','s14#0',C.big,'mask',.45],['icW','s14#2','s15-0.15','fly',.5],['icT','s14#3','s15-0.15','fly',.5],['icI','s14#5','s15-0.15','fly',.5],
+ ['k1','s15#0',C.end,'mask1',.35],['k2','s15#2',C.end,'mask1',.35],['k3','s15#3',C.end,'mask1',.35],['k4','s15#4',C.end,'mask1',.35],['k5','s15#5',C.end,'stamp',.3],
+ ['e0',C.end+0.05,null,'pop',.6],['e1','s16#0+0.25',null,'mask1',.45],['e2','s16#0+0.55',null,'up',.45],['e3','s16#0+0.85',null,'pop',.5],['e4','s16#0+1.15',null,'up',.45],
 ];
-const items=ITEMS.map(([id,a,b,anim,du])=>({el:$(id),a:at(a),b:b==null?1e9:at(b),anim,du}));
-items.forEach(it=>{ if(it.anim==='mask'||it.anim==='mask1'){ if(it.anim==='mask1'){ it.el.innerHTML='<span class="ln" style="padding:0 0 14px"><i>'+it.el.innerHTML+'</i></span>'; } it.lines=[...it.el.querySelectorAll('.ln>i')]; }
-  if(it.anim==='chars'){ it.parts=[...it.el.querySelectorAll('span')]; } });
+const items=ITEMS.filter(x=>x[3]).map(([id,a,b,anim,du])=>({el:$(id),a:at(a),b:b==null?1e9:at(b),anim,du}));
+items.push({el:$('i2'),a:at('s1#2'),b:C.blue,anim:'stamp',du:.3});
+items.forEach(it=>{ if(it.anim==='mask1'){ it.el.innerHTML='<span class="ln" style="padding:0 0 14px"><i>'+it.el.innerHTML+'</i></span>'; }
+  if(it.anim==='mask'||it.anim==='mask1') it.lines=[...it.el.querySelectorAll('.ln>i')];
+  if(it.anim==='words') it.parts=[...it.el.querySelectorAll('.word')]; });
 
 function renderItem(it,t){
-  const el=it.el; if(t<it.a-0.01||t>it.b+0.4){el.style.opacity=0;el.style.visibility='hidden';return;}
+  const el=it.el; if(t<it.a-0.01||t>it.b+0.3){el.style.opacity=0;el.style.visibility='hidden';return;}
   el.style.visibility='visible';
-  const u=(t-it.a)/it.du, o=cl((t-it.b)/0.3);
+  const u=(t-it.a)/it.du, o=cl((t-it.b)/0.22);
   let tf='',op=1;
   switch(it.anim){
-    case 'up': op=oc(u); tf=`translateY(${(1-oc(u))*60}px)`; break;
-    case 'pop': op=oc(u*1.5); tf=`scale(${0.4+0.6*ob(u)})`; break;
-    case 'slam': op=cl(u*3); tf=`scale(${1+1.6*Math.pow(1-oc(u),2)})`; el.style.filter=`blur(${(1-oc(u))*14}px)`; break;
-    case 'stamp': op=cl(u*2.5); tf=`scale(${1+1.4*Math.pow(1-oc(u),3)}) rotate(${-6+(1-oc(u))*-10}deg)`; break;
-    case 'rise': op=oc(u*1.4); tf=`translateY(${(1-oc(u))*500}px) rotate(${(1-oc(u))*-6}deg) scale(${0.85+0.15*oc(u)})`; break;
-    case 'left': op=oc(u); tf=`translateX(${(1-oc(u))*-400}px)`; break;
-    case 'right': op=oc(u); tf=`translateX(${(1-oc(u))*400}px)`; break;
+    case 'up': op=oc(u); tf=`translateY(${(1-eo(u))*70}px)`; break;
+    case 'pop': op=oc(u*1.6); tf=`scale(${0.4+0.6*ob(u)})`; break;
+    case 'slam': op=cl(u*3); tf=`scale(${1+1.8*Math.pow(1-eo(u),2)})`; el.style.filter=`blur(${(1-eo(u))*16}px)`; break;
+    case 'stamp': op=cl(u*2.5); tf=`scale(${1+1.5*Math.pow(1-eo(u),3)}) rotate(${-4+(1-eo(u))*-10}deg)`; break;
+    case 'rise': op=oc(u*1.4); tf=`translateY(${(1-eo(u))*600}px) rotate(${(1-eo(u))*-7}deg) scale(${0.85+0.15*eo(u)})`; break;
+    case 'left': op=oc(u); tf=`translateX(${(1-eo(u))*-450}px)`; break;
+    case 'right': op=oc(u); tf=`translateX(${(1-eo(u))*450}px)`; break;
     case 'fly': op=oc(u*1.6); tf=`translateY(${(1-ob(u))*420}px) scale(${0.3+0.7*ob(u)}) rotate(${(1-oc(u))*-25}deg)`; break;
-    case 'mask': case 'mask1': it.lines.forEach((ln,i)=>{const v=oc((t-it.a-i*0.12)/it.du);ln.style.transform=`translateY(${(1-v)*110}%)`;}); break;
-    case 'chars': it.parts.forEach((p,i)=>{const v=oc((t-it.a-i*0.17)/it.du);p.style.opacity=v;p.style.transform=`translateY(${(1-v)*80}px)`;p.style.filter=`blur(${(1-v)*12}px)`;}); break;
+    case 'mask': case 'mask1': it.lines.forEach((ln,i)=>{const v=eo((t-it.a-i*0.09)/it.du);ln.style.transform=`translateY(${(1-v)*110}%)`;}); break;
+    case 'words': it.parts.forEach((p,i)=>{const v=eo((t-it.a-i*0.16)/it.du);p.style.opacity=v;p.style.transform=`translateY(${(1-v)*40}px) scale(${0.7+0.3*ob((t-it.a-i*0.16)/it.du)})`;}); break;
   }
-  if(o>0){op*=1-o;tf+=` translateY(${-40*o}px)`;}
+  if(o>0){op*=1-o;tf+=` translateY(${-50*o}px)`;}
   el.style.opacity=op; el.style.transform=tf;
 }
 
-// --- экраны телефона ---
-// [время, экран, ключи прокрутки (px скриншота)]
+// ---------- телефон: экраны ----------
 const SCREENS=[
- ['s4-1.5','sA',[[0,{y:0}],['s5#0+0.1',{y:1400},1.6]]],
- ['s6-0.35','sT',[[0,{y:0}]]],
- ['s6+0.35','sQ',[[0,{y:300}],['s6+0.95',{y:1520},0.75]]],
- ['s8-0.2','sT',[[0,{y:0}],['s8+0.3',{y:300},1.4]]],
- ['s9-0.35','sA',[[0,{y:1700}],['s9-0.3',{y:2224},0.9]]],
- ['s11-0.6','sC',[[0,{y:0}],['s11#2',{y:420},1.2],['s12-0.2',{y:1720},1.0],['s13-0.15',{y:3008},1.1]]],
+ [C.dev-0.5,'sA',[[0,{y:0}],['s4#0',{y:1400},1.3]],'slide'],
+ ['s5-0.3','sT',[[0,{y:0}]],'slide'],
+ ['s5+0.3','sQ',[[0,{y:300}],['s5+0.85',{y:1520},0.6]],'slide'],
+ ['s7-0.2','sT',[[0,{y:0}],['s7+0.2',{y:300},1.4]],'slide'],
+ ['s8-0.25','sA',[[0,{y:0}]],'slide'],
+ ['s8#3-0.05','sR',[[0,{y:0}]],'fade'],
+ [C.dev2-0.5,'sC',[[0,{y:0}],['s12#2',{y:420},1.0],['s13-0.15',{y:1720},0.9],['s14-0.15',{y:3008},1.0]],'slide'],
 ];
-const scrEls={}; ['sA','sT','sQ','sC'].forEach(id=>{scrEls[id]={el:$(id),pg:$(id).querySelector('.pg')}});
+const scr={}; ['sA','sR','sT','sQ','sC'].forEach(id=>{scr[id]={el:$(id),pg:$(id).querySelector('.pg')}});
 function renderScreens(t){
   let cur=0; SCREENS.forEach((s,i)=>{ if(t>=at(s[0])) cur=i; });
-  Object.values(scrEls).forEach(o=>o.el.style.display='none');
-  const show=(i,x)=>{const [t0,id,ks]=SCREENS[i];const o=scrEls[id];o.el.style.display='block';o.el.style.zIndex=i;o.el.style.transform=`translateX(${x}px)`;
-    const sy=keys(t,ks).y;o.pg.style.transform=`translateY(${-sy*k}px) scale(${k})`;};
-  const u=ss((t-at(SCREENS[cur][0]))/0.45);
-  if(cur>0&&u<1){ show(cur-1,-200*u); }
-  show(cur,(1-u)*600);
+  Object.values(scr).forEach(o=>o.el.style.display='none');
+  const show=(i,x,op)=>{const [t0,id,ks]=SCREENS[i];const o=scr[id];o.el.style.display='block';o.el.style.zIndex=i;o.el.style.transform=`translateX(${x}px)`;o.el.style.opacity=op;
+    o.pg.style.transform=`translateY(${-keys(t,ks).y*k}px) scale(${k})`;};
+  const u=ss((t-at(SCREENS[cur][0]))/0.4), fade=SCREENS[cur][3]==='fade';
+  if(cur>0&&u<1) show(cur-1,fade?0:-200*u,1);
+  show(cur,fade?0:(1-u)*600,fade?u:1);
+  // язык
+  const ru=t>=at('s8#3')-0.05&&t<C.lbv+0.5; const kv=ss((t-(at('s8#3')-0.05))/0.25)*(ru?1:0);
+  $('knob').style.transform=`translateX(${kv*71}px)`;
+  $('lk').style.color=kv<.5?'#fff':'#555'; $('lr').style.color=kv>=.5?'#fff':'#555';
+  $('navT').textContent=kv>=.5?'ТЕСТЫ':'ТЕСТТЕР'; $('navB').textContent=kv>=.5?'ВОЙТИ':'КИРҮҮ';
 }
-// нажатия: [время, x, y] в координатах экрана (#view, css px)
-const TAPS=[['s6-0.05',470,640],['s6+0.8',300,640+ -150*k+0],['s7-0.2',300,0]];
 
-// --- камера ---
+// ---------- камера ----------
 const PH0={x:540,y:1135,s:.95,rx:0,ry:0,rz:0};
 const PHK=[
  [0,{x:900,y:2800,s:.6,rx:28,ry:-35,rz:10}],
- ['s4-0.15',{x:780,y:1210,s:.6,rx:8,ry:-24,rz:3},1.0],
- ['s4$-0.2',{...PH0},.8],
- ['s5',{x:540,y:1160,s:.95,rx:6,ry:-9,rz:0},1.8],
- ['s6-0.4',{x:540,y:1135,s:.95,rx:3,ry:7,rz:0},1.2],
- ['s6#4-0.1',{x:540,y:1230,s:.8,rx:14,ry:0,rz:0},.6],
- ['s8-0.2',{x:540,y:1180,s:.9,rx:4,ry:-6,rz:-2},.6],
- ['s9-0.4',{x:540,y:1135,s:.95,rx:0,ry:0,rz:0},.6],
- ['s9-0.05',{x:540,y:830,s:2.7,rx:0,ry:0,rz:0},.9],
- ['s10$',{x:540,y:2800,s:.95,rx:25,ry:0,rz:0},.05],
- ['s11-0.55',{x:540,y:1180,s:.95,rx:4,ry:6,rz:0},.9],
- ['s12-0.2',{x:540,y:1135,s:.95,rx:2,ry:-6,rz:0},1.2],
- ['s13-0.2',{x:540,y:1135,s:.95,rx:0,ry:0,rz:0},1.0],
- ['s14-0.25',{x:540,y:-1100,s:.6,rx:-30,ry:0,rz:-12},.7],
+ [C.dev,{x:780,y:1210,s:.6,rx:8,ry:-24,rz:3},.8],
+ ['s3#6',{...PH0},.6],
+ ['s4',{x:540,y:1160,s:.95,rx:6,ry:-10,rz:0},1.6],
+ ['s5-0.35',{x:540,y:1135,s:.95,rx:3,ry:8,rz:0},1.0],
+ ['s5#4-0.12',{x:540,y:1230,s:.8,rx:14,ry:0,rz:0},.5],
+ ['s7-0.2',{x:540,y:1180,s:.9,rx:4,ry:-6,rz:-2},.5],
+ ['s8-0.25',{x:540,y:1200,s:.92,rx:0,ry:0,rz:0},.4],
+ ['s8#1-0.2',{x:425,y:1950,s:1.75,rx:0,ry:0,rz:0},.6],
+ ['s8#3+0.08',{x:540,y:1180,s:.92,rx:0,ry:6,rz:0},.45],
+ [C.lbv-0.05,{x:540,y:2900,s:.92,rx:30,ry:0,rz:0},.06],
+ [C.dev2-0.45,{x:540,y:1180,s:.95,rx:4,ry:6,rz:0},.7],
+ ['s13-0.2',{x:540,y:1135,s:.95,rx:2,ry:-6,rz:0},1.0],
+ ['s14-0.2',{x:540,y:1135,s:.95,rx:0,ry:0,rz:0},.8],
 ];
-const LPK=[
- [0,{x:-900,y:900,s:.9,ry:30,rx:10,o:1}],
- ['s4-0.3',{x:330,y:900,s:.9,ry:22,rx:6,o:1},1.0],
- ['s4$-0.25',{x:-900,y:850,s:.9,ry:40,rx:6,o:1},.7],
-];
+const LPK=[[0,{x:-900,y:900,s:.9,ry:30,rx:10}],[C.dev-0.1,{x:330,y:900,s:.9,ry:22,rx:6},.8],['s3#6-0.1',{x:-950,y:850,s:.9,ry:40,rx:6},.55]];
+
+// импульсы: удары камеры и «вжух»-переходы
+const DROP=C.drop, BEAT=60/128;
+const PUNCH=[at('s1#0'),at('s2#2'),at('s2#3'),at('s3#8'),at('s7#0'),at('s7#2'),at('s10#5'),at('s10#7'),at('s15#0'),at('s15#2'),at('s15#3'),at('s15#4'),at('s15#5'),at('s16#0')];
+
+// кадры видео
+const SEQ={intro:{dir:'vid/intro/',n:117,img:$('introImg')},lb:{dir:'vid/lbtalk/',n:180,img:$('lbImg')},les:{dir:'vid/lesson/',n:210,img:$('lesImg')}};
+function setFrame(o,i){i=Math.max(0,Math.min(o.n-1,Math.floor(i)));const src=o.dir+String(i).padStart(3,'0')+'.jpg';if(o.cur===src)return null;o.cur=src;o.img.src=src;return o.img.decode().catch(()=>{});}
 
 function render(t){
-  // фон
-  $('g1').style.transform=`translate(${-300+Math.sin(t*.3)*200}px,${200+Math.cos(t*.25)*200}px)`;
-  $('g2').style.transform=`translate(${300+Math.cos(t*.27)*200}px,${900+Math.sin(t*.22)*220}px)`;
-  P.forEach(p=>{p.d.style.transform=`translate(${p.x+Math.sin(t*.5+p.ph)*20}px,${((p.y-t*p.sp)%1920+1920)%1920}px)`;p.d.style.opacity=.25+.25*Math.sin(t+p.ph);});
+  const waits=[];
+  $('g1').style.transform=`translate(${-300+Math.sin(t*.4)*240}px,${200+Math.cos(t*.33)*220}px)`;
+  $('g2').style.transform=`translate(${300+Math.cos(t*.36)*240}px,${900+Math.sin(t*.29)*240}px)`;
+  P.forEach(p=>{p.d.style.transform=`translate(${p.x+Math.sin(t*.6+p.ph)*24}px,${((p.y-t*p.sp)%1920+1920)%1920}px)`;p.d.style.opacity=.25+.25*Math.sin(t*1.3+p.ph);});
 
-  // интро
-  const tI=at('s3#0');
-  const io=t<tI?1:0; $('intro').style.opacity=io*cl((t-0.05)/0.6);
-  $('intro').style.display=io?'block':'none';
-  const kb=1.05+t*0.025; $('introImg').style.transform=`translateX(-50%) scale(${kb}) translateY(${-t*6}px)`;
-  $('introImg').style.filter=t>at('s2')?`blur(${cl((t-at('s2'))/0.6)*8}px) brightness(${1-cl((t-at('s2'))/0.6)*.45})`:'none';
+  // камера всей сцены: удары в такт после дропа + акценты + вжух
+  let z=1, sx=0, sy=0, blur=0, rot=0;
+  if(t>DROP){const ph=((t-DROP)%BEAT); z+=0.014*Math.exp(-ph*14);}
+  for(const pt of PUNCH) if(t>=pt) {const d=t-pt; z+=0.05*Math.exp(-d*9)*Math.min(1,d*40); sx+=Math.sin(d*70)*14*Math.exp(-d*12); sy+=Math.cos(d*63)*10*Math.exp(-d*12);}
+  for(const ct of CUTS){const d=t-ct; if(d>-0.14&&d<0.14){const v=1-Math.abs(d)/0.14; sx+=(d<0?-1:1)*v*v*140; blur=Math.max(blur,v*v*22); rot+=(d<0?-1:1)*v*v*1.5;}}
+  $('cam').style.transform=`translate(${sx}px,${sy}px) scale(${z}) rotate(${rot}deg)`;
+  $('cam').style.filter=blur>0.3?`blur(${blur}px)`:'none';
 
-  // синий
-  const bOn=t>=tI&&t<at('s4')+0.1; $('blue').style.display=bOn?'block':'none';
-  if(bOn){ const out=cl((t-at('s4')+0.35)/0.4); $('blue').style.clipPath=`circle(${(1-ss(out))*150}% at 50% 50%)`; $('blue').style.transform=`scale(${1+0.04*Math.sin((t-tI)*2)})`; }
-
-  // ноутбук / телефон
-  const p=keys(t,PHK); const ph=$('phone');
-  const fl=Math.sin(t*1.3)*6;
-  ph.style.transform=`translate(${p.x-318}px,${p.y-670+fl}px) rotateX(${p.rx}deg) rotateY(${p.ry}deg) rotateZ(${p.rz}deg) scale(${p.s})`;
-  const ws=t>at('s4')-0.6&&t<at('s14')+0.6; $('world').style.display=ws?'block':'none';
-  const l=keys(t,LPK); $('laptop').style.transform=`translate(${l.x-430}px,${l.y-280}px) rotateX(${l.rx}deg) rotateY(${l.ry}deg) scale(${l.s})`;
-  $('laptop').style.display=t<at('s5')?'block':'none';
-  renderScreens(t);
-  // фейковые невыбранные/выбранные варианты
-  const tapA=at('s6+0.8'), tapB=at('s6#3');
-  $('o1b').style.display='block'; // Б всегда невыбран (в скриншоте был выбран)
-  $('o1v').className='opt'+(t>=tapA?' sel':''); $('o2v').style.display=t>=tapB?'none':'block';
-  // тап-круги
-  const tap=$('tap'); let tp=null;
-  const TP=[[at('s6-0.05'),300+170,(206+ 0)*1 ],[tapA,300,(1360-300)*k],[tapB,300,(2500-1520)*k]];
-  // tests: «БАШТОО» первой карточки (скриншот y≈1490 → в странице 1110)
-  TP[0]=[at('s6-0.05'),495,1110*k];
-  for(const q of TP){ if(t>=q[0]&&t<q[0]+0.6) tp=q; }
-  if(tp){const u=(t-tp[0])/0.6;tap.style.left=tp[1]+'px';tap.style.top=tp[2]+'px';tap.style.opacity=(1-u)*1.2;tap.style.transform=`scale(${0.4+0.9*oc(u)})`;} else tap.style.opacity=0;
-
+  // 1. интро
+  const inI=t<C.blue; vis('intro',inI);
+  if(inI){ const w=setFrame(SEQ.intro,t*30); if(w) waits.push(w);
+    const u=t/C.blue; $('introImg').style.transform=`translateX(${-230-u*170}px) scale(${1.0+u*0.06})`;
+    $('intro').style.opacity=cl(t/0.25); }
+  // 2. синий
+  const inB=t>=C.blue&&t<C.dev; vis('blue',inB);
+  if(inB){ const u=t-C.blue; [['rg1',0],['rg2',0.35]].forEach(([id,d])=>{const v=((u+d)%0.9)/0.9;const r=200+v*900;const e=$(id);e.style.width=e.style.height=r+'px';e.style.margin=`${-r/2}px 0 0 ${-r/2}px`;e.style.opacity=(1-v)*0.8;}); }
+  // устройства
+  const inW=t>=C.dev-0.02&&t<C.big+0.1; $('world').style.display=inW?'block':'none';
+  if(inW){
+    const p=keys(t,PHK); const fl=Math.sin(t*1.4)*6;
+    $('phone').style.transform=`translate(${p.x-318}px,${p.y-670+fl}px) rotateX(${p.rx}deg) rotateY(${p.ry}deg) rotateZ(${p.rz}deg) scale(${p.s})`;
+    const l=keys(t,LPK); $('laptop').style.transform=`translate(${l.x-430}px,${l.y-280}px) rotateX(${l.rx}deg) rotateY(${l.ry}deg) scale(${l.s})`;
+    $('laptop').style.display=t<at('s4')?'block':'none';
+    renderScreens(t);
+    const tapA=at('s5+0.7'), tapB=at('s5#3-0.05');
+    $('o1v').className='opt'+(t>=tapA?' sel':''); $('o2v').style.display=t>=tapB?'none':'block';
+    const TP=[[at('s5-0.05'),495,1110*k],[tapA,300,(1360-300)*k],[tapB,300,(2500-1520)*k]];
+    let tp=null; for(const q of TP) if(t>=q[0]&&t<q[0]+0.55) tp=q;
+    const tap=$('tap'); if(tp){const u=(t-tp[0])/0.55;tap.style.left=tp[1]+'px';tap.style.top=tp[2]+'px';tap.style.opacity=(1-u)*1.2;tap.style.transform=`scale(${0.4+0.9*oc(u)})`;} else tap.style.opacity=0;
+  }
   // результат
-  const r0=at('s6#4');
-  const rv=oc((t-r0-0.2)/1.0);
-  $('scN').textContent=Math.round(11*rv); $('ringTx').textContent=Math.round(92*rv)+'%';
-  $('ringArc').setAttribute('stroke-dashoffset',263.9*(1-0.92*rv));
-  ['r1','r2','r3'].forEach((id,i)=>{const v=oc((t-at('s7#0')-i*0.25)/0.4);$(id).style.opacity=v;$(id).style.transform=`translateX(${(1-v)*-60}px)`;});
-  const ex=oc((t-at('s7#6')+0.15)/0.5); $('ex').style.opacity=ex; $('ex').style.maxHeight=(ex*260)+'px'; $('ex').style.padding=ex>0?`${22*ex}px 26px`:'0 26px'; $('ex').style.marginTop=(16*ex)+'px';
-
+  const rv=oc((t-at('s5#4')-0.15)/0.9);
+  $('scN').textContent=Math.round(11*rv); $('ringTx').textContent=Math.round(92*rv)+'%'; $('ringArc').setAttribute('stroke-dashoffset',263.9*(1-0.92*rv));
+  ['r1','r2','r3'].forEach((id,i)=>{const v=oc((t-at('s5#5')-i*0.18)/0.35);$(id).style.opacity=v;$(id).style.transform=`translateX(${(1-v)*-60}px)`;});
+  const ex=oc((t-at('s6#3')+0.15)/0.45); $('ex').style.opacity=ex; $('ex').style.maxHeight=(ex*260)+'px'; $('ex').style.padding=`${22*ex}px 26px`; $('ex').style.marginTop=(16*ex)+'px';
+  // чипы языка
+  const ruOn=t>=at('s8#3')-0.05; $('chK').style.background=!ruOn&&t>=at('s8#1')-0.1?'#fff':'rgba(255,255,255,.1)'; $('chK').style.color=!ruOn&&t>=at('s8#1')-0.1?'#3A3CF4':'#E0E1FF';
+  $('chR').style.background=ruOn?'#fff':'rgba(255,255,255,.1)'; $('chR').style.color=ruOn?'#3A3CF4':'#E0E1FF';
   // счётчики
-  const c1=oc((t-at('s5#0'))/1.0), c2=oc((t-at('s5#3'))/1.1);
-  $('n51').textContent=Math.round(51*c1); $('n612').textContent=Math.round(612*c2);
-  const c3=oc((t-at('s12#0'))/1.4); $('n1000').textContent=Math.round(1000*c3)+(c3>.98?'+':'');
+  $('n51').textContent=Math.round(51*oc((t-at('s4#0'))/0.9)); $('n612').textContent=Math.round(612*oc((t-at('s4#3'))/1.0));
+  const c3=oc((t-at('s13#0'))/1.3); $('n1000').textContent=Math.round(1000*c3)+(c3>.98?'+':'');
 
-  // lightboard на весь экран
-  const lb0=at('s9#1')+0.25, lb1=at('s11')-0.45;
-  const lo=Math.min(cl((t-lb0)/0.5),1-cl((t-lb1)/0.4)); $('lb').style.display=lo>0?'block':'none'; $('lb').style.opacity=lo;
-  $('lbImg').style.transform=`translateX(-50%) scale(${1.0+0.03*(t-lb0)}) translateX(${-(t-lb0)*8}px)`;
-  const tp2=at('s10#4')+0.1, tap2=$('tap2'); if(t>=tp2&&t<tp2+0.6){const u=(t-tp2)/0.6;tap2.style.left='700px';tap2.style.top='1590px';tap2.style.opacity=(1-u);tap2.style.transform=`scale(${0.5+0.9*oc(u)})`;} else tap2.style.opacity=0;
-
-  // крупная типографика
-  const bt=t>=at('s14')-0.3&&t<at('s15')+0.2; $('bigtype').style.display=bt?'block':'none';
-  if(bt){ $('bigtype').style.opacity=Math.min(cl((t-at('s14')+0.3)/0.3),1-cl((t-at('s15')+0.05)/0.25)); }
-
-  // финал
-  const e=t>=at('s15')-0.25; $('end').style.display=e?'block':'none';
-  if(e){const u=ss((t-at('s15')+0.25)/0.5);$('end').style.clipPath=`circle(${u*150}% at 50% 60%)`;$('eg').style.transform=`translateX(${Math.sin(t*.6)*120}px)`;}
+  // 4. Lightboard-видео
+  const inL=t>=C.lbv&&t<C.les; vis('lbv',inL);
+  if(inL){ const u=t-C.lbv; const w=setFrame(SEQ.lb,u*30); if(w) waits.push(w);
+    $('lbFrame').style.transform=`scale(${0.92+0.08*eo(u/0.5)+u*0.01})`; $('lbImg').style.transform=`scale(${1.02+u*0.02})`; }
+  // 5. запись урока
+  const inS=t>=C.les&&t<C.tgl; vis('les',inS);
+  if(inS){ const u=t-C.les; const w=setFrame(SEQ.les,u*30); if(w) waits.push(w);
+    const zt=at('s10#3')-C.les; const zu=ss((u-zt)/0.8);
+    // наезд на камеру преподавателя (правый нижний угол записи)
+    $('lesImg').style.transform=`scale(${1+zu*1.3}) translate(${-zu*600}px,${-zu*372}px)`;
+    $('tablet').style.transform=`translateY(${(1-eo(u/0.45))*500}px) rotate(${(1-eo(u/0.45))*-6}deg) scale(${1+u*0.012})`; }
+  // 6. Telegram
+  const inG=t>=C.tgl&&t<C.dev2; vis('tgl',inG);
+  if(inG){ const u=t-C.tgl; $('tgImg').style.transform=`translateX(-50%) scale(${1.0+u*0.03})`;
+    const tp2=at('s11#3'),tap2=$('tap2'); if(t>=tp2&&t<tp2+0.55){const v=(t-tp2)/0.55;tap2.style.left='700px';tap2.style.top='1590px';tap2.style.opacity=1-v;tap2.style.transform=`scale(${0.5+0.9*oc(v)})`;} else tap2.style.opacity=0; }
+  // 7. типографика
+  vis('bigtype',t>=C.big&&t<C.end+0.1);
+  // 8. финал
+  const inE=t>=C.end; vis('end',inE); if(inE){$('eg').style.transform=`translateX(${Math.sin(t*.7)*120}px)`;}
 
   // вспышки
-  let f=0; for(const ft of [at('s3#0'),at('s8#4')-0.05,at('s9#1')+0.25,at('s15')]) if(t>=ft) f=Math.max(f,1-cl((t-ft)/0.35));
-  $('flash').style.opacity=f*0.85;
+  let f=0; for(const ft of [C.blue+0.05,at('s2#2')-0.03,at('s7#2')-0.05,C.lbv,C.end]) if(t>=ft) f=Math.max(f,1-cl((t-ft)/0.3));
+  $('flash').style.opacity=f*0.8;
 
   items.forEach(it=>renderItem(it,t));
+  return waits.length?Promise.all(waits):null;
 }
 window.renderAt=render;
 window.collectEvents=function(){
-  const sfx=[];
-  const add=(name,spec)=>sfx.push({t:+at(spec).toFixed(3),name});
-  ['s1#0','s1#3'].forEach(s=>add('softpop',s));
-  ['s2#0','s2#1','s2#2'].forEach(s=>add('boom',s));
-  add('swoosh','s4-0.3'); add('swoosh','s4$-0.2'); add('ding','s4#3');
-  add('softpop','s5#0'); add('softpop','s5#3'); add('tickroll','s5#0+0.1');
-  add('swoosh','s6-0.35'); add('tick','s6-0.05'); add('swoosh','s6+0.35'); add('tick','s6+0.8'); add('tick','s6#3');
-  add('swoosh','s6#4-0.1'); add('ding','s6#4+0.9'); add('softpop','s7#6');
-  add('boom','s8#0'); add('boom','s8#4-0.05');
-  add('swoosh','s9-0.35'); add('riser','s9-0.4'); add('swoosh','s9#1+0.2');
-  add('softpop','s10#0'); add('softpop','s10#3'); add('tick','s10#4+0.1');
-  add('swoosh','s11-0.55'); add('softpop','s11#3'); add('softpop','s11#4');
-  add('tickroll','s12#0'); add('ding','s12#0+1.4');
-  add('swoosh','s13-0.15'); ['s13#2','s13#3','s13#5'].forEach(s=>add('softpop',s));
-  add('swoosh','s14-0.25'); ['s14#0','s14#2','s14#3','s14#4'].forEach(s=>add('boom',s)); add('ding','s14#5');
-  add('swoosh','s15-0.25'); add('ding','s15#0+0.25');
+  const sfx=[]; const add=(name,spec)=>sfx.push({t:+at(spec).toFixed(3),name});
+  add('riser',0.2); add('boom','s1#0');add('softpop','s1#2');
+  CUTS.forEach(c=>add('swoosh',c-0.12));
+  add('boom','s2#2'); add('softpop','s2#3');
+  add('softpop','s3#0'); add('boom','s3#8');
+  add('softpop','s4#0'); add('softpop','s4#3'); add('tickroll','s4#0+0.1');
+  add('tick','s5-0.05'); add('tick','s5+0.7'); add('tick','s5#3-0.05'); add('ding','s5#4+0.8'); add('softpop','s6#3');
+  add('boom','s7#0'); add('boom','s7#2-0.05');
+  add('tick','s8#3-0.05'); add('softpop','s8#1'); add('softpop','s8#3');
+  add('softpop','s9#2'); add('softpop','s9#6');
+  add('boom','s10#5'); add('boom','s10#7');
+  add('softpop','s11#0'); add('tick','s11#3');
+  add('softpop','s12#3'); add('softpop','s12#4');
+  add('tickroll','s13#0'); add('ding','s13#0+1.3');
+  ['s14#2','s14#3','s14#5'].forEach(s=>add('softpop',s));
+  ['s15#0','s15#2','s15#3','s15#4'].forEach(s=>add('boom',s)); add('ding','s15#5');
+  add('ding','s16#0+0.25');
   return {pops:[],whooshes:[],sfx,total:T.total};
 };
 window.ENGINE_READY=true;
-const q=new URLSearchParams(location.search); if(q.has('t')) render(parseFloat(q.get('t'))); else render(0);
+const q=new URLSearchParams(location.search); render(q.has('t')?parseFloat(q.get('t')):0);
 })();
 </script>
 </body>

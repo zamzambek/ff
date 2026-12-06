@@ -54,12 +54,32 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0B0D2A
 <div id="stage">
   <div id="bg"><div class="gl" id="g1"></div><div class="gl" id="g2"></div><div id="dots"></div></div>
 
-  <!-- ИНТРО -->
+  <!-- ИНТРО: вращающаяся иконка -->
   <div class="sc" id="intro">
-    <div class="cen t1" style="top:560px"><span id="i1">ЖРТга даярдангың</span></div>
-    <div class="cen t1" style="top:675px"><span id="i2">келсе —</span></div>
-    <div class="cen" style="top:930px"><img id="ilogo" src="../../assets/brand/kainap-logo-white.png" style="height:210px"></div>
-    <div class="cen t1" style="top:1190px;font-size:96px"><span id="i3"><b style="color:#8CFF5A">KAINAP</b> менен даярдан</span></div>
+    <div id="icw" style="position:absolute;left:390px;top:610px;width:300px;height:300px;perspective:1400px">
+      <div id="ic" style="position:absolute;inset:0;border-radius:72px;background:linear-gradient(150deg,#5557FF,#3A3CF4 45%,#2224B5);box-shadow:0 40px 90px rgba(0,0,0,.5),0 0 0 2px rgba(255,255,255,.18) inset;display:grid;place-items:center;overflow:hidden">
+        <img src="../../assets/brand/kainap-logo-white.png" style="width:230px">
+        <div id="icg" style="position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.35) 50%,transparent 60%)"></div>
+      </div>
+    </div>
+    <div class="cen t1" style="top:1000px;font-size:92px"><span id="i1">Эми биз менен —</span></div>
+    <div class="cen t1" style="top:1105px;font-size:92px"><span id="i2"><b style="color:#8CFF5A">KAINAP</b> менен</span></div>
+    <div class="cen" style="top:1250px;font-weight:800;font-size:46px;color:#B9BBFF;overflow:hidden"><span id="i3" style="display:inline-block">ЖРТга химия жана биологиядан даярдан</span></div>
+  </div>
+
+  <!-- КОМПЬЮТЕР + ТЕЛЕФОН -->
+  <div class="sc" id="dev">
+    <div class="persp"><div class="world" id="dworld">
+      <div id="lap" style="position:absolute;left:-220px;top:780px;width:900px;transform:translateZ(-320px) rotateY(16deg)">
+        <div style="width:900px;height:560px;border-radius:30px;background:#16171E;padding:22px;box-shadow:0 0 0 3px #34353F inset,0 50px 100px rgba(0,0,0,.55)"><img src="../site_promo/img/desk_hero.jpg" style="width:856px;height:516px;object-fit:cover;object-position:0 0;border-radius:10px;display:block"></div>
+        <div style="position:absolute;left:-60px;top:556px;width:1020px;height:34px;border-radius:0 0 40px 40px;background:linear-gradient(#C9CAD3,#7E808C)"></div>
+      </div>
+      <div id="ph" style="position:absolute;left:560px;top:440px;width:560px;height:1212px;border-radius:84px;background:linear-gradient(145deg,#2B2C36,#0B0B10 40%,#1B1C24);padding:15px;box-shadow:0 0 0 3px #3A3B48 inset,0 60px 120px rgba(0,0,0,.6),0 0 160px rgba(58,60,244,.3)">
+        <div style="width:530px;height:1182px;border-radius:70px;overflow:hidden;background:#0A0A0A;position:relative"><img src="../site_promo/screens/phone/01_hero.png" style="width:530px;display:block">
+        <div style="position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.14),rgba(255,255,255,0) 30%)"></div></div>
+      </div>
+    </div></div>
+    <div class="shade"></div>
   </div>
 
   <!-- РЕЗУЛЬТАТ -->
@@ -97,38 +117,41 @@ const F=900/1206, CY=760;
 const stage=$('stage');
 
 // ---------- сцены с карточками сайта (координаты — в пикселях скриншота шириной 1206) ----------
+const SEG={};window.TIMINGS.segments.forEach(x=>SEG[x.id]=x);
+const at=(id,w,o=0)=>(w==null?SEG[id].start:SEG[id].words[w].start)+o;
+const INTRO={t0:0,t1:at('s2',null,-0.15)}, DEV={t0:at('s2',null,-0.15),t1:at('s3',null,-0.1)};
 const CARDS=[
- {id:'c1',t0:3.8,t1:9.0,img:'c1.jpg',h:2296,
+ {id:'c1',t0:at('s3',null,-0.1),t1:at('s4',null,-0.1),img:'c1.jpg',h:2296,
   kick:'БЕКЕР · КАТТООСУЗ',head:'Бекер <b>тесттер</b>',sub:'Ар бир суроонун түшүндүрмөсү менен',
-  cam:[[0,580,330,1.5,-8,4],[1.3,600,520,1.38,-9,5],[2.6,470,800,1.32,-7,4],[4.0,603,1150,1.0,-5,3],[5.4,603,1250,.96,-4,3]],
+  cam:[[0,580,330,1.5,-8,4],[1.3,600,520,1.38,-9,5],[2.6,470,800,1.32,-7,4],[4.0,603,1150,1.0,-5,3],[7.0,603,1260,.95,-4,3]],
   mk:[[.55,40,575,206,256],[1.0,616,1142,468,526],[1.3,42,664,540,598]],
   circ:[[2.2,48,724,735,852,'51 ТЕМА · 612 СУРОО',2.55]]},
- {id:'c2',t0:9.0,t1:14.2,img:'c2kg.jpg',back:'c2ru.jpg',h:1936,flip:2.5,
+ {id:'c2',t0:at('s4',null,-0.1),t1:at('s5',null,-0.12),img:'c2kg.jpg',back:'c2ru.jpg',h:1936,flip:1.05,
   kick:'КЫРГЫЗЧА · ОРУСЧА',head:'Эки <b>тилде</b>',sub:'Бардык тесттер кыргызча жана орусча',
-  cam:[[0,740,100,2.0,-6,3],[1.3,603,640,1.05,-6,3],[3.3,603,860,1.08,-5,3],[5.4,603,880,1.04,-4,3]],
-  ul:[[1.55,48,936,1204],[1.8,48,340,1272]],
-  circ:[[.35,588,52,888,144,'КЫР / РУС',.7]],
-  backul:[[3.35,48,1058,1334]],
-  backcirc:[[3.1,738,52,888,144,null]]},
- {id:'c3',t0:14.2,t1:18.2,img:'c3.jpg',h:1120,
+  cam:[[0,700,200,1.5,-6,3],[.9,603,700,1.05,-6,3],[2.9,603,860,1.06,-4,3]],
+  ul:[],
+  circ:[[.25,588,52,888,144,'КЫР / РУС',.5]],
+  backul:[[1.9,48,1058,1334]],
+  backcirc:[[1.75,738,52,888,144,null]]},
+ {id:'c3',t0:at('s5',null,-0.12),t1:at('s6',null,-0.12),img:'c3.jpg',h:1120,
   kick:'ЖРТ ФОРМАТЫНДА',head:'Тестти <b>иште</b>',sub:'Жоопту танда — дароо текшер',
-  cam:[[0,603,300,1.55,-7,4],[1.0,603,520,1.1,-6,3],[4.0,603,560,1.05,-4,3]],
-  mk:[[.45,110,1026,158,210],[.7,110,1080,226,278]],
-  sel:[1.35,110,508,1096,660,150,540,244,630],
-  circ:[[1.95,96,494,1110,674,'ТУУРА ✓',2.25,'g','up']]},
- {id:'c5',t0:21.8,t1:27.0,img:'c5.jpg',h:1770,
+  cam:[[0,603,300,1.5,-7,4],[.8,603,520,1.1,-6,3],[3.2,603,560,1.05,-4,3]],
+  mk:[[.25,110,1026,158,210],[.45,110,1080,226,278]],
+  sel:[.85,110,508,1096,660,150,540,244,630],
+  circ:[[1.35,96,494,1110,674,'ТУУРА ✓',1.6,'g','up']]},
+ {id:'c5',t0:at('s7',null,-0.12),t1:at('s8',null,-0.12),img:'c5.jpg',h:1770,
   kick:'СТУДИЯ LIGHTBOARD',head:'Бекер <b>сабактар</b>',sub:'Сынамык видеосабактарды көр',
   vid:[48,166,1158,858],
-  cam:[[0,603,520,1.3,-7,4],[2.0,603,900,1.02,-6,3],[3.3,560,1300,1.18,-5,3],[5.4,560,1340,1.12,-4,3]],
-  ul:[[2.5,130,750,1207],[2.75,130,985,1282]],
-  circ:[[3.4,124,1500,856,1660,'БЕКЕР',3.75,'g','up']]},
- {id:'c6',t0:27.0,t1:31.6,img:'c6.jpg',h:1160,
+  cam:[[0,603,520,1.3,-7,4],[1.2,603,900,1.02,-6,3],[2.2,560,1300,1.18,-5,3],[3.6,560,1330,1.14,-4,3]],
+  ul:[[1.4,130,750,1207],[1.6,130,985,1282]],
+  circ:[[2.2,124,1500,856,1660,'БЕКЕР',2.5,'g','up']]},
+ {id:'c6',t0:at('s8',null,-0.12),t1:at('s9',null,-0.15),img:'c6.jpg',h:1160,
   kick:'ТОЛУК КУРС',head:'Курска <b>жазыл</b>',sub:'WhatsApp аркылуу жаз — жооп беребиз',
-  cam:[[0,603,420,1.35,-7,4],[1.5,603,700,1.1,-6,3],[4.6,603,740,1.05,-4,3]],
-  ul:[[.75,134,1058,508],[1.0,134,850,580]],
-  circ:[[1.8,110,975,1100,1078,'WhatsApp',2.15,'g']]},
+  cam:[[0,603,420,1.35,-7,4],[1.2,603,700,1.1,-6,3],[3.4,603,740,1.05,-4,3]],
+  ul:[[.5,134,1058,508],[.7,134,850,580]],
+  circ:[[1.65,110,975,1100,1078,'WhatsApp',1.95,'g']]},
 ];
-const RES={t0:18.2,t1:21.8}, INTRO={t0:0,t1:3.8}, END={t0:31.6,t1:36.5};
+const RES={t0:at('s6',null,-0.12),t1:at('s7',null,-0.12)}, END={t0:at('s9',null,-0.15),t1:window.TIMINGS.total+1};
 
 function circlePath(x0,y0,x1,y1){const cx=(x0+x1)/2,cy=(y0+y1)/2,rx=(x1-x0)/2+26,ry=(y1-y0)/2+22;let d='';
   for(let i=0;i<=90;i++){const a=-2.3+i/90*2*Math.PI*1.07;const w=1+.035*Math.sin(i*.45);d+=(i?'L':'M')+(cx+rx*w*Math.cos(a)).toFixed(1)+' '+(cy+ry*w*Math.sin(a)).toFixed(1);}return d;}
@@ -166,6 +189,7 @@ CARDS.forEach(c=>{
   c.sc=sc;c.world=world;c.holder=holder;c.hd=headline(sc,c);
 });
 
+DEV.hd=headline($('dev'),{kick:'KAINAP.KG',head:'Баарына <b>ачык</b>',sub:'Каттоосуз жана бекер'});
 function cam(ks,u){let i=0;while(i<ks.length-1&&u>ks[i+1][0])i++;const A=ks[i],B=ks[Math.min(i+1,ks.length-1)];
   const k=B===A?0:eio((u-A[0])/(B[0]-A[0]));return A.map((v,j)=>v+(B[j]-v)*k).slice(1);}
 // вжух между сценами: уход влево с размытием, приход справа
@@ -198,12 +222,26 @@ window.renderAt=function(t){
   $('g2').style.transform=`translate(${120+Math.cos(t*.21)*170}px,${980+Math.sin(t*.17)*150}px)`;
   $('dots').style.transform=`translate(${-(t*9)%38}px,${-(t*4)%38}px)`;
 
-  // интро
+  // интро: иконка вращается, затем поднимается, появляется текст
   if(whip($('intro'),t,INTRO.t0,INTRO.t1,true,false)){
+    const a=eo((t-.15)/1.9);const ry=-720*(1-a);
+    const up=eio((t-(at('s1')-0.1))/.8);
+    $('ic').style.transform=`rotateY(${ry}deg) scale(${.55+.45*ss((t-.1)/.9)})`;$('ic').style.opacity=ss((t-.1)/.4);
+    $('icw').style.transform=`translateY(${-170*up}px) scale(${1-.12*up}) translateY(${Math.sin(t*1.3)*6}px)`;
+    $('icw').style.filter=`drop-shadow(0 0 ${20+30*ss((t-1.2)/.8)}px rgba(68,71,255,.8))`;
+    $('icg').style.transform=`translateX(${-60+120*eio((t-1.7)/1.0)}%)`;
     const sp=(id,t0)=>{const k=ss((t-t0)/.7);$(id).style.transform=`translateY(${(1-k)*110}%)`;$(id).style.opacity=k;};
-    sp('i1',.25);sp('i2',.45);
-    const lk=ss((t-1.35)/.9);$('ilogo').style.opacity=lk;$('ilogo').style.transform=`scale(${.9+.1*lk})`;$('ilogo').style.filter=`blur(${(1-lk)*12}px) drop-shadow(0 0 ${30*lk}px rgba(68,71,255,.9))`;
-    sp('i3',1.85);
+    sp('i1',at('s1',0,-0.15));sp('i2',at('s1',4,-0.15));sp('i3',at('s1',7,-0.15));
+  }
+  // компьютер + телефон: камера идёт вдоль текста сайта, затем поднимается и показывает устройства
+  if(whip($('dev'),t,DEV.t0,DEV.t1,false,false)){
+    const u=t-DEV.t0;
+    const K=[[0,700,880,3.3,0,0],[1.3,930,880,3.3,0,0],[2.1,760,1000,3.0,0,2],[3.6,470,1010,.8,-13,9],[6,470,1000,.77,-10,7]];
+    const [cx,cy,sc,ry,rx]=cam(K,u);
+    const w=$('dworld');w.style.transformOrigin=`${cx}px ${cy}px`;
+    w.style.transform=`translate(${540-cx}px,${CY-cy}px) scale(${sc}) rotateY(${ry}deg) rotateX(${rx}deg)`;
+    $('ph').style.transform=`translateY(${Math.sin(t*1.1)*6}px)`;
+    headRender(DEV.hd,u-2.9,DEV.t1-DEV.t0-2.9);
   }
   // карточки
   CARDS.forEach(c=>{
@@ -222,13 +260,13 @@ window.renderAt=function(t){
   });
   // результат
   if(whip($('res'),t,RES.t0,RES.t1,false,false)){
-    const u=t-RES.t0;const k=eio((u-.35)/1.1);const v=11*k;
+    const u=t-RES.t0;const k=eio((u-.2)/.9);const v=11*k;
     $('num').textContent=Math.round(92*k)+'%';$('num2').textContent=Math.round(v);
     const C=2*Math.PI*236;$('arc').style.strokeDasharray=C;$('arc').style.strokeDashoffset=C*(1-.92*k);
     const a=.92*k*2*Math.PI-Math.PI/2;$('tip').setAttribute('cx',300+236*Math.cos(a));$('tip').setAttribute('cy',300+236*Math.sin(a));$('tip').style.opacity=k>.01?1:0;
-    const pop=u>1.45?1+.05*Math.sin(Math.PI*cl((u-1.45)/.3)):1;$('num').style.transform=`scale(${pop})`;
+    const pop=u>1.1?1+.05*Math.sin(Math.PI*cl((u-1.1)/.3)):1;$('num').style.transform=`scale(${pop})`;
     const rk=ss(u/.6);$('ringw').style.transform=`scale(${.9+.1*rk})`;$('ringw').style.opacity=rk;
-    [['rw1',1.6],['rw2',1.85]].forEach(([id,t0])=>{const q=ss((u-t0)/.55);$(id).style.opacity=q;$(id).style.transform=`translateY(${(1-q)*40}px)`;});
+    [['rw1',.85],['rw2',1.05]].forEach(([id,t0])=>{const q=ss((u-t0)/.55);$(id).style.opacity=q;$(id).style.transform=`translateY(${(1-q)*40}px)`;});
   }
   // финал
   if(whip($('end'),t,END.t0,END.t1,false,true)){
@@ -242,14 +280,15 @@ window.renderAt=function(t){
   return waits.length?Promise.all(waits):null;
 };
 window.collectEvents=function(){
-  const sfx=[];const A=(t,name)=>sfx.push({t:+t.toFixed(3),name});
-  A(.3,'softpop');A(1.4,'riser');A(1.95,'softpop');
-  const whips=[...CARDS.map(c=>c.t0),RES.t0,END.t0].sort((a,b)=>a-b);whips.forEach(t=>A(t-.28,'swoosh'));
-  CARDS.forEach(c=>{(c.circ||[]).forEach(x=>A(c.t0+x[0]+.05,'softpop'));(c.backcirc||[]).forEach(x=>A(c.t0+x[0]+.05,'softpop'));
-    if(c.flip!=null)A(c.t0+c.flip,'swoosh'); if(c.sel)A(c.t0+c.sel[0],'tick');});
-  A(CARDS[2].t0+CARDS[2].circ[0][0]+.1,'ding');
-  A(RES.t0+.35,'tickroll');A(RES.t0+1.45,'ding');
-  A(END.t0+.25,'softpop');A(END.t0+1.1,'ding');
+  const sfx=[];const A=(t,name,g=.55)=>sfx.push({t:+t.toFixed(3),name,g});
+  A(.15,'swoosh',.18);A(1.9,'softpop',.25);
+  const whips=[DEV.t0,...CARDS.map(c=>c.t0),RES.t0,END.t0].sort((a,b)=>a-b);whips.forEach(t=>A(t-.28,'swoosh',.4));
+  A(DEV.t0+2.1,'swoosh',.3);
+  CARDS.forEach(c=>{(c.circ||[]).forEach(x=>A(c.t0+x[0]+.05,'softpop',.45));(c.backcirc||[]).forEach(x=>A(c.t0+x[0]+.05,'softpop',.4));
+    if(c.flip!=null)A(c.t0+c.flip,'swoosh',.35); if(c.sel)A(c.t0+c.sel[0],'tick',.5);});
+  A(CARDS[2].t0+CARDS[2].circ[0][0]+.1,'ding',.45);
+  A(RES.t0+.2,'tickroll',.35);A(RES.t0+1.1,'ding',.4);
+  A(END.t0+.25,'softpop',.4);A(END.t0+1.1,'ding',.45);
   return {pops:[],whooshes:[],sfx,total:T_TOTAL};
 };
 const T_TOTAL=window.TIMINGS.total;

@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="ky"><head><meta charset="utf-8">
+<title>KAINAP.KG — промо</title>
+<style>
+@font-face{font-family:I;font-weight:500;src:url(../../assets/fonts/inter-cyrillic-ext-500-normal.woff2);unicode-range:U+0460-052F}
+@font-face{font-family:I;font-weight:500;src:url(../../assets/fonts/inter-cyrillic-500-normal.woff2);unicode-range:U+0400-045F}
+@font-face{font-family:I;font-weight:500;src:url(../../assets/fonts/inter-latin-500-normal.woff2)}
+@font-face{font-family:I;font-weight:600;src:url(../../assets/fonts/inter-cyrillic-ext-600-normal.woff2);unicode-range:U+0460-052F}
+@font-face{font-family:I;font-weight:600;src:url(../../assets/fonts/inter-cyrillic-600-normal.woff2);unicode-range:U+0400-045F}
+@font-face{font-family:I;font-weight:600;src:url(../../assets/fonts/inter-latin-600-normal.woff2)}
+@font-face{font-family:I;font-weight:700;src:url(../../assets/fonts/inter-cyrillic-ext-700-normal.woff2);unicode-range:U+0460-052F}
+@font-face{font-family:I;font-weight:700;src:url(../../assets/fonts/inter-cyrillic-700-normal.woff2);unicode-range:U+0400-045F}
+@font-face{font-family:I;font-weight:700;src:url(../../assets/fonts/inter-latin-700-normal.woff2)}
+@font-face{font-family:I;font-weight:800;src:url(../../assets/fonts/inter-cyrillic-ext-800-normal.woff2);unicode-range:U+0460-052F}
+@font-face{font-family:I;font-weight:800;src:url(../../assets/fonts/inter-cyrillic-800-normal.woff2);unicode-range:U+0400-045F}
+@font-face{font-family:I;font-weight:800;src:url(../../assets/fonts/inter-latin-800-normal.woff2)}
+:root{--bg:#05060E;--ink:#F4F5FF;--soft:#9EA1C6;--brand:#3A3CF4;--brandL:#7C7EFF;--paper:#F4F3F0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+body{font-family:I,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+.abs{position:absolute;left:0;top:0}
+/* фон */
+.lite{position:absolute;border-radius:50%;pointer-events:none}
+#l1{width:1500px;height:1500px;background:radial-gradient(closest-side,rgba(58,60,244,.30),rgba(58,60,244,0))}
+#l2{width:1300px;height:1300px;background:radial-gradient(closest-side,rgba(90,70,255,.16),rgba(90,70,255,0))}
+#vig{position:absolute;inset:0;background:radial-gradient(120% 75% at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 100%)}
+/* типографика */
+.tx{position:absolute;left:0;width:1080px;text-align:center;font-weight:800;letter-spacing:-.035em;line-height:1.04;white-space:nowrap}
+.tx .ln{display:block}
+.tx .m{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin-bottom:-.12em}
+.tx .i{display:inline-block;will-change:transform}
+.sub{font-weight:500;letter-spacing:-.01em;color:var(--soft)}
+.blue{color:var(--brandL)}
+.dot{color:var(--brand)}
+/* устройства */
+.dev{position:absolute;left:0;top:0;transform-origin:50% 50%;will-change:transform}
+.scr{position:absolute;overflow:hidden;background:var(--paper)}
+.scr img{position:absolute;left:0;top:0;width:100%;display:block}
+.lay{position:absolute;inset:0;overflow:hidden}
+/* ноутбук: экран 1440×900 */
+#lap{width:1500px;height:990px}
+#lap .lid{position:absolute;left:0;top:0;width:1500px;height:960px;border-radius:44px;background:#0B0B0F;box-shadow:inset 0 0 0 2px #2A2B33,0 80px 160px rgba(0,0,0,.55)}
+#lap .scr{left:30px;top:24px;width:1440px;height:900px;border-radius:12px}
+#lap .cam{position:absolute;left:744px;top:9px;width:10px;height:10px;border-radius:50%;background:#1d1e26}
+#lap .base{position:absolute;left:-70px;top:952px;width:1640px;height:38px;background:linear-gradient(#D9DAE0,#9C9EA8 70%,#7E808A);clip-path:polygon(0 0,100% 0,97% 100%,3% 100%);border-radius:0 0 30px 30px}
+#lap .notch{position:absolute;left:690px;top:952px;width:120px;height:10px;border-radius:0 0 12px 12px;background:#8B8D97}
+/* планшет: экран 834×(24+1194) */
+#tab{width:878px;height:1262px;border-radius:58px;background:#0B0B0F;box-shadow:inset 0 0 0 2px #2A2B33,0 70px 140px rgba(0,0,0,.55)}
+#tab .scr{left:22px;top:22px;width:834px;height:1218px;border-radius:38px}
+/* телефон: экран 390×(47+844) */
+.ph{width:418px;height:919px;border-radius:64px;background:#0B0B0F;box-shadow:inset 0 0 0 2px #2E2F38,0 60px 120px rgba(0,0,0,.6)}
+.ph .scr{left:14px;top:14px;width:390px;height:891px;border-radius:50px}
+.sb{position:absolute;left:0;top:0;width:100%;height:47px;background:var(--paper);z-index:3;font:600 16px I;color:#111}
+.sb .tm{position:absolute;left:44px;top:16px;letter-spacing:-.01em}
+.sb .isl{position:absolute;left:50%;top:11px;width:118px;height:34px;margin-left:-59px;border-radius:20px;background:#000}
+.sb .ic{position:absolute;right:30px;top:17px;display:flex;gap:6px;align-items:center}
+.body{position:absolute;left:0;top:47px;width:390px;height:844px;overflow:hidden}
+.tsb{position:absolute;left:0;top:0;width:100%;height:24px;background:var(--paper);z-index:3;font:600 13px I;color:#111}
+.tsb span{position:absolute;left:22px;top:5px}
+.tbody{position:absolute;left:0;top:24px;width:834px;height:1194px;overflow:hidden}
+.glare{position:absolute;inset:0;pointer-events:none;background:linear-gradient(118deg,rgba(255,255,255,.10),rgba(255,255,255,0) 32%);z-index:5}
+.shadow{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),rgba(0,0,0,0));pointer-events:none}
+/* всплывающие элементы интерфейса */
+.pop{position:absolute;left:0;top:0;transform-origin:0 0;border-radius:18px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.06);will-change:transform}
+.pop img{display:block;width:100%}
+.tap{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(58,60,244,.28);border:3px solid rgba(58,60,244,.85);pointer-events:none}
+#tile{position:absolute;left:0;top:0;background:linear-gradient(150deg,#5153FF,#3A3CF4 50%,#2A2CD6);display:grid;place-items:center;overflow:hidden;box-shadow:0 30px 80px rgba(58,60,244,.35)}
+#tile img{width:70%}
+.pill{position:absolute;display:flex;align-items:center;gap:18px;padding:0 44px;height:104px;border-radius:52px;background:var(--brand);color:#fff;font:700 46px I;letter-spacing:-.02em;box-shadow:0 24px 60px rgba(58,60,244,.45);white-space:nowrap;overflow:hidden}
+.card{position:absolute;border-radius:40px;overflow:hidden;background:#111}
+.row{position:absolute;left:110px;width:860px;display:flex;gap:28px;align-items:flex-start}
+.row .y{flex:none;width:170px;font:800 46px I;letter-spacing:-.03em;color:var(--brandL);line-height:1.05}
+.row .d{font:500 29px I;line-height:1.32;color:#E8E9F8;letter-spacing:-.01em}
+.hr{position:absolute;left:110px;width:860px;height:1px;background:rgba(255,255,255,.12);transform-origin:0 50%}
+.thumb{position:absolute;left:0;top:0;border-radius:22px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+</style></head><body>
+<div id="stage">
+  <div id="l1" class="lite"></div><div id="l2" class="lite"></div>
+
+  <!-- ===== устройства ===== -->
+  <div id="lapSh" class="shadow"></div>
+  <div id="lap" class="dev">
+    <div class="lid"><div class="cam"></div>
+      <div class="scr">
+        <div class="lay" id="lapHome"><img id="lapHomeImg" src="cap/desk_ky_home_full.png"></div>
+        <div class="lay" id="lapTests" style="background:var(--paper)">
+          <img src="cap/desk_ky_home_top.png" style="height:auto;clip-path:inset(0 0 calc(100% - 72px) 0)">
+          <img id="lapSec" src="ui/desk_tests_sec.png" style="left:144px;top:72px;width:1152px">
+        </div>
+        <div class="lay" id="lapBlue" style="background:linear-gradient(150deg,#5153FF,#3A3CF4 50%,#2A2CD6);display:grid;place-items:center"><img src="../../assets/brand/kainap-logo-white.png" style="position:static;width:28%"></div>
+        <div class="glare"></div>
+      </div>
+    </div>
+    <div class="base"></div><div class="notch"></div>
+  </div>
+
+  <div id="tabSh" class="shadow"></div>
+  <div id="tab" class="dev">
+    <div class="scr"><div class="tsb"><span>9:41</span></div>
+      <div class="tbody"><div class="lay" id="tabA"><img src="cap/tab_ky_home_top.png"></div><div class="lay" id="tabB"><img src="cap/tab_ky_tests_top.png"></div></div>
+      <div class="glare"></div></div>
+  </div>
+
+  <div id="phSh" class="shadow"></div>
+  <div id="ph" class="dev ph">
+    <div class="scr">
+      <div class="sb"><span class="tm">9:41</span><div class="isl"></div>
+        <div class="ic"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#111"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="#111"/><rect x="10" y="3" width="3" height="9" rx="1" fill="#111"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#111"/></svg>
+        <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="#111" opacity=".4"/><rect x="2" y="2" width="18" height="9" rx="2" fill="#111"/><rect x="24.5" y="4" width="2" height="5" rx="1" fill="#111" opacity=".4"/></svg></div></div>
+      <div class="body" id="phBody">
+        <div class="lay" id="pHome"><img src="cap/phone_ky_home_top.png"></div>
+        <div class="lay" id="pTests"><img src="cap/phone_ky_tests_top.png"></div>
+        <div class="lay" id="pT5"><img src="cap/phone_ky_t5_top.png"></div>
+        <div class="lay" id="pT5ru"><img src="cap/phone_ru_t5_top.png"></div>
+        <div class="lay" id="pSel"><img src="cap/phone_q1_sel.png"></div>
+        <div class="lay" id="pScroll"><img id="pScrollImg" src="cap/phone_test_answered_full.png"></div>
+        <div class="lay" id="pDone"><img src="cap/phone_bottom_done.png"></div>
+        <div class="lay" id="pRes"><img src="cap/phone_res_top.png"></div>
+        <div class="lay" id="pMis"><img src="cap/phone_res_mistakes.png"></div>
+        <div class="tap" id="phTap"></div>
+      </div>
+      <div class="glare"></div>
+    </div>
+  </div>
+
+  <!-- ===== всплывающие элементы ===== -->
+  <div class="pop" id="popCard5" style="width:365px;height:152px;border-radius:2px;overflow:hidden"><div style="position:absolute;left:-393px;top:-462px;width:1152px"><img src="ui/desk_tests_sec.png" style="width:1152px"></div></div>
+  <div class="pop" id="popQ" style="width:358px;border-radius:16px"><img src="ui/q1.png"><img id="popQsel" src="ui/q1_sel.png" style="position:absolute;left:0;top:0"><div class="tap" id="qTap"></div></div>
+  <div class="pop" id="popRes" style="width:358px;border-radius:24px"><img src="ui/res_sum.png">
+    <div style="position:absolute;left:22px;top:22px;width:100px;height:100px;background:#F0FDF4"></div>
+    <svg id="ring" viewBox="0 0 100 100" width="96" height="96" style="position:absolute;left:24px;top:24px;transform:rotate(-90deg);color:#16A34A">
+      <circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-opacity=".18" stroke-width="10"/>
+      <circle id="ringArc" cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 263.894"/>
+      <text id="ringTx" x="50" y="50" text-anchor="middle" dominant-baseline="central" fill="currentColor" font-family="I" font-weight="800" font-size="22" transform="rotate(90 50 50)">0%</text></svg>
+  </div>
+  <div class="pop" id="popFilt" style="width:378px;padding:8px 10px;border-radius:18px;background:var(--paper)"><img src="ui/res_filter.png"></div>
+  <div class="pop" id="popM6" style="width:358px;border-radius:16px"><img src="ui/res_m6.png"></div>
+
+  <!-- ===== основатель ===== -->
+  <div class="card" id="por" style="width:600px;height:700px"><img id="porImg" src="../site_promo/vid/lbtalk/000.jpg" style="position:absolute;left:-90px;top:-40px;width:780px;height:780px;object-fit:cover">
+    <div style="position:absolute;inset:0;background:linear-gradient(rgba(5,6,14,0) 62%,rgba(5,6,14,.55))"></div></div>
+  <div class="tx" id="fK" style="top:1000px;font:600 26px I;letter-spacing:.32em;color:var(--brandL)"></div>
+  <div class="tx" id="fN" style="top:1046px;font-size:80px"></div>
+  <div class="tx sub" id="fR" style="top:1150px;font-size:31px"></div>
+  <div class="hr" id="hr1" style="top:1232px"></div>
+  <div class="row" id="r1" style="top:1258px"><div class="y">2023</div><div class="d">Мектеп окуучуларынын республикалык химия олимпиадасы — 1-орун</div></div>
+  <div class="hr" id="hr2" style="top:1364px"></div>
+  <div class="row" id="r2" style="top:1390px"><div class="y">2025</div><div class="d">ЖОЖ студенттеринин республикалык химия олимпиадасы — 2-орун</div></div>
+  <div class="hr" id="hr3" style="top:1496px"></div>
+  <div class="row" id="r3" style="top:1522px;align-items:center"><div class="y">1000+</div><div class="d">окуучу биз менен ЖРТга даярданды</div></div>
+
+  <!-- ===== финал ===== -->
+  <div class="thumb" id="th1" style="width:300px;height:188px"><img src="cap/desk_ky_home_top.png"></div>
+  <div class="thumb" id="th2" style="width:170px;height:368px"><img src="cap/phone_res_top.png"></div>
+  <div class="thumb" id="th3" style="width:230px;height:262px"><img src="ui/q1_sel.png"></div>
+  <div class="thumb" id="th4" style="width:200px;height:233px"><img src="../site_promo/vid/lbtalk/000.jpg" style="object-position:center"></div>
+  <div class="pill" id="cta"><span>kainap.kg</span><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><div id="ctaSh" style="position:absolute;top:0;bottom:0;width:140px;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.35),rgba(255,255,255,0))"></div></div>
+
+  <div id="tile"><img src="../../assets/brand/kainap-logo-white.png"></div>
+  <!-- тексты создаются скриптом -->
+  <div id="txt"></div>
+  <div id="vig"></div>
+</div>
+<script src="build/timings.js"></script>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const lerp=(a,b,u)=>a+(b-a)*u;
+// кривые
+const ioC=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const ioQ=x=>{x=cl(x);return x<.5?8*x*x*x*x:1-Math.pow(-2*x+2,4)/2};
+const oE=x=>{x=cl(x);return x>=1?1:1-Math.pow(2,-10*x)};
+const oC=x=>1-Math.pow(1-cl(x),3);
+const iC=x=>Math.pow(cl(x),3);
+// пружина (затухающий осциллятор): f — частота, z — демпфирование
+function spr(x,f=1.5,z=.8){if(x<=0)return 0;const w=2*Math.PI*f,wd=w*Math.sqrt(1-z*z);return 1-Math.exp(-z*w*x)*(Math.cos(wd*x)+z*w/wd*Math.sin(wd*x));}
+// ключи: [[t, {..}], [t, {..}, dur, ease]] — переход начинается в t, длится dur
+function K(t,ks){const v={...ks[0][1]};for(let i=1;i<ks.length;i++){const [kt,kv,du=1,ea=ioC]=ks[i];if(t<kt)break;const u=ea((t-kt)/du);for(const p in kv)v[p]=lerp(v[p],kv[p],u);}return v;}
+const show=(el,on)=>{el.style.display=on?'block':'none';};
+
+// ---------- текст: маска + пружина по словам ----------
+const TX={};
+function text(id,lines,o){const d=document.createElement('div');d.className='tx'+(o.cls?' '+o.cls:'');d.id=id;
+  Object.assign(d.style,{top:o.y+'px',fontSize:o.size+'px'});if(o.style)Object.assign(d.style,o.style);
+  d.innerHTML=lines.map(l=>'<span class="ln">'+l.split(/ (?![^<]*>)/).map(w=>`<span class="m"><span class="i">${w}</span></span>`).join(' ')+'</span>').join('');
+  $('txt').appendChild(d);TX[id]={el:d,words:[...d.querySelectorAll('.i')],...o};return TX[id];}
+function fill(id,lines){const d=$(id);d.innerHTML=lines.map(l=>'<span class="ln">'+l.split(/ (?![^<]*>)/).map(w=>`<span class="m"><span class="i">${w}</span></span>`).join(' ')+'</span>').join('');TX[id]={el:d,words:[...d.querySelectorAll('.i')]};}
+function reveal(id,t,tin,tout,st=.09,dy=0){const T=TX[id];if(t<tin-.01||t>tout+.6){T.el.style.display='none';return;}T.el.style.display='block';
+  const e=ioC((t-tout)/.5);
+  T.words.forEach((w,k)=>{const x=t-tin-k*st;const p=spr(x,1.35,.86);w.style.transform=`translateY(${(1-p)*130}%)`;w.style.opacity=cl((x-.04)/.18);});
+  T.el.style.opacity=1-e;T.el.style.transform=`translateY(${dy-26*e}px)`;}
+
+// заголовки
+text('h1a',['Эми ЖРТга'],{y:610,size:138});
+text('h1b',['даярдануу'],{y:760,size:138});
+text('h1c',['оңой<span class="dot" id="bang">!</span>'],{y:910,size:138});
+text('h1k',['KAINAP менен<span class="dot">.</span>'],{y:1010,size:100});
+text('h2',['ЖРТга даярдануунун','жаңы форматы<span class="dot">.</span>'],{y:250,size:78});
+text('h3a',['Каалаган жерден<span class="dot">.</span>'],{y:250,size:80});
+text('h3b',['Каалаган түзмөктөн<span class="dot">.</span>'],{y:345,size:80});
+text('h3s',['Үйдө, жолдо — каалаган убакта.'],{y:470,size:36,cls:'sub'});
+text('h4a',['Химия<span class="dot">.</span> Биология<span class="dot">.</span>'],{y:240,size:104});
+text('h4s',['51 тема · 612 суроо · биология жакында'],{y:378,size:34,cls:'sub'});
+text('h4b',['Билимиңди текшер<span class="dot">.</span>'],{y:240,size:96});
+text('h4bs',['Каалаган теманы танда — каттоосуз.'],{y:368,size:34,cls:'sub'});
+text('h5a',['Кыргызча<span class="dot">.</span>'],{y:232,size:96});
+text('h5b',['На русском<span class="dot">.</span>'],{y:340,size:96,cls:'blue'});
+text('h6a',['Тест тапшыр<span class="dot">.</span>'],{y:250,size:100});
+text('h6b',['Билимиңди текшер<span class="dot">.</span>'],{y:250,size:100});
+text('h6c',['Өнүк<span class="dot">.</span>'],{y:232,size:110});
+text('h6cs',['Ар бир катанын түшүндүрмөсү бар.'],{y:372,size:36,cls:'sub'});
+text('h8a',['Келечегиңди'],{y:1010,size:98});
+text('h8b',['бүгүн башта<span class="dot">.</span>'],{y:1112,size:98});
+text('h8s',['Келечектеги дарыгерлердин тандоосу.'],{y:1246,size:42,cls:'sub',style:{color:'#C9CBF0',fontWeight:600}});
+text('h8c',['Тесттер бекер · каттоосуз'],{y:1520,size:30,cls:'sub'});
+fill('fK',['НЕГИЗДӨӨЧҮ']);fill('fN',['Ахматов Замзамбек']);fill('fR',['Химия жана биология мугалими · КММАнын студенти']);
+
+// ---------- устройства ----------
+function place(el,p,w,h){ // p: x,y — центр в кадре; s — масштаб; rx, ry, rz — наклоны
+  el.style.transform=`translate(${p.x-w/2}px,${p.y-h/2}px) perspective(2400px) rotateX(${p.rx||0}deg) rotateY(${p.ry||0}deg) rotateZ(${p.rz||0}deg) scale(${p.s})`;
+  el.style.opacity=p.o==null?1:p.o; el.style.filter=p.b>0.2?`blur(${p.b}px)`:'none';}
+function shadow(el,p,w,h,k=1){el.style.width=w*p.s*1.05+'px';el.style.height=60*p.s*k+'px';el.style.transform=`translate(${p.x-w*p.s*0.525}px,${p.y+h*p.s/2-24*p.s}px)`;el.style.opacity=(p.o==null?1:p.o)*.9;}
+const LW=1500,LH=990,TW=878,TH=1262,PW=418,PH=919;
+const lapScr={x:30,y:24,w:1440,h:900}; // экран в координатах ноутбука
+
+// ноутбук
+const LAP=[
+ [0,{x:540,y:1060,s:.62,rx:0,ry:0,o:0,b:0}],
+ [4.15,{o:1},.3,oC],
+ [4.9,{y:1090,rx:6},1.2,ioC],
+ [5.6,{x:700,y:1150,s:1.04,rx:2,ry:0},3.1,ioQ],
+ [8.75,{x:540,y:1010,s:.5,rx:8,ry:-12},1.5,ioQ],
+ [11.0,{x:520,y:1000,ry:-8},3.2,ioC],
+ [14.1,{x:540,y:1090,s:.84,rx:0,ry:0},.95,ioQ],
+];
+const TAB=[
+ [0,{x:1400,y:1180,s:.36,rx:4,ry:-26,o:1,b:0}],
+ [9.55,{x:832,y:1170,ry:-16},1.3,ioQ],
+ [11.0,{x:812,y:1160,ry:-12},3.2,ioC],
+ [14.1,{x:1300,y:1250,s:.5,o:0,b:8},.9,ioQ],
+];
+const PHN=[
+ [0,{x:-300,y:1200,s:.42,rx:2,ry:24,o:1,b:0}],
+ [10.05,{x:236,y:1205,ry:14},1.3,ioQ],
+ [11.0,{x:252,y:1195,ry:10},3.2,ioC],
+ [14.1,{x:-200,y:1300,s:.55,o:0,b:8},.9,ioQ],
+ // сцена 5: телефон крупно
+ [20.4,{x:540,y:2300,s:1.5,rx:10,ry:0,o:1,b:0},.01],
+ [20.45,{y:1185,rx:0},1.0,ioQ],
+ [21.55,{x:540,y:1185,s:2.35},1.0,ioQ],     // к переключателю языка
+ [23.55,{x:540,y:1185,s:1.5},1.0,ioQ],
+ [34.7,{y:900,s:1.2,o:0,b:10},.8,ioQ],
+];
+// внутренняя камера телефона: s>1.5 — фокус на шапке
+function phFocus(p){ // при приближении держим переключатель в кадре
+  const k=cl((p.s-1.5)/1.7); return {dx:-(211+28-195)*p.s*k*1.0, dy:(-(20+12+47+14-459.5)*p.s)*k*0.0};}
+
+// ---------- сцены ----------
+function bg(t){
+  $('l1').style.transform=`translate(${-210+Math.sin(t*.13)*140}px,${-380+Math.cos(t*.11)*120}px)`;
+  $('l2').style.transform=`translate(${180+Math.cos(t*.12)*150}px,${880+Math.sin(t*.1)*130}px)`;
+}
+function tileRect(t){
+  // «!» → плитка логотипа → экран ноутбука
+  const b=$('bang').getBoundingClientRect();
+  const x0=b.left+b.width/2, y0=b.top+b.height*0.80, s0=26;
+  const u1=spr(t-2.3,1.25,.82);                     // рост в плитку
+  let x=lerp(x0,540,u1), y=lerp(y0,820,u1), s=lerp(s0,210,u1), r=lerp(13,48,cl(u1));
+  // в экран ноутбука (экран в 2D: ноутбук в позе на 4.4 c)
+  const L=K(4.45,LAP); const sw=1440*L.s, sh=900*L.s, cx=L.x+(lapScr.x+720-LW/2)*L.s, cy=L.y+(lapScr.y+450-LH/2)*L.s;
+  const u2=ioQ((t-3.7)/0.75);
+  return {x:lerp(x,cx,u2),y:lerp(y,cy,u2),w:lerp(s,sw,u2),h:lerp(s,sh,u2),r:lerp(r,12*L.s,u2),logo:lerp(1,.28*1440*L.s/(s*.7)*.7/1,u2)};
+}
+const SEQ={n:180,img:$('porImg'),cur:''};
+function porFrame(t){const f=Math.floor(Math.max(0,t)*30);const c=SEQ.n*2-2;let i=f%c;if(i>=SEQ.n)i=c-i;const src='../site_promo/vid/lbtalk/'+String(i).padStart(3,'0')+'.jpg';if(src===SEQ.cur)return null;SEQ.cur=src;SEQ.img.src=src;return SEQ.img.decode().catch(()=>{});}
+
+function popAt(el,from,to,u){ // from/to: {x,y,s} (левый верхний угол и масштаб)
+  el.style.transform=`translate(${lerp(from.x,to.x,u)}px,${lerp(from.y,to.y,u)}px) scale(${lerp(from.s,to.s,u)})`;}
+function phonePt(P,lx,ly){ // логическая точка тела телефона → кадр (без наклонов)
+  return {x:P.x+(14+lx-PW/2)*P.s, y:P.y+(14+47+ly-PH/2)*P.s};}
+
+window.renderAt=function(t){
+  const waits=[];bg(t);
+  // ===== 1. хук =====
+  reveal('h1a',t,.15,2.35,.12); reveal('h1b',t,.42,2.35); reveal('h1c',t,.7,2.35);
+  const bang=$('bang'); bang.style.opacity=t<2.3?1:0;
+  const tl=$('tile');
+  if(t>=2.28&&t<4.62){const r=tileRect(t);tl.style.display='grid';tl.style.width=r.w+'px';tl.style.height=r.h+'px';tl.style.borderRadius=r.r+'px';
+    tl.style.transform=`translate(${r.x-r.w/2}px,${r.y-r.h/2}px)`;const li=tl.querySelector('img');li.style.opacity=cl((t-2.55)/.35);
+    const u2=ioQ((t-3.7)/0.75);li.style.maxWidth='none';li.style.width=lerp(Math.min(r.w,210)*.7,1440*.28*K(4.45,LAP).s,u2)+'px';
+    li.style.transform=`scale(${.85+.15*spr(t-2.55,1.4,.85)})`;}
+  else if(t>=41.4){}else tl.style.display='none';
+  reveal('h1k',t,2.85,3.4,.11);
+  // ===== ноутбук =====
+  const L=K(t,LAP); const lapOn=t>3.9&&t<15.2;
+  show($('lap'),lapOn);show($('lapSh'),lapOn&&t<14.3);
+  if(lapOn){place($('lap'),L,LW,LH);shadow($('lapSh'),L,LW,LH,1.4);
+    $('lapBlue').style.opacity=1-ioC((t-4.65)/.6);
+    // прокрутка главной до блока статистики
+    const sc=ioC((t-6.5)/1.9)*640-ioC((t-9.0)/1.2)*640;
+    $('lapHomeImg').style.transform=`translateY(${-sc}px)`;
+    $('lapTests').style.opacity=ioC((t-12.3)/.6);
+    if(t>14.1){ // въезд в блок тестов: корпус уходит, экран становится панелью
+      const u=ioQ((t-14.1)/1.0); $('lap').querySelector('.lid').style.background=`rgba(11,11,15,${1-u})`;$('lap').querySelector('.lid').style.boxShadow=u>.99?'none':'';
+      $('lap').querySelector('.base').style.opacity=1-u;$('lap').querySelector('.notch').style.opacity=1-u;}
+    else{$('lap').querySelector('.lid').style.background='';$('lap').querySelector('.lid').style.boxShadow='';$('lap').querySelector('.base').style.opacity=1;$('lap').querySelector('.notch').style.opacity=1;}
+  }
+  reveal('h2',t,4.85,8.55,.1);
+  // ===== 3. устройства =====
+  const T=K(t,TAB),P=K(t,PHN);
+  const tabOn=t>9.4&&t<15.1, phOn=(t>9.9&&t<15.1)||(t>20.35&&t<35.6);
+  show($('tab'),tabOn);show($('tabSh'),tabOn);show($('ph'),phOn);show($('phSh'),phOn&&t<15.1);
+  if(tabOn){place($('tab'),{...T,y:T.y+Math.sin(t*1.1+1)*5},TW,TH);shadow($('tabSh'),T,TW,TH);$('tabB').style.opacity=ioC((t-12.55)/.6);}
+  if(phOn){place($('ph'),{...P,y:P.y+(t<15?Math.sin(t*1.2)*6:0)},PW,PH);shadow($('phSh'),P,PW,PH);}
+  reveal('h3a',t,9.35,13.9,.1); reveal('h3b',t,10.25,13.9,.1); reveal('h3s',t,11.4,13.9,.05);
+  // ===== 4. химия / биология: панель блока тестов =====
+  if(t>=15.05&&t<21.0){
+    // камера внутри панели: фокус (fx,fy) в координатах блока (1152 шир.), масштаб s
+    const C=K(t,[[15.05,{fx:576,fy:470,s:.84}],[15.25,{fx:470,fy:276,s:1.22},1.6,ioQ],[17.6,{fx:576,fy:470,s:1.02},1.5,ioQ],[19.6,{fx:576,fy:540,s:1.05},1.0,ioC]]);
+    // экран ноутбука используем как панель: переводим фокус в позицию ноутбука
+    const scale=C.s/ (1152/1152); const lx=lapScr.x+144+C.fx, ly=lapScr.y+72+C.fy;
+    const S=scale; const x=540-(lx-LW/2)*S, y=1150-(ly-LH/2)*S;
+    show($('lap'),true);place($('lap'),{x,y,s:S,rx:0,ry:0,o:1-ioC((t-20.3)/.5)},LW,LH);
+    $('lap').querySelector('.lid').style.background='transparent';$('lap').querySelector('.lid').style.boxShadow='none';$('lap').querySelector('.base').style.opacity=0;$('lap').querySelector('.notch').style.opacity=0;
+    $('lapBlue').style.opacity=0;$('lapTests').style.opacity=1;
+    // карточка темы 5 поднимается
+    const c5=$('popCard5'); const u=spr(t-19.45,1.3,.8), e=ioQ((t-20.25)/.55);
+    if(t>19.4){c5.style.display='block';const bx=x+(lapScr.x+144+393-LW/2)*S, by=y+(lapScr.y+72+462-LH/2)*S;
+      // в конце — летит в заголовок телефона
+      const P2=K(21.3,PHN); const tgt=phonePt({...P2,y:1185},16,62);
+      const s1=S*(1+.08*u), x1=bx-365*S*.04*u, y1=by-152*S*.04*u-10*u;
+      const s2=358/365*1.5*.55; popAt(c5,{x:x1,y:y1,s:s1},{x:tgt.x,y:tgt.y,s:s2},e);
+      c5.style.boxShadow=`0 ${30*u}px ${70*u}px rgba(0,0,0,${.45*u}),0 0 0 ${3*u}px rgba(58,60,244,${u*(1-e)})`;c5.style.borderRadius=(2+14*u)+'px';c5.style.opacity=1-ioC((t-20.6)/.25);
+    } else c5.style.display='none';
+  } else $('popCard5').style.display='none';
+  reveal('h4a',t,15.25,17.45,.12); reveal('h4s',t,15.75,17.45,.04);
+  reveal('h4b',t,17.75,20.3,.1); reveal('h4bs',t,18.15,20.3,.04);
+  // ===== 5–6. телефон: язык и тест =====
+  if(t>20.3&&t<35.6){
+    const ids=['pHome','pTests','pT5','pT5ru','pSel','pScroll','pDone','pRes','pMis'];
+    const vis={pT5:1};
+    // язык: КЫР → РУС (22.55) → КЫР (25.0)
+    const ru=ioC((t-22.55)/.5)-ioC((t-24.95)/.45);
+    vis.pT5ru=ru;
+    vis.pSel=t>=28.15?1:0;
+    vis.pScroll=t>=28.6?1:0; vis.pDone=ioC((t-29.55)/.15);
+    const res=ioQ((t-30.0)/.55); vis.pRes=res; vis.pMis=ioC((t-32.5)/.4);
+    ids.forEach(id=>{$(id).style.opacity=vis[id]||0;});
+    // смена языка — шторка сверху вниз
+    $('pT5ru').style.clipPath=ru>0&&ru<1?`inset(0 0 ${(1-ru)*100}% 0)`:'none';$('pT5ru').style.opacity=ru>0?1:0;
+    $('pRes').style.transform=`translateX(${(1-res)*390}px)`;
+    $('pScrollImg').style.transform=`translateY(${-ioQ((t-28.6)/1.0)*4565}px)`;
+    // касания
+    const tp=$('phTap'); let tap=null;
+    if(t>22.35&&t<22.95) tap=[258,32-47+47-47+12+0,22.35];      // переключатель РУС
+    if(t>24.75&&t<25.35) tap=[211,32-47+47-47+12,24.75];           // КЫР
+    if(t>29.55&&t<30.15) tap=[321,687,29.55];                       // Жөнөтүү
+    if(tap){const q=(t-tap[2])/.6;tp.style.display='block';tp.style.left=tap[0]+'px';tp.style.top=tap[1]+'px';tp.style.opacity=Math.sin(Math.PI*cl(q))*.9;tp.style.transform=`scale(${.6+.6*oC(q)})`;}else tp.style.display='none';
+    // фокус на шапке при приближении (сдвигаем весь телефон так, чтобы переключатель был в центре)
+    if(P.s>1.52){const k=cl((P.s-1.5)/.85);const tx=(PW/2-(14+234))*P.s*k*.5, ty=(PH/2-(14+47+32))*P.s*k-90*k;
+      $('ph').style.transform=`translate(${P.x-PW/2+tx}px,${P.y-PH/2+ty}px) perspective(2400px) scale(${P.s})`;}
+    // приглушение телефона, когда элемент «вышел» из экрана
+    const dim=Math.max(ioC((t-26.3)/.45)-ioC((t-27.95)/.4), ioC((t-30.6)/.45)-ioC((t-32.3)/.4), ioC((t-32.75)/.45));
+    $('ph').style.filter=dim>0.01?`brightness(${1-.55*dim}) blur(${dim*6}px)`:(P.b>0.2?`blur(${P.b}px)`:'none');
+  }
+  reveal('h5a',t,21.0,25.85,.1); reveal('h5b',t,22.6,25.85,.1);
+  reveal('h6a',t,26.0,29.75,.1); reveal('h6b',t,29.95,32.3,.1); reveal('h6c',t,32.5,34.75,.1); reveal('h6cs',t,32.85,34.75,.04);
+  // карточка вопроса
+  const PP={...K(t,PHN),y:K(t,PHN).y};
+  const q=$('popQ'); if(t>26.2&&t<28.5){q.style.display='block';const from=phonePt({...PP},16,317);const to={x:540-358*2.55/2,y:1080-407*2.55/2,s:2.55};
+    const uo=spr(t-26.25,1.2,.84), ub=ioQ((t-27.85)/.55); const u=uo*(1-ub);
+    popAt(q,{x:from.x,y:from.y,s:1.5},to,u); q.style.opacity=t<27.9?1:1-ioC((t-28.2)/.2);
+    $('popQsel').style.opacity=ioC((t-27.35)/.12);
+    const qt=$('qTap'),qq=(t-27.2)/.6; qt.style.left='179px';qt.style.top='223px';qt.style.opacity=qq>0&&qq<1?Math.sin(Math.PI*qq)*.9:0;qt.style.transform=`scale(${.5+.5*oC(qq)})`;}
+  else q.style.display='none';
+  // карточка результата
+  const rs=$('popRes'); if(t>30.55&&t<32.6){rs.style.display='block';const from=phonePt(PP,16,249);const S=2.55,to={x:540-358*S/2,y:1060-204*S/2,s:S};
+    const u=spr(t-30.6,1.2,.84)*(1-ioQ((t-32.0)/.5)); popAt(rs,{x:from.x,y:from.y,s:1.5},to,u); rs.style.opacity=1-ioC((t-32.35)/.2);
+    const k=oE((t-30.95)/1.1); $('ringArc').setAttribute('stroke-dasharray',`${241.9*k} 263.894`); $('ringTx').textContent=Math.round(92*k)+'%';}
+  else rs.style.display='none';
+  // разбор ошибки
+  const ft=$('popFilt'), m6=$('popM6');
+  if(t>32.7&&t<35.4){ft.style.display='block';m6.style.display='block';
+    const S=2.4, u1=spr(t-32.8,1.2,.84), u2=spr(t-33.05,1.2,.84), out=ioQ((t-34.65)/.7);
+    const ftT={x:540-378*S/2,y:480,s:S}, m6T={x:540-358*S/2,y:480+48*S+24,s:S};
+    popAt(ft,{x:ftT.x,y:ftT.y+60,s:S*.96},ftT,u1); ft.style.opacity=cl((t-32.8)/.25)*(1-out);
+    popAt(m6,{x:m6T.x,y:m6T.y+120,s:S*.94},{...m6T,y:m6T.y-40*ioC((t-33.9)/.9)},u2); m6.style.opacity=cl((t-33.05)/.25)*(1-out);
+    ft.style.filter=m6.style.filter=out>0.02?`blur(${out*10}px)`:'none';
+    ft.style.transform+=` translateY(${-out*60}px)`;m6.style.transform+=` translateY(${-out*60}px)`;}
+  else{ft.style.display='none';m6.style.display='none';}
+  // ===== 7. основатель =====
+  const por=$('por');
+  if(t>34.75&&t<42.6){por.style.display='block';const u=ioQ((t-34.8)/1.1);
+    const g=ioQ((t-41.3)/.9); // уход в плитку
+    const w=600,h=700; const x=lerp(240,540-105,g), y=lerp(250+(1-u)*40,820-105,g), sc=lerp(1,210/600,g);
+    por.style.width=lerp(w,600,0)+'px';por.style.transform=`translate(${x}px,${y}px) scale(${sc},${lerp(1,210/700,g)})`;por.style.transformOrigin='0 0';
+    por.style.clipPath=`inset(${(1-u)*100}% 0 0 0 round 40px)`;por.style.borderRadius=lerp(40,160,g)+'px';por.style.opacity=1-ioC((t-41.9)/.35);
+    $('porImg').style.transform=`scale(${1.08-.08*u+.02*(t-35)/7})`;const f=porFrame(t-34.8);if(f)waits.push(f);}
+  else por.style.display='none';
+  reveal('fK',t,35.45,41.1,.05); reveal('fN',t,35.65,41.1,.1); reveal('fR',t,36.05,41.1,.03);
+  [['hr1','r1',36.5],['hr2','r2',36.8],['hr3','r3',37.1]].forEach(([h,r,t0])=>{const u=ioQ((t-t0)/.8),o=ioC((t-41.0)/.5);
+    $(h).style.transform=`scaleX(${u})`;$(h).style.opacity=1-o;const v=spr(t-t0-.1,1.3,.85);$(r).style.opacity=cl((t-t0-.1)/.3)*(1-o);$(r).style.transform=`translateY(${(1-v)*30-o*20}px)`;});
+  // ===== 8. финал =====
+  const thumbs=[['th1',-200,420,-8],['th2',1180,560,10],['th3',-160,1500,6],['th4',1200,1420,-6]];
+  thumbs.forEach(([id,x0,y0,r0],i)=>{const el=$(id);const a=40.9+i*.08;if(t<a||t>42.5){el.style.display='none';return;}el.style.display='block';
+    const u=ioQ((t-a)/1.3);const w=el.offsetWidth,h=el.offsetHeight;
+    const x=lerp(x0,540,u),y=lerp(y0,820,u),s=lerp(1,.08,iC(u));el.style.transform=`translate(${x-w/2}px,${y-h/2}px) rotate(${r0*(1-u)}deg) scale(${s})`;el.style.opacity=cl((t-a)/.2)*(1-ioC((u-.8)/.2));});
+  if(t>=41.9){const u=spr(t-41.95,1.1,.72);const s=210*u;tl.style.display='grid';tl.style.width=tl.style.height=s+'px';tl.style.borderRadius=s*.23+'px';
+    tl.style.transform=`translate(${540-s/2}px,${790-s/2+Math.sin((t-42)*1.2)*4*cl(t-43)}px)`;const li=tl.querySelector('img');li.style.opacity=cl((t-42.15)/.3);li.style.width='70%';li.style.maxWidth='none';li.style.transform=`scale(${.85+.15*spr(t-42.15,1.4,.85)})`;}
+  reveal('h8a',t,42.5,99,.1); reveal('h8b',t,42.75,99,.1); reveal('h8s',t,43.55,99,.03);
+  const cta=$('cta'); if(t>44.15){cta.style.display='flex';const u=spr(t-44.2,1.3,.8);const w=cta.offsetWidth;
+    cta.style.transform=`translate(${540-w/2}px,${1366+(1-u)*40}px) scale(${.94+.06*u})`;cta.style.opacity=cl((t-44.2)/.25);
+    $('ctaSh').style.transform=`translateX(${-200+ioC((t-45.6)/1.1)*(w+400)}px)`;}else cta.style.display='none';
+  reveal('h8c',t,44.6,99,.03);
+  return waits.length?Promise.all(waits):null;
+};
+window.collectEvents=function(){
+  const sfx=[];const A=(t,name,g)=>sfx.push({t:+t.toFixed(3),name,g});
+  A(3.75,'swoosh',.12);A(8.75,'swoosh',.10);A(9.55,'swoosh',.08);A(10.05,'swoosh',.08);A(14.05,'swoosh',.12);
+  A(20.3,'tick',.22);A(20.3,'swoosh',.08);A(22.4,'tick',.2);A(24.8,'tick',.2);A(26.25,'swoosh',.08);A(27.25,'tick',.24);
+  A(28.6,'swoosh',.07);A(29.6,'tick',.24);A(30.6,'swoosh',.08);A(32.8,'swoosh',.08);A(34.7,'swoosh',.10);A(41.0,'swoosh',.1);A(44.2,'softpop',.12);
+  return {pops:[],whooshes:[],sfx,total:window.TIMINGS.total};
+};
+window.ENGINE_READY=true;
+const q=new URLSearchParams(location.search);window.renderAt(q.has('t')?parseFloat(q.get('t')):0);
+})();
+</script>
+</body></html>

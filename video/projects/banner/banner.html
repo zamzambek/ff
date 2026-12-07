@@ -8,7 +8,7 @@
 @font-face{font-family:M;font-weight:800;src:url(../../assets/fonts/montserrat-latin-800-normal.woff2)}
 html,body{margin:0;background:transparent;overflow:hidden}
 #f{position:relative;width:1920px;height:1200px}
-#b{position:absolute;left:0;top:0;width:1920px;height:112px;font-family:M;color:#fff}
+#b{position:absolute;left:0;top:0;width:2824px;height:112px;transform:scale(.68);transform-origin:0 0;font-family:M;color:#fff}
 #b .bg{position:absolute;inset:0;background:linear-gradient(180deg,#0E1030 0%,#090A1E 100%);clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
 #b .shine{position:absolute;left:0;right:0;top:0;height:50%;background:linear-gradient(rgba(255,255,255,.06),rgba(255,255,255,0))}
 #b .edge{position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#3A3CF4,#6E70FF 50%,#3A3CF4);box-shadow:0 0 14px rgba(80,82,255,.9)}
@@ -16,7 +16,7 @@ html,body{margin:0;background:transparent;overflow:hidden}
 .cap.l{left:0;clip-path:polygon(0 0,100% 0,45% 100%,0 100%)}
 .cap.r{right:0;clip-path:polygon(0 0,100% 0,100% 100%,55% 100%)}
 .cap::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.18),rgba(255,255,255,0) 60%)}
-.row{position:absolute;inset:0 110px;display:flex;align-items:center}
+.row{position:absolute;inset:0 150px;display:flex;align-items:center}
 .sec{display:flex;align-items:center;height:100%}
 .div{width:2px;height:62px;background:linear-gradient(transparent,rgba(255,255,255,.35),transparent);margin:0 44px}
 .logo{height:70px;display:block}
@@ -33,10 +33,8 @@ html,body{margin:0;background:transparent;overflow:hidden}
     <div class="sec"><img class="logo" src="../../assets/brand/kainap-logo.png"></div>
     <div class="div"></div>
     <div class="sec" style="flex-direction:column;align-items:flex-start;justify-content:center"><div class="k1">KAINAP</div><div class="k2">ХИМИЯ ЖАНА БИОЛОГИЯ КУРСТАРЫ</div></div>
-    <div class="div" style="margin-left:auto"></div>
-    <div class="sec" style="flex-direction:column;justify-content:center"><div class="n1">Ахматов Замзамбек</div><div class="n2">ХИМИЯ<i>•</i>БИОЛОГИЯ<i>•</i>ЖРТ</div></div>
-    <div class="div" style="margin-right:auto"></div>
-    <div class="sec ig"><svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="#fff" stroke="none"/></svg>@kainap.kg</div>
+    <div class="sec" style="position:absolute;left:50%;top:0;transform:translateX(-50%)"><div class="div"></div><div style="display:flex;flex-direction:column;justify-content:center"><div class="n1">Ахматов Замзамбек</div><div class="n2">ХИМИЯ<i>•</i>БИОЛОГИЯ<i>•</i>ЖРТ</div></div><div class="div"></div></div>
+    <div class="sec ig" style="margin-left:auto"><svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="#fff" stroke="none"/></svg>@kainap.kg</div>
   </div>
 </div></div>
 <script>

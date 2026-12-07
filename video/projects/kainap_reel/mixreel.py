@@ -15,8 +15,8 @@ mus = mus[:n] if len(mus) >= n else np.pad(mus, ((0, n - len(mus)), (0, 0)))
 sfx = np.zeros(n, np.float32)
 rng = np.random.default_rng(7)
 # появление заголовков — очень тихий «поп»
-text_t = [0.15, 2.85, 4.85, 9.35, 10.25, 15.25, 17.75, 21.0, 22.6, 26.0, 29.95, 32.5, 35.65, 42.5]
-events = ev['sfx'] + [{'t': t, 'name': 'softpop', 'g': .05} for t in text_t] + [{'t': 41.95, 'name': 'ding', 'g': .10}]
+text_t = []
+events = ev['sfx'] + [{'t': t, 'name': 'softpop', 'g': .05} for t in text_t]
 for e in events:
     c = mix.sfx_clip(e['name'], rng).astype(np.float32) * e.get('g', .5)
     c = np.interp(np.arange(int(len(c) * SR / mix.SR)) * mix.SR / SR, np.arange(len(c)), c).astype(np.float32)
@@ -26,6 +26,19 @@ def write(p, x):
     with wave.open(str(p), 'wb') as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(x, -1, 1) * 32767).astype(np.int16).tobytes())
 st = np.stack([sfx, sfx], 1)
-write(b / 'final.wav', mus * 0.85 + st * 1.6)
+_, vo = wavfile.read(b / 'voice.wav'); vo = vo.astype(np.float32) / 32768
+vo = vo[:n] if len(vo) >= n else np.pad(vo, (0, n - len(vo)))
+# сайдчейн: музыка уходит под голос
+from scipy.signal import butter, sosfilt
+env = np.abs(vo); k = int(0.04 * SR); env = np.convolve(env, np.ones(k) / k, 'same')
+env = np.minimum(1, env / (np.percentile(env[env > 1e-4], 60) + 1e-6))
+att = sosfilt(butter(1, 3, 'low', fs=SR, output='sos'), env)
+duck = 1 - 0.55 * np.clip(att * 1.4, 0, 1)
+vrms = np.sqrt(np.mean(vo[vo != 0] ** 2)); mrms = np.sqrt(np.mean(mus ** 2))
+voice = vo * (0.30 / vrms)                       # голос — главный
+music = mus * (0.075 / mrms) * duck[:, None]
+v2 = np.stack([voice, voice], 1)
+write(b / 'final.wav', music + v2 + st * 1.4)
+write(b / 'voice_sfx.wav', v2 + st * 1.4)
 write(b / 'sfx_only.wav', st)
 print('ok', n / SR)

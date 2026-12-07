@@ -32,12 +32,12 @@ for k, s in enumerate(segs):
     B.append(start)
     prev_end = start + (spans[k][1] - spans[k][0])
 # warp: сцена k (от A[k]-0.4 до A[k+1]-0.4) → реальное, растягиваем при нехватке
-SA = [0.0] + [a - 0.4 for a in A[1:]] + [SCENE_END]
+SA = [0.0] + [a - 0.3 for a in A[1:]] + [SCENE_END]
 RA = [0.0]
 for k in range(len(segs)):
     sdur = SA[k + 1] - SA[k]
     vstart = B[k] - RA[k] - (A[k] - SA[k])             # смещение начала фразы
-    need = (A[k] - SA[k]) + (spans[k][1] - spans[k][0]) + (segs[k].get('tail', 0.55) if k < len(segs) - 1 else 3.2)
+    need = (A[k] - SA[k]) + (spans[k][1] - spans[k][0]) + (segs[k].get('tail', 0.3) if k < len(segs) - 1 else 3.2)
     rdur = max(sdur, need)
     RA.append(RA[-1] + rdur)
 total = round(RA[-1], 3)

@@ -4,7 +4,6 @@ const path = require("path");
 const pptxgen = require("pptxgenjs");
 const { applyTheme } = require(process.env.APPLY_THEME);
 
-const OUT = path.join(__dirname, "..", "Травмы_органов_брюшной_полости.pptx");
 
 const THEME = {
   name: "Хирургический атлас",
@@ -26,6 +25,7 @@ const THEME = {
   },
 };
 
+async function build(OUT, PARTS) {
 const pres = new pptxgen();
 pres.layout = "LAYOUT_WIDE"; // 13.333 x 7.5 in, 16:9
 pres.title = "Травмы органов брюшной полости";
@@ -39,15 +39,15 @@ const RUN = "ТРАВМЫ ОРГАНОВ БРЮШНОЙ ПОЛОСТИ";
 
 // ---------- Макеты ----------
 // Колонка текста слева (фото справа)
-function defineLayout(name, x, w) {
+function defineLayout(name, x, w, run = RUN, titleSize = 32) {
   pres.defineSlideMaster({
     title: name,
     background: { color: THEME.colors.lt1 },
     objects: [
-      { text: { text: RUN, options: { x, y: 0.42, w, h: 0.3, fontSize: 10, color: C.accent2, charSpacing: 2, margin: 0, isTextBox: true } } },
+      { text: { text: run, options: { x, y: 0.42, w, h: 0.3, fontSize: 10, color: C.accent2, charSpacing: 2, margin: 0, isTextBox: true } } },
       {
         placeholder: {
-          options: { name: "title", type: "title", x, y: 0.9, w, h: 1.35, fontSize: 32, bold: true, color: C.text2, valign: "top", margin: 0, align: "left" },
+          options: { name: "title", type: "title", x, y: 0.9, w, h: 1.35, fontSize: titleSize, bold: true, color: C.text2, valign: "top", margin: 0, align: "left" },
           text: "",
         },
       },
@@ -58,6 +58,9 @@ function defineLayout(name, x, w) {
 defineLayout("Текст слева", 0.7, 5.3);
 defineLayout("Текст справа", 8.85, 3.85);
 defineLayout("Во всю ширину", 0.7, 11.93);
+const CASE = "КЛИНИЧЕСКИЙ СЛУЧАЙ";
+defineLayout("Случай", 0.7, 5.3, CASE);
+defineLayout("Случай: разгадка", 0.7, 5.6, CASE, 40);
 pres.defineSlideMaster({ title: "Титульный", background: { color: THEME.colors.lt1 } });
 
 // ---------- Помощники ----------
@@ -87,6 +90,7 @@ function para(slide, runs, x, y, w, h, opts = {}) {
   slide.addText(runs, Object.assign({ x, y, w, h, fontSize: 18, color: C.text1, margin: 0, valign: "top", isTextBox: true }, opts));
 }
 
+if (PARTS.includes("main")) {
 // ================= Слайд 1. Титул =================
 {
   const s = pres.addSlide({ masterName: "Титульный" });
@@ -283,8 +287,17 @@ function para(slide, runs, x, y, w, h, opts = {}) {
   s.addNotes("Обследование начинают с первичной оценки по ABCDE и оценки гемодинамики. FAST/E-FAST выполняют у постели больного: у нестабильного пациента со свободной жидкостью в брюшной полости показана экстренная лапаротомия. Стабильным пациентам выполняют КТ с внутривенным контрастированием. У гемодинамически стабильных пациентов без перитонита с повреждениями печени и селезёнки возможно неоперативное лечение в условиях мониторинга, с ангиоэмболизацией при признаках продолжающегося кровотечения (экстравазация контраста). Лапароскопия — у отобранных стабильных пациентов. Источники: Петров С. В. Общая хирургия; рекомендации WSES, doi:10.1186/s13017-022-00418-y.");
 }
 
-(async () => {
+}
+
+if (PARTS.includes("case")) require("./case_slides.js")({ pres, C, W, H, photo, caption, bullets, para });
+
   await pres.writeFile({ fileName: OUT });
   await applyTheme(OUT, THEME);
   console.log("written", OUT);
+}
+
+(async () => {
+  const root = path.join(__dirname, "..");
+  await build(path.join(root, "Травмы_органов_брюшной_полости.pptx"), ["main", "case"]);
+  await build(path.join(root, "Клинический_случай_мотокросс.pptx"), ["case"]);
 })();

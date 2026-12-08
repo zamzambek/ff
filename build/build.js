@@ -290,6 +290,7 @@ if (PARTS.includes("main")) {
 }
 
 if (PARTS.includes("case")) require("./case_slides.js")({ pres, C, W, H, photo, caption, bullets, para });
+if (PARTS.includes("partner")) require("./partner_slide.js")({ pres, C, para });
 
   await pres.writeFile({ fileName: OUT });
   await applyTheme(OUT, THEME);
@@ -298,6 +299,7 @@ if (PARTS.includes("case")) require("./case_slides.js")({ pres, C, W, H, photo, 
 
 (async () => {
   const root = path.join(__dirname, "..");
-  await build(path.join(root, "Травмы_органов_брюшной_полости.pptx"), ["main", "case"]);
+  await build(path.join(root, "Травмы_органов_брюшной_полости.pptx"), ["main", "case", "partner"]);
+  await build(path.join(root, "Слайд_партнёр_KAINAP.pptx"), ["partner"]);
   await build(path.join(root, "Клинический_случай_мотокросс.pptx"), ["case"]);
 })();

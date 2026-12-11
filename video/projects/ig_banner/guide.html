@@ -1,0 +1,38 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:I;font-weight:600;src:url(../../assets/fonts/inter-cyrillic-600-normal.woff2);unicode-range:U+0400-045F}
+@font-face{font-family:I;font-weight:600;src:url(../../assets/fonts/inter-latin-600-normal.woff2)}
+@font-face{font-family:I;font-weight:800;src:url(../../assets/fonts/inter-cyrillic-800-normal.woff2);unicode-range:U+0400-045F}
+@font-face{font-family:I;font-weight:800;src:url(../../assets/fonts/inter-latin-800-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1536px;height:1024px;overflow:hidden;position:relative;font-family:I;background:linear-gradient(160deg,#1B2A5E,#0E1638);color:#fff}
+.z{position:absolute;left:0;width:1536px}
+.cut{background:repeating-linear-gradient(135deg,rgba(255,70,70,.55) 0 14px,rgba(255,70,70,.18) 14px 28px)}
+.bg{background:rgba(255,200,60,.16);border-top:2px dashed rgba(255,200,60,.8);border-bottom:2px dashed rgba(255,200,60,.8)}
+.vis{border:4px solid #35E08A;box-shadow:inset 0 0 0 9999px rgba(53,224,138,.06)}
+.seam{position:absolute;top:0;bottom:0;width:0;border-left:4px dashed #FF5A5F}
+.lab{position:absolute;font:800 22px/1.2 I;letter-spacing:.01em;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+.sm{font:600 17px/1.3 I}
+.face{position:absolute;left:600px;top:250px;width:336px;height:600px;border:3px dashed #8FD3FF;border-radius:160px 160px 20px 20px;display:grid;place-items:center;text-align:center;font:800 24px I;color:#8FD3FF}
+.safe{position:absolute;border:2px solid rgba(255,255,255,.55);border-radius:10px}
+.tag{position:absolute;font:800 64px I;color:rgba(255,255,255,.14)}
+</style></head><body>
+<div class="z cut" style="top:0;height:57px"></div>
+<div class="z cut" style="top:967px;height:57px"></div>
+<div class="z bg" style="top:57px;height:114px"></div>
+<div class="z bg" style="top:853px;height:114px"></div>
+<div class="z vis" style="top:171px;height:682px"></div>
+<div class="seam" style="left:510px"></div><div class="seam" style="left:1022px"></div>
+<div class="tag" style="left:200px;top:440px">1</div><div class="tag" style="left:745px;top:870px;font-size:40px">2</div><div class="tag" style="left:1250px;top:440px">3</div>
+<div class="safe" style="left:40px;top:205px;width:440px;height:615px"></div>
+<div class="safe" style="left:1056px;top:205px;width:440px;height:615px"></div>
+<div class="face">ЛИЦО<br>только здесь<br><span class="sm" style="color:#cfeaff">центральная часть</span></div>
+<div class="lab" style="left:20px;top:14px;color:#fff">ОБРЕЖЕТСЯ — ничего не ставить</div>
+<div class="lab" style="left:20px;top:982px;color:#fff">ОБРЕЖЕТСЯ — ничего не ставить</div>
+<div class="lab" style="left:20px;top:90px;color:#FFD86B">ТОЛЬКО ФОН (ткань, небо) — видно в самом Reels, но не в сетке</div>
+<div class="lab" style="left:20px;top:875px;color:#FFD86B">ТОЛЬКО ФОН — видно в самом Reels, но не в сетке</div>
+<div class="lab" style="left:20px;top:180px;color:#35E08A">ВИДНО В СЕТКЕ ПРОФИЛЯ — весь текст и лицо здесь</div>
+<div class="lab sm" style="left:52px;top:780px;color:#fff;opacity:.85">безопасная зона текста (левая часть)</div>
+<div class="lab sm" style="left:1068px;top:780px;color:#fff;opacity:.85">безопасная зона текста (правая часть)</div>
+<div class="lab sm" style="left:432px;top:120px;color:#FF8A8E;transform:translateX(-50%)"></div>
+<div class="lab sm" style="left:520px;top:225px;color:#FF8A8E">шов</div><div class="lab sm" style="left:974px;top:225px;color:#FF8A8E">шов</div>
+</body></html>

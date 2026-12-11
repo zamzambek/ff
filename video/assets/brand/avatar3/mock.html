@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:I;font-weight:500;src:url(../../fonts/inter-cyrillic-ext-500-normal.woff2);unicode-range:U+0460-052F}
+@font-face{font-family:I;font-weight:500;src:url(../../fonts/inter-cyrillic-500-normal.woff2);unicode-range:U+0400-045F}
+@font-face{font-family:I;font-weight:500;src:url(../../fonts/inter-latin-500-normal.woff2)}
+@font-face{font-family:I;font-weight:700;src:url(../../fonts/inter-cyrillic-ext-700-normal.woff2);unicode-range:U+0460-052F}
+@font-face{font-family:I;font-weight:700;src:url(../../fonts/inter-cyrillic-700-normal.woff2);unicode-range:U+0400-045F}
+@font-face{font-family:I;font-weight:700;src:url(../../fonts/inter-latin-700-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1170px;background:#0C0F14;color:#F2F3F5;font-family:I;font-weight:500}
+.top{display:flex;align-items:center;gap:40px;padding:40px 48px 10px}
+.av{width:290px;height:290px;border-radius:50%;padding:9px;background:#3a3d44;flex:none}
+.av img{width:100%;height:100%;border-radius:50%;display:block;border:7px solid #0C0F14}
+.name{font:700 42px I;margin-bottom:22px;line-height:1.2}
+.st{display:flex;gap:56px}.st b{display:block;font:700 46px I}.st span{font-size:36px;color:#E6E7EA}
+.bio{padding:22px 48px 10px;font-size:37px;line-height:1.4}
+.bio .c{color:#9aa0a8}
+.hl{display:flex;gap:34px;padding:40px 40px 30px;overflow:hidden}
+.h{width:186px;flex:none;text-align:center;font-size:33px}
+.h .r{width:186px;height:186px;border-radius:50%;padding:7px;background:#3a3d44;margin-bottom:14px}
+.h img{width:100%;height:100%;border-radius:50%;border:6px solid #0C0F14;object-fit:cover;display:block}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:20px}
+.grid div{aspect-ratio:3/4;overflow:hidden;background:#222}
+.grid img{width:100%;height:100%;object-fit:cover}
+</style></head><body>
+<div class="top"><div class="av"><img id="av" src="kainap_avatar_3d.png"></div>
+<div><div class="name">ХИМИЯ | БИОЛОГИЯ | КУРСЫ |<br>ЗАМЗАМБЕК АХМАТОВ</div>
+<div class="st"><div><b>48</b><span>публикации</span></div><div><b>22,3 тыс.</b><span>подписчики</span></div><div><b>1</b><span>подписки</span></div></div></div></div>
+<div class="bio"><div class="c">Образование</div>ХИМИЯ МЕНЕН БИОЛОГИЯНЫ МАГА КОЙ. 😔<br>🏆 Республикалык олимпиаданын жеңүүчүсү менен даярдан!<br>👇 Акысыз сынамык сабакты көр</div>
+<div class="hl">
+<div class="h"><div class="r"><img src="../winter/highlights2/1_biz_jonundo_square.png"></div>Биз жөнүндө</div>
+<div class="h"><div class="r"><img src="../winter/highlights2/2_mugalimder_square.png"></div>Мугалимдер</div>
+<div class="h"><div class="r"><img src="../winter/highlights2/3_programma_square.png"></div>Программа</div>
+<div class="h"><div class="r"><img src="../winter/highlights2/4_bailanysh_square.png"></div>Байланыш</div>
+<div class="h"><div class="r"><img src="../winter/highlights2/5_natyijalar_square.png"></div>Натыйжалар</div>
+</div>
+<div class="grid">
+<div><img src="../../../projects/ig_banner/1_left_fixed.png"></div><div><img src="../../../projects/ig_banner/2_center_fixed.png"></div><div><img src="../../../projects/ig_banner/3_right_fixed.png"></div>
+</div>
+<script>const v=new URLSearchParams(location.search).get('v');if(v)document.getElementById('av').src='kainap_avatar_'+v+'.png';</script>
+</body></html>

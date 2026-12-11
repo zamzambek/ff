@@ -1,0 +1,44 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;width:1080px;height:1080px;overflow:hidden;background:#000}
+#c{position:relative;width:1080px;height:1080px;overflow:hidden}
+.L{position:absolute;-webkit-mask:url(logo_hd.png) center/contain no-repeat;mask:url(logo_hd.png) center/contain no-repeat}
+</style></head><body><div id="c"></div>
+<script>
+const v=new URLSearchParams(location.search).get('v')||'clean';
+const c=document.getElementById('c');
+const LR=1840/1129;                       // пропорции логотипа
+const LW=v==='ink'?650:690, LH=LW/LR, LX=(1080-LW)/2, LY=(1080-LH)/2+6;
+const layer=(x,y,color,extra='')=>`<div class="L" style="left:${LX+x}px;top:${LY+y}px;width:${LW}px;height:${LH}px;background:${color};${extra}"></div>`;
+let h='';
+const blueBg=`<div style="position:absolute;inset:0;background:linear-gradient(145deg,#6668FF 0%,#4446F7 38%,#3436E6 62%,#2224C2 100%)"></div>
+ <div style="position:absolute;left:-200px;top:-260px;width:1000px;height:900px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.20),rgba(255,255,255,0))"></div>
+ <div style="position:absolute;right:-300px;bottom:-320px;width:1000px;height:900px;border-radius:50%;background:radial-gradient(closest-side,rgba(10,8,90,.35),rgba(10,8,90,0))"></div>`;
+if(v==='clean'){
+  h=blueBg+layer(0,16,'rgba(12,10,110,.35)','filter:blur(22px)')+layer(0,0,'#fff');
+}
+if(v==='3d'||v==='winter'){
+  h=blueBg;
+  h+=layer(22,40,'rgba(10,8,100,.45)','filter:blur(26px)');           // мягкая тень
+  const N=22; for(let i=N;i>=1;i--){const k=i/N;                           // выдавливание вниз-вправо
+    const col=`rgb(${Math.round(132-62*k)},${Math.round(134-64*k)},${Math.round(250-50*k)})`;
+    h+=layer(i*0.9,i*1.5,col);}
+  h+=layer(0,0,'linear-gradient(160deg,#FFFFFF 0%,#FFFFFF 50%,#E6E7FF 100%)');
+  h+=layer(-1,-1,'rgba(255,255,255,.0)');
+}
+if(v==='ink'){
+  h=`<div style="position:absolute;inset:0;background:#070818"></div>
+   <div style="position:absolute;left:40px;top:40px;width:1000px;height:1000px;border-radius:50%;background:radial-gradient(closest-side,rgba(58,60,244,.85),rgba(58,60,244,.35) 55%,rgba(58,60,244,0))"></div>`
+   +layer(0,0,'#fff','filter:drop-shadow(0 0 30px rgba(120,122,255,.6))');
+}
+if(v==='winter'){ // снежные шапки поверх 3D-логотипа (координаты в системе исходного логотипа 478 px)
+  const k=LW/460, X=x=>LX+(x-9)*k, Y=y=>LY+(y-9.5)*k;
+  const snow=d=>`<path d="${d}" fill="#FFFFFF" stroke="#D6E0FF" stroke-width="4" style="filter:drop-shadow(0 8px 6px rgba(10,10,80,.40))"/>`;
+  const cap=(x0,x1,y)=>{const x=X(x0),w=X(x1)-X(x0),yy=Y(y);const n=Math.max(3,Math.round(w/55));
+    let d=`M${x-10} ${yy+8} C${x-12} ${yy-26} ${x+w*0.2} ${yy-34} ${x+w*0.35} ${yy-24} C${x+w*0.5} ${yy-40} ${x+w*0.8} ${yy-34} ${x+w+10} ${yy+2} C${x+w+20} ${yy+16} ${x+w+8} ${yy+26} ${x+w} ${yy+22}`;
+    for(let i=n;i>0;i--){const cx=x+w*(i-0.5)/n,dep=(i%2?32:18);d+=` C${cx+12} ${yy+dep} ${cx-12} ${yy+dep} ${cx-16} ${yy+16}`;}
+    return snow(d+` C${x} ${yy+24} ${x-14} ${yy+20} ${x-10} ${yy+8} Z`);};
+  let fx='';for(let i=0;i<34;i++){const a=i*2.39996,r=300+((i*137)%230);const x=540+Math.cos(a)*r,y=540+Math.sin(a)*r;fx+=`<circle cx="${x}" cy="${y}" r="${4+(i%4)*2.2}" fill="#fff" opacity="${.35+(i%3)*.2}"/>`;}
+  h+=`<svg width="1080" height="1080" style="position:absolute;inset:0">${fx}${cap(160,236,15)}${cap(268,470,15)}</svg>`;
+}
+c.innerHTML=h;
+</script></body></html>

@@ -1,0 +1,172 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000}svg{display:block}</style>
+<script src="logo.js"></script>
+</head><body>
+<script>
+// Аватарка KAINAP 1080×1080. ?v=deep|tunduk|drop|winter|drop_winter|mask
+const q=new URLSearchParams(location.search), V=q.get('v')||'deep';
+const N=1080, C=540, L=window.LOGO, M=L.MOL;
+// аватарная «версия для мелких размеров»: молекула толще на ~20 %
+const W=15.2, AR=19.6;
+const S=756/457;                 // логотип ≈70 % диаметра (как на текущей аватарке)
+const BX=(L.BOX[0]+L.BOX[2])/2, BY=(L.BOX[1]+L.BOX[3])/2;
+const DX=-18, DY=8;              // оптическая центровка (вес K и P справа, атомы снизу)
+const TX=C+DX-BX*S, TY=C+DY-BY*S;
+const X=x=>TX+x*S, Y=y=>TY+y*S;  // логотипные координаты → холст
+
+function hexPts(){const p=[];for(let i=0;i<6;i++){const a=(-90+60*i)*Math.PI/180;p.push([M.cx+M.R*Math.cos(a),M.cy+M.R*Math.sin(a)])}return p}
+function logoGroup(fill,{drop=null}={}){
+  const p=hexPts(),a=M.atoms;
+  const lines=[[p[0],a[0]],[p[3],a[1]],[a[1],a[2]]];
+  let s=`<g fill="none" stroke="${fill}" stroke-width="${W}" stroke-linejoin="round" stroke-linecap="round">`+
+    `<polygon points="${p.map(v=>v.join(',')).join(' ')}"/>`+
+    lines.map(([u,v])=>`<line x1="${u[0]}" y1="${u[1]}" x2="${v[0]}" y2="${v[1]}"/>`).join('')+`</g>`+
+    a.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="${AR}" fill="${fill}"/>`).join('')+
+    `<path d="${L.K}" fill="${fill}"/><path d="${L.P}" fill="${fill}" fill-rule="evenodd"/>`;
+  if(drop) s+=`<path d="${L.DROP}" fill="${drop}"/>`;
+  return s;
+}
+
+// ── фон: фирменный синий в центре → тёмно-синий баннера к краям ──
+function bgDeep(){
+  return `
+  <radialGradient id="g0" cx="50%" cy="40%" r="66%">
+    <stop offset="0" stop-color="#4E52FF"/><stop offset=".28" stop-color="#3A3CF4"/>
+    <stop offset=".58" stop-color="#2532CF"/><stop offset=".82" stop-color="#18289A"/>
+    <stop offset="1" stop-color="#112072"/></radialGradient>
+  <radialGradient id="gTop" cx="50%" cy="0%" r="62%"><stop offset="0" stop-color="#C8D0FF" stop-opacity=".20"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  <radialGradient id="gLogo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#6F78FF" stop-opacity=".38"/><stop offset=".55" stop-color="#5A63FF" stop-opacity=".12"/><stop offset="1" stop-color="#6D7BFF" stop-opacity="0"/></radialGradient>
+  <radialGradient id="gDrop" cx="50%" cy="60%" r="50%"><stop offset="0" stop-color="#C9D2FF" stop-opacity=".95"/><stop offset=".6" stop-color="#8F9EFF" stop-opacity=".45"/><stop offset="1" stop-color="#7080FF" stop-opacity="0"/></radialGradient>
+  <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .055 0"/></filter>
+  <filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur stdDeviation="14"/></filter>`;
+}
+const dropC=[X(449.5),Y(300)];
+function bgLayers(){
+  return `<rect width="${N}" height="${N}" fill="url(#g0)"/>
+  <rect width="${N}" height="${N}" fill="url(#gTop)"/>
+  <ellipse cx="${C+DX+18}" cy="${C+DY-4}" rx="470" ry="350" fill="url(#gLogo)"/>
+  <circle cx="${dropC[0]}" cy="${dropC[1]-8}" r="${78*S}" fill="url(#gDrop)"/>`;
+}
+
+// ── тюндюк + 40 изогнутых лучей, как солнце на баннере; очень тихо ──
+function tunduk(){
+  const cx=C, cy=C+DY, r0=Math.round(250*S/1.512)/1.0; let s='';
+  s+=`<defs><radialGradient id="ray" cx="${cx}" cy="${cy}" r="540" gradientUnits="userSpaceOnUse"><stop offset="${(r0/540).toFixed(2)}" stop-color="#DDE3FF" stop-opacity=".17"/><stop offset=".97" stop-color="#DDE3FF" stop-opacity="0"/></radialGradient>
+  <clipPath id="tc"><circle cx="${cx}" cy="${cy}" r="${r0-16}"/></clipPath></defs>`;
+  const p=(r,t)=>[cx+r*Math.cos(t),cy+r*Math.sin(t)], f=v=>v.map(n=>n.toFixed(1)).join(' ');
+  for(let i=0;i<40;i++){
+    const a=(i/40)*Math.PI*2, w=Math.PI/40*0.62, r1=r0+20, r2=540, bend=0.11;
+    const b1=p(r1,a-w), b2=p(r1,a+w), tip=p(r2,a+bend*1.6), m1=p((r1+r2)/2,a-w*0.55+bend), m2=p((r1+r2)/2,a+w*0.35+bend*1.1);
+    s+=`<path d="M${f(b1)} Q${f(m1)} ${f(tip)} Q${f(m2)} ${f(b2)} Z" fill="url(#ray)"/>`;
+  }
+  s+=`<circle cx="${cx}" cy="${cy}" r="${r0}" fill="none" stroke="#DDE3FF" stroke-opacity=".16" stroke-width="16"/>`;
+  // решётка: по три дуги крест-накрест
+  s+=`<g clip-path="url(#tc)" fill="none" stroke="#DDE3FF" stroke-opacity=".11" stroke-width="13">`;
+  for(const sg of [1,-1]) for(const k of [-1,0,1]){
+    const o=k*r0*0.36;
+    s+=`<path d="M${cx-r0*1.1} ${cy+r0*0.95+o} Q ${cx} ${cy-r0*0.35+o} ${cx+r0*1.1} ${cy+r0*0.95+o}" transform="rotate(${sg*58} ${cx} ${cy})"/>`;
+  }
+  s+=`</g>`; return s;
+}
+
+// ── снег: шапки на K, P и верхнем атоме ──
+function rnd(seed){return()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646}}
+function cap(x0,x1,topY,H,seed,{over=7,drips=[]}={}){
+  const r=rnd(seed), n=40, top=[], bot=[];
+  for(let i=0;i<=n;i++){
+    const t=i/n, x=x0-over+(x1-x0+2*over)*t, e=Math.sin(Math.PI*Math.min(1,Math.max(0,(x-x0+over)/(x1-x0+2*over))));
+    const lump=1+0.07*Math.sin(t*Math.PI*3+seed)+0.03*Math.sin(t*Math.PI*7+seed*2);
+    const yb=topY(Math.min(x1,Math.max(x0,x)));
+    top.push([x, yb-H*Math.pow(e,0.42)*lump + (x<x0||x>x1?3*(1-e):0)]);
+    let d=2.5;
+    for(const [dx,dw,dh] of drips){const u=(x-dx)/dw; if(Math.abs(u)<1) d=Math.max(d,dh*Math.pow(Math.cos(u*Math.PI/2),1.6))}
+    if(x<x0||x>x1) d=Math.max(2,6*(1-e)+2);
+    bot.push([x, yb+d]);
+  }
+  const pts=[...top,...bot.reverse()];
+  let d=`M${X(pts[0][0])} ${Y(pts[0][1])}`;
+  for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i];d+=` Q${X(a[0])} ${Y(a[1])} ${X((a[0]+b[0])/2)} ${Y((a[1]+b[1])/2)}`}
+  return d+' Z';
+}
+function snow(){
+  const flat=y=>()=>y;
+  const Ptop=x=> x<=463?183:278-95*Math.sqrt(Math.max(0,1-Math.pow((x-463)/86,2)));
+  const caps=[
+    cap(242,315,flat(183),19,3,{over:8,drips:[[262,9,15],[297,7,9]]}),
+    cap(351,512,Ptop,21,11,{over:8,drips:[[376,9,17],[428,7,9],[478,8,13]]}),
+  ];
+  // шапочка на верхнем атоме
+  const ax=M.atoms[0][0], ay=M.atoms[0][1];
+  const e=AR+6, hgt=AR+17;
+  const atomCap=`M${X(ax-e)} ${Y(ay-3)} C${X(ax-e-2)} ${Y(ay-hgt)} ${X(ax-4)} ${Y(ay-hgt-3)} ${X(ax+2)} ${Y(ay-hgt+1)} C${X(ax+e)} ${Y(ay-hgt+2)} ${X(ax+e+2)} ${Y(ay-AR*0.6)} ${X(ax+e-1)} ${Y(ay-1)} C${X(ax+AR*0.6)} ${Y(ay-AR*0.5)} ${X(ax+3)} ${Y(ay-AR*0.25)} ${X(ax-2)} ${Y(ay-AR*0.45)} C${X(ax-AR*0.6)} ${Y(ay-AR*0.6)} ${X(ax-e+2)} ${Y(ay+2)} ${X(ax-e)} ${Y(ay-3)} Z`;
+  // на атом шапку не ставим: молекула со «шляпкой» читается как человечек
+  let s=`<defs><linearGradient id="snowG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#EEF2FF"/></linearGradient>
+  <filter id="capSh" x="-10%" y="-30%" width="120%" height="180%"><feGaussianBlur stdDeviation="3"/></filter></defs>`;
+  // тень снега на белом логотипе — чтобы шапка читалась
+  s+=`<g clip-path="url(#logoClip)">`+caps.map(d=>`<path d="${d}" fill="${isNight?'#0E3E9E':'#2F3BD0'}" opacity=".5" transform="translate(0 7)" filter="url(#capSh)"/>`).join('')+`</g>`;
+  s+=caps.map(d=>`<path d="${d}" fill="url(#snowG)"/>`).join('');
+  return s;
+}
+function flakes(){
+  const r=rnd(42); let s='';
+  for(let i=0;i<70;i++){
+    const x=r()*N, y=r()*N, d=Math.hypot(x-C,y-C);
+    if(d>520) continue;
+    // не сыпать на логотип
+    if(x>X(L.BOX[0])-30&&x<X(L.BOX[2])+30&&y>Y(L.BOX[1])-40&&y<Y(L.BOX[3])+30) continue;
+    const z=r(); s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(3+z*7).toFixed(1)}" fill="#fff" opacity="${(0.22+z*0.6).toFixed(2)}"/>`;
+  }
+  return s;
+}
+
+// ── «ночь»: как новые актуальные — тёмно-синий + световые дуги ──
+function bgNight(){
+  return `
+  <radialGradient id="n0" cx="52%" cy="44%" r="70%"><stop offset="0" stop-color="#0B3C96"/><stop offset=".45" stop-color="#03296E"/><stop offset=".8" stop-color="#011B4C"/><stop offset="1" stop-color="#00143A"/></radialGradient>
+  <linearGradient id="arcG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9CCBFF" stop-opacity="0"/><stop offset=".35" stop-color="#B9DAFF" stop-opacity=".95"/><stop offset=".75" stop-color="#5EA2FF" stop-opacity=".55"/><stop offset="1" stop-color="#5EA2FF" stop-opacity="0"/></linearGradient>
+  <linearGradient id="waveG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2D74F0" stop-opacity=".85"/><stop offset=".5" stop-color="#0E4AB8" stop-opacity=".55"/><stop offset="1" stop-color="#06317E" stop-opacity=".3"/></linearGradient>
+  <linearGradient id="waveL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8EC2FF" stop-opacity=".1"/><stop offset=".45" stop-color="#CFE5FF" stop-opacity=".95"/><stop offset="1" stop-color="#8EC2FF" stop-opacity=".2"/></linearGradient>
+  <radialGradient id="nLogo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#2F6FFF" stop-opacity=".42"/><stop offset=".6" stop-color="#1F55E0" stop-opacity=".12"/><stop offset="1" stop-color="#1F55E0" stop-opacity="0"/></radialGradient>
+  <radialGradient id="nDrop" cx="50%" cy="60%" r="50%"><stop offset="0" stop-color="#9FD0FF" stop-opacity=".95"/><stop offset=".6" stop-color="#3D86FF" stop-opacity=".5"/><stop offset="1" stop-color="#2F6FFF" stop-opacity="0"/></radialGradient>
+  <filter id="glow" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="12"/></filter>
+  <filter id="glow2" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
+  <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .05 0"/></filter>`;
+}
+function nightLayers(){
+  const arc='M60 360 C 220 170 470 95 760 118';
+  const wave='M0 905 C 220 840 400 860 560 900 S 880 930 1080 840';
+  return `<rect width="${N}" height="${N}" fill="url(#n0)"/>
+  <ellipse cx="${C+DX+18}" cy="${C+DY}" rx="470" ry="340" fill="url(#nLogo)"/>
+  <circle cx="${dropC[0]}" cy="${dropC[1]-8}" r="${78*S}" fill="url(#nDrop)"/>
+  <path d="${arc}" fill="none" stroke="#2F7BFF" stroke-width="40" opacity=".5" filter="url(#glow)"/>
+  <path d="${arc}" fill="none" stroke="url(#arcG)" stroke-width="7" filter="url(#glow2)"/>
+  <path d="${arc}" fill="none" stroke="url(#arcG)" stroke-width="3"/>
+  <path d="${wave} L1080 1080 L0 1080 Z" fill="url(#waveG)"/>
+  <path d="${wave}" fill="none" stroke="#3D86FF" stroke-width="34" opacity=".45" filter="url(#glow)"/>
+  <path d="${wave}" fill="none" stroke="url(#waveL)" stroke-width="5" filter="url(#glow2)"/>
+  <path d="${wave}" fill="none" stroke="url(#waveL)" stroke-width="2.5"/>`;
+}
+
+const isNight=V.startsWith('night');
+let defs=isNight?bgNight():bgDeep(), body='';
+const red=`<linearGradient id="red" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#FF5466"/><stop offset="1" stop-color="#E0213D"/></linearGradient>`;
+const isDrop=V.startsWith('drop'), isWinter=V.endsWith('winter');
+if(V==='mask'){
+  document.body.innerHTML=`<svg width="${N}" height="${N}" viewBox="0 0 ${N} ${N}"><rect width="${N}" height="${N}" fill="#fff"/><g transform="translate(${TX} ${TY}) scale(${S})">${logoGroup('#000')}</g></svg>`;
+}else{
+  body+=isNight?nightLayers():bgLayers();
+  if(V==='tunduk') body+=tunduk();
+  if(isWinter) body+=flakes();
+  // мягкая тень под логотипом — отделяет от подсветки, без объёма
+  body+=`<g transform="translate(${TX} ${TY+9}) scale(${S})" opacity=".34" filter="url(#shL)">${logoGroup(isNight?'#000A24':'#0A1660')}</g>`;
+  body+=`<g transform="translate(${TX} ${TY}) scale(${S})">${logoGroup('#FFFFFF',{drop:isDrop?'url(#red)':null})}</g>`;
+  if(isWinter) body+=snow();
+  body+=`<rect width="${N}" height="${N}" filter="url(#grain)"/>`;
+  defs+=red+`<filter id="shL" x="-20%" y="-20%" width="140%" height="160%"><feGaussianBlur stdDeviation="${14/S}"/></filter>`;
+  defs+=`<clipPath id="logoClip"><g transform="translate(${TX} ${TY}) scale(${S})">${logoGroup('#000')}</g></clipPath>`;
+  document.body.innerHTML=`<svg width="${N}" height="${N}" viewBox="0 0 ${N} ${N}"><defs>${defs}</defs>${body}</svg>`;
+}
+window.READY=true;
+</script>
+</body></html>

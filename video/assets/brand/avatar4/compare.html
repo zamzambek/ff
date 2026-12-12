@@ -1,0 +1,47 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:I;src:url(../../fonts/inter-cyrillic-700-normal.woff2);font-weight:700;unicode-range:U+0400-04FF}
+@font-face{font-family:I;src:url(../../fonts/inter-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:I;src:url(../../fonts/inter-cyrillic-500-normal.woff2);font-weight:500;unicode-range:U+0400-04FF}
+@font-face{font-family:I;src:url(../../fonts/inter-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:I;src:url(../../fonts/inter-cyrillic-ext-700-normal.woff2);font-weight:700;unicode-range:U+0490-04FF}
+@font-face{font-family:I;src:url(../../fonts/inter-cyrillic-ext-500-normal.woff2);font-weight:500;unicode-range:U+0490-04FF}
+html,body{margin:0;background:#05070a;color:#fff;font-family:I,sans-serif}
+.wrap{padding:44px 40px 40px}
+h1{font-size:44px;margin:0 0 6px;font-weight:700;letter-spacing:-.01em}
+.sub{font-size:22px;color:#9aa3b2;margin:0 0 34px;font-weight:500}
+.grid{display:grid;gap:30px 26px}
+.cell .t{font-size:26px;font-weight:700;margin:0 0 4px}.cell .d{font-size:18px;color:#9aa3b2;margin:0 0 14px;font-weight:500;min-height:46px}
+.cell img{display:block;width:100%;border-radius:18px}
+.tag{display:inline-block;background:#3A3CF4;font-size:15px;padding:4px 10px;border-radius:99px;margin-left:8px;vertical-align:4px}
+.row{display:flex;align-items:center;gap:28px;padding:18px 0;border-top:1px solid #1b2230}
+.row .n{width:230px;font-size:22px;font-weight:700}.row .n small{display:block;font-size:16px;color:#9aa3b2;font-weight:500;margin-top:4px}
+.pane{display:flex;align-items:center;gap:22px;padding:16px 22px;border-radius:16px}
+.pane img{border-radius:50%;display:block}
+.dark{background:#0B1014}.light{background:#fff}
+</style></head><body><div class="wrap" id="root"></div>
+<script>
+const q=new URLSearchParams(location.search), mode=q.get('m')||'profiles';
+const V=[
+ ['now','Сейчас','текущая аватарка (со скрина)'],
+ ['deep','1 · Глубина','фирменный синий в центре → тёмно-синий баннера к краям, свет в капле'],
+ ['night','2 · Ночь','как новые актуальные: тёмно-синий + световые дуги','рекомендую'],
+ ['tunduk','3 · Тюндюк','как 1 + еле заметное солнце с тюндюком, как на баннере'],
+ ['drop','4 · Красная капля','как 1 + капля цвета красных плашек баннера'],
+ ['winter','5 · Зима','вариант 1 + снег; до середины января'],
+ ['night_winter','6 · Ночь + зима','вариант 2 + снег; волна внизу как сугроб','на зиму'],
+];
+const R=document.getElementById('root');
+if(mode==='profiles'){
+  R.innerHTML=`<h1>Аватарка KAINAP — как будет в профиле</h1><p class="sub">Подставлено в твой настоящий скрин. Баннер и актуальные — твои, без изменений.</p>
+  <div class="grid" style="grid-template-columns:repeat(${q.get('c')||4},1fr)">`+V.filter(v=>(q.get('only')||'').split(',').includes(v[0])||!q.get('only')).map(([k,t,d,tag])=>`<div class="cell"><p class="t">${t}${tag?`<span class="tag">${tag}</span>`:''}</p><p class="d">${d}</p>
+  <img src="${k==='now'?'src/crop_now.png':'src/crop_'+k+'.png'}"></div>`).join('')+`</div>`;
+}else{
+  const sz=[300,150,96,56,40];
+  R.innerHTML=`<h1>Мелкие размеры: читается ли логотип</h1><p class="sub">300 — открытая аватарка · 150 — профиль · 96 — лента · 56 — сторис/директ · 40 — комментарии. Слева тёмная тема, справа светлая.</p>`+
+  V.map(([k,t,d,tag])=>{const src=k==='now'?'src/avatar_now_from_screenshot.png':`kainap_avatar_${k}.png`;
+    const imgs=(c)=>`<div class="pane ${c}">`+sz.map(s=>`<img src="${src}" width="${s}" height="${s}">`).join('')+`</div>`;
+    return `<div class="row"><div class="n">${t}${tag?'<small>'+tag+'</small>':''}</div>${imgs('dark')}${imgs('light').replace('<img src="'+src+'" width="300" height="300">','')}</div>`}).join('');
+}
+window.READY=true;
+</script></body></html>

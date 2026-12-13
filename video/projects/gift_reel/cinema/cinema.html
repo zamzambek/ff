@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:M;font-weight:500;src:url(fonts/montserrat-cyrillic-ext-500-normal.woff2);unicode-range:U+0460-052F}
+@font-face{font-family:M;font-weight:500;src:url(fonts/montserrat-cyrillic-500-normal.woff2);unicode-range:U+0400-045F}
+@font-face{font-family:M;font-weight:500;src:url(fonts/montserrat-latin-500-normal.woff2)}
+@font-face{font-family:C;font-style:italic;font-weight:500;src:url(fonts/cormorant-garamond-cyrillic-ext-500-italic.woff2);unicode-range:U+0460-052F}
+@font-face{font-family:C;font-style:italic;font-weight:500;src:url(fonts/cormorant-garamond-cyrillic-500-italic.woff2);unicode-range:U+0400-045F}
+@font-face{font-family:C;font-style:italic;font-weight:500;src:url(fonts/cormorant-garamond-latin-500-italic.woff2)}
+@font-face{font-family:C;font-style:italic;font-weight:600;src:url(fonts/cormorant-garamond-cyrillic-ext-600-italic.woff2);unicode-range:U+0460-052F}
+@font-face{font-family:C;font-style:italic;font-weight:600;src:url(fonts/cormorant-garamond-cyrillic-600-italic.woff2);unicode-range:U+0400-045F}
+@font-face{font-family:C;font-style:italic;font-weight:600;src:url(fonts/cormorant-garamond-latin-600-italic.woff2)}
+html,body{margin:0;background:transparent}
+#st{position:relative;width:1440px;height:1080px;overflow:hidden}
+#sub{position:absolute;left:120px;right:120px;bottom:78px;text-align:center;font-family:M;font-weight:500;font-size:44px;line-height:1.35;
+  letter-spacing:.015em;color:#FFF4E6;text-shadow:0 1px 2px rgba(20,8,4,.35),0 2px 18px rgba(20,6,4,.45)}
+.a{font-family:C;font-style:italic;font-weight:600;font-size:1.32em;color:#E8C99B;letter-spacing:0;line-height:1}
+.q{color:#E8C99B}
+#veil{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(38,6,10,.78),rgba(10,2,4,.94));opacity:0}
+#end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#FFF4E6}
+.l{font-family:C;font-style:italic;font-weight:500;font-size:64px;line-height:1.2;opacity:0;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+#l2{color:#E8C99B}
+#brand{margin-top:84px;opacity:0;display:flex;flex-direction:column;align-items:center}
+#brand b{font-family:M;font-weight:500;font-size:46px;letter-spacing:.55em;padding-left:.55em;color:#FFF4E6}
+#brand i{display:block;width:0;height:1px;background:#E8C99B;margin:22px 0 18px}
+#brand s{font-family:M;font-weight:500;font-size:22px;letter-spacing:.32em;padding-left:.32em;color:#E8C99B;text-decoration:none}
+</style></head><body><div id="st">
+<div id="veil"></div><div id="sub"></div>
+<div id="end"><div class="l" id="l1"></div><div class="l" id="l2"></div><div id="brand"><b>KAINAP</b><i></i><s>kainap.kg</s></div></div>
+</div>
+<script src="cues.js"></script><script>
+const $=id=>document.getElementById(id), cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), ease=k=>k*k*(3-2*k);
+const fmt=s=>s.replace(/\{([^}]*)\}/g,'<span class="a">$1</span>').replace(/\[([^\]]*)\]/g,'<span class="q">$1</span>');
+$('l1').textContent=END.line1;$('l2').textContent=END.line2;
+let cur=null;
+window.renderAt=t=>{
+  const c=CUES.find(c=>t>=c[0]&&t<c[1]);
+  if(c!==cur){cur=c;$('sub').innerHTML=c?fmt(c[3]):''}
+  if(c){const i=ease(cl((t-c[0])/0.28)), o=ease(cl((c[1]-t)/0.22));
+    $('sub').style.opacity=Math.min(i,o); $('sub').style.transform=`translateY(${(1-i)*6}px)`;}
+  else $('sub').style.opacity=0;
+  $('veil').style.opacity=ease(cl((t-END.veil)/1.0));
+  const f=(id,t0,d=0.9)=>{const k=ease(cl((t-t0)/d)); $(id).style.opacity=k*ease(cl((END.total-0.15-t)/0.45)); $(id).style.transform=`translateY(${(1-k)*8}px)`; return k};
+  f('l1',END.l1,1.0); f('l2',END.l2,1.0);
+  const k=f('brand',END.brand,1.1); document.querySelector('#brand i').style.width=(ease(cl((t-END.brand-0.2)/1.0))*180)+'px';
+};
+</script></body></html>

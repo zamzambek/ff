@@ -1,0 +1,134 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:O;src:url(../../assets/fonts/oswald-cyrillic-ext-700-normal.woff2);font-weight:700;unicode-range:U+0460-052F}
+@font-face{font-family:O;src:url(../../assets/fonts/oswald-cyrillic-700-normal.woff2);font-weight:700;unicode-range:U+0400-045F}
+@font-face{font-family:O;src:url(../../assets/fonts/oswald-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:I;src:url(../../assets/fonts/inter-cyrillic-ext-800-normal.woff2);font-weight:800;unicode-range:U+0460-052F}
+@font-face{font-family:I;src:url(../../assets/fonts/inter-cyrillic-800-normal.woff2);font-weight:800;unicode-range:U+0400-045F}
+@font-face{font-family:I;src:url(../../assets/fonts/inter-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:I;src:url(../../assets/fonts/inter-cyrillic-ext-700-normal.woff2);font-weight:700;unicode-range:U+0460-052F}
+@font-face{font-family:I;src:url(../../assets/fonts/inter-cyrillic-700-normal.woff2);font-weight:700;unicode-range:U+0400-045F}
+@font-face{font-family:I;src:url(../../assets/fonts/inter-latin-700-normal.woff2);font-weight:700}
+html,body{margin:0;background:#000}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#1a0306;font-family:I,sans-serif}
+canvas{position:absolute;left:0;display:block}
+#bg{top:0}
+#fg{top:440px;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.abs{position:absolute}
+#title{left:0;right:0;top:215px;text-align:center;font-family:O;font-weight:700;color:#fff;line-height:1.02;letter-spacing:.01em;text-shadow:0 6px 26px rgba(0,0,0,.45)}
+#title .k{font-size:40px;letter-spacing:.28em;color:#FFD67A;display:block;margin-bottom:10px}
+#title .h{font-size:92px;text-transform:uppercase}
+#sub{left:70px;right:70px;top:1268px;text-align:center}
+#subT{display:inline;font-weight:800;font-size:56px;line-height:1.5;color:#fff;background:rgba(10,6,20,.72);padding:6px 22px;border-radius:22px;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;text-shadow:0 2px 0 rgba(0,0,0,.4);letter-spacing:-.005em}
+#subT .w{display:inline-block;transition:none;margin:0 .1em}
+#subT .on{color:#FFD24A}
+#subT.f .on{color:#FF9FC0}
+#logo{left:60px;top:490px;transform-origin:0 50%;background:#fff;border-radius:30px;padding:18px 34px 18px 26px;display:flex;align-items:center;gap:18px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+#logo img{height:72px;display:block}
+#logo b{font-family:O;font-weight:700;font-size:64px;color:#3A3CF4;letter-spacing:.06em}
+.chip{background:#3A3CF4;color:#fff;font-weight:800;font-size:42px;padding:14px 28px;border-radius:999px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+#badge{left:60px;top:470px;width:330px;height:330px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE79A,#FFC93C 55%,#F0A800);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;color:#7A0A16;box-shadow:0 20px 60px rgba(0,0,0,.45),0 0 0 10px rgba(255,255,255,.9)}
+#badge .p{font-family:O;font-weight:700;font-size:142px;line-height:.9;letter-spacing:-.02em}
+#badge .s{font-weight:800;font-size:27px;letter-spacing:.06em;text-align:center;line-height:1.15;margin-top:8px}
+#cta{left:50%;top:1110px;transform:translateX(-50%);display:flex;align-items:center;gap:22px;background:#fff;border-radius:999px;padding:16px 36px 16px 18px;box-shadow:0 18px 50px rgba(0,0,0,.4)}
+#cta .plus{width:92px;height:92px;border-radius:50%;background:#3A3CF4;color:#fff;font-family:O;font-size:88px;line-height:88px;text-align:center}
+#cta .t{font-weight:800;font-size:46px;color:#16163a;white-space:nowrap}
+#end{left:0;top:0;width:1080px;height:1920px;background:radial-gradient(ellipse at 50% 42%,#4245F8 0%,#2A2DD8 45%,#14167E 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center}
+#end img{width:620px}
+#end .a{font-family:O;font-weight:700;font-size:96px;margin-top:70px;line-height:1.05}
+#end .a span{color:#FFD24A}
+#end .b{font-weight:800;font-size:46px;margin-top:40px;background:#fff;color:#2A2DD8;border-radius:999px;padding:18px 44px}
+#end .c{font-weight:700;font-size:40px;margin-top:34px;opacity:.85;letter-spacing:.04em}
+#flash{left:0;top:0;width:1080px;height:1920px;background:#fff;pointer-events:none}
+</style></head><body>
+<div id="stage">
+  <canvas id="bg" width="270" height="480" style="width:1080px;height:1920px"></canvas>
+  <canvas id="fg" width="1080" height="1080"></canvas>
+  <div id="title" class="abs"><span class="k">ЖАҢЫ ЖЫЛДЫК</span><span class="h">эң пайдалуу белек</span></div>
+  <div id="sub" class="abs"><div id="subT"></div></div>
+  <div id="logo" class="abs"><img src="src/kainap_logo.svg"><b>KAINAP</b></div>
+  <div id="chips" class="abs" style="left:60px;top:635px;display:flex;flex-direction:column;align-items:flex-start;gap:14px">
+    <div class="chip" id="c1">Химия</div><div class="chip" id="c2">Биология</div><div class="chip" id="c3">нөлдөн</div></div>
+  <div id="badge" class="abs"><div class="p">−40%</div><div class="s">ЖАҢЫ ЖЫЛДЫК<br>АКЦИЯ</div></div>
+  <div id="cta" class="abs"><div class="plus">+</div><div class="t">Комментке «+» жаз</div></div>
+  <div id="end" class="abs"><img src="src/kainap_logo_white.svg"><div class="a">Жаңы жылдык<br>акция <span>−40%</span></div><div class="b">Комментке «+» жаз</div><div class="c">kainap.kg</div></div>
+  <div id="flash" class="abs"></div>
+</div>
+<script src="build/timings.js"></script>
+<script>
+const TM=window.TIMINGS, FPS=30, NF=869, VEND=28.9;
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), lerp=(a,b,k)=>a+(b-a)*k;
+const ioC=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2, oC=k=>1-Math.pow(1-k,3);
+function spr(t,d=.5){if(t<=0)return 0;if(t>=d*2.2)return 1;const k=t/d;return 1-Math.exp(-5.2*k)*Math.cos(7.5*k)}
+// лица (в координатах исходника 960×720), по секундам сцены
+const HIM=[[0,720,170],[1,650,125],[2,720,140],[3,710,140],[4,680,140],[5,690,185],[6,690,180],[7,690,185],[8,690,175],[9,660,170],[10,715,185],[11,690,160],[12,690,170],[13,680,150],[14,655,170],[15,715,135],[16,655,125],[17,670,125],[18,680,120],[19,690,110],[20,700,135],[21,690,135],[22,690,135],[23,645,108],[24,660,108],[25,560,112],[26,500,150],[27,500,180],[28,500,175],[29,500,175]];
+const HER=[[0,60,150],[1,180,150],[2,180,165],[3,170,170],[4,150,150],[5,115,185],[6,150,175],[7,150,175],[8,150,175],[9,150,175],[10,115,188],[11,120,175],[12,140,180],[13,150,170],[14,120,188],[15,85,145],[16,150,140],[17,150,140],[18,150,140],[19,150,140],[20,105,140],[21,130,160],[22,180,165],[23,180,150],[24,180,160]];
+function track(T,t){let i=0;while(i<T.length-2&&T[i+1][0]<=t)i++;const a=T[i],b=T[i+1],k=cl((t-a[0])/(b[0]-a[0]));const e=k*k*(3-2*k);return[lerp(a[1],b[1],e),lerp(a[2],b[2],e)]}
+// шоты: [начало, кто, зум от, зум до]  (both = общий план)
+const SHOTS=[[0,'both',1.0,1.07],[3.9,'her',1.75,1.82],[5.3,'him',1.4,1.5],[9.08,'her',1.75,1.8],[10.75,'him',1.3,1.5],[15.0,'both',1.02,1.08],[17.45,'him',1.35,1.48],[22.6,'her',1.8,1.85],[23.5,'him',1.0,1.06]];
+function shotAt(t){let i=0;while(i<SHOTS.length-1&&SHOTS[i+1][0]<=t)i++;return[SHOTS[i],SHOTS[i+1]?SHOTS[i+1][0]:VEND]}
+function win(t){
+  const [s,end]=shotAt(t), k=cl((t-s[0])/(end-s[0])), z=lerp(s[2],s[3],k), w=720/z;
+  let cx,cy;
+  if(s[1]==='both'){const a=track(HIM,t),b=track(HER,t);cx=(a[0]+b[0])/2+20;cy=360}
+  else{const f=track(s[1]==='him'?HIM:HER,t); cx=f[0]+(s[1]==='him'?-w*.06:w*.06); cy=f[1]+w*.30}
+  let x=cl(cx-w/2,0,960-w), y=cl(cy-w/2,0,720-w);
+  return [x,y,w];
+}
+const img=new Image(); let cur=-1;
+async function frame(i){ if(i===cur) return; cur=i; img.src='build/frames/'+String(i).padStart(4,'0')+'.jpg'; await img.decode(); }
+const bg=$('bg').getContext('2d'), fg=$('fg').getContext('2d');
+fg.imageSmoothingQuality='high'; bg.imageSmoothingQuality='high';
+// субтитры
+let subKey=null;
+function subs(t){
+  const s=TM.subs.find(s=>t>=s.start&&t<s.end&&t<VEND);
+  const el=$('subT');
+  if(!s){el.innerHTML='';subKey=null;return}
+  if(subKey!==s){subKey=s;el.className=s.who;el.innerHTML=s.words.map(w=>`<span class="w">${w.w}</span>`).join(' ')}
+  const ws=el.querySelectorAll('.w');
+  s.words.forEach((w,i)=>{const on=t>=w.s-0.05&&(i===s.words.length-1||t<s.words[i+1].s-0.05); ws[i].classList.toggle('on',on);
+    const p=spr(t-(w.s-0.06),.2); ws[i].style.transform=`scale(${on?1+0.08*Math.min(1,p*1.2)-0.0:1})`; ws[i].style.opacity=t>=w.s-0.05?1:.55});
+  const a=cl((t-s.start)/0.1)*cl((s.end-t)/0.08); $('sub').style.opacity=a;
+}
+function pop(el,t,t0,t1,d=.45){const p=spr(t-t0,d), o=cl((t-t0)/.08)*cl((t1-t)/.18), q=cl((t1-t)/.22);
+  el.style.opacity=o; return [p,q]}
+window.renderAt=async function(t){
+  const fi=Math.min(NF,Math.max(1,Math.round(Math.min(t,VEND-0.02)*FPS)+1));
+  await frame(fi);
+  // фон: тот же кадр, размытый
+  bg.filter='blur(5px) brightness(.5) saturate(1.2)'; bg.drawImage(img,(960-405)/2-120,0,405+240,720,0,0,270,480);
+  const [x,y,w]=win(t); fg.drawImage(img,x,y,w,w,0,0,1080,1080);
+  // заголовок
+  const ti=spr(t-0.05,.5); $('title').style.opacity=cl(t/0.2); $('title').style.transform=`translateY(${(1-ti)*-40}px)`;
+  subs(t);
+  // логотип KAINAP + чипсы
+  {const [p]=pop($('logo'),t,10.85,15.0,.5); $('logo').style.transform=`scale(${0.4+0.6*p})`;}
+  [[ 'c1',11.25],['c2',11.85],['c3',12.95]].forEach(([id,t0])=>{const [p]=pop($(id),t,t0,15.0,.4);$(id).style.transform=`scale(${0.3+0.7*p}) rotate(${(1-p)*-8}deg)`});
+  // −40%
+  {const B=$('badge'), t0=17.55; const p=spr(t-t0,.5); const pulse=1+0.035*Math.sin((t-t0)*7)*cl((t-t0-0.8)/.3);
+   const small=ioC(cl((t-22.5)/0.55)); B.style.transformOrigin='0 0';
+   B.style.opacity=cl((t-t0)/.06)*cl((VEND-t)/.2);
+   const sc=(0.2+0.8*p)*pulse*lerp(1,.48,small), tx=lerp(0,1080-60-330*.48-60,small), ty=lerp(0,0,small);
+   B.style.transform=`translate(${tx}px,${ty}px) scale(${sc}) rotate(${(1-p)*-25+small*-8}deg)`; }
+  // призыв
+  {const C=$('cta'), t0=26.1; const p=spr(t-t0,.45), pulse=1+0.04*Math.sin((t-t0)*8)*cl((t-t0-.6)/.3);
+   C.style.opacity=cl((t-t0)/.06)*cl((VEND-t)/.15); C.style.transform=`translateX(-50%) scale(${(0.3+0.7*p)*pulse})`;
+   C.querySelector('.plus').style.transform=`rotate(${(1-p)*-180}deg)`;}
+  // концовка
+  {const k=oC(cl((t-VEND+0.05)/0.45)); const E=$('end'); E.style.opacity=k; E.style.transform=`scale(${1.08-0.08*k})`;
+   const L=E.querySelector('img'); L.style.transform=`scale(${0.6+0.4*spr(t-VEND,.55)})`;}
+  // вспышка при переходе к концовке
+  $('flash').style.opacity=0.55*Math.max(0,1-Math.abs(t-VEND)/0.12);
+};
+window.collectEvents=function(){
+  return [{t:0.7,s:'sparkle',g:.5},{t:10.85,s:'pop',g:.7},{t:11.25,s:'tick',g:.45},{t:11.85,s:'tick',g:.45},{t:12.95,s:'tick',g:.45},
+          {t:17.4,s:'whoosh',g:.5},{t:17.55,s:'ding',g:.75},{t:22.5,s:'whoosh',g:.3},{t:26.1,s:'pop',g:.7},{t:VEND,s:'chime',g:.8}];
+};
+Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode().catch(()=>{}))]).then(()=>{window.ENGINE_READY=true});
+</script>
+</body></html>

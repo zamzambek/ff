@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:H;src:url(fonts/handjet-cyrillic-ext-700-normal.woff2);unicode-range:U+0460-052F}
+@font-face{font-family:H;src:url(fonts/handjet-cyrillic-700-normal.woff2);unicode-range:U+0400-045F}
+@font-face{font-family:H;src:url(fonts/handjet-latin-700-normal.woff2)}
+html,body{margin:0}
+#st{position:relative;width:1920px;height:1440px;overflow:hidden;font-family:H;color:#fff}
+.layer{position:absolute;left:150px;right:150px;bottom:150px;text-align:center;font-size:104px;line-height:1.08;letter-spacing:2px}
+.k{color:#FFE14A}
+#r{color:#ff2a4a!important;opacity:.75}#b{color:#2a8bff!important;opacity:.75}
+#r .k,#b .k{color:inherit}
+#m{text-shadow:5px 5px 0 #000,-2px 0 0 #000,2px 0 0 #000,0 -2px 0 #000}
+/* HUD */
+#hud{position:absolute;left:0;top:0;width:1920px;height:1440px}
+.hud{position:absolute;font-size:78px;letter-spacing:3px;text-shadow:4px 4px 0 #000}
+#play{left:110px;top:90px}#play i{display:inline-block;width:0;height:0;border-left:46px solid #fff;border-top:28px solid transparent;border-bottom:28px solid transparent;margin-right:22px;vertical-align:-4px;filter:drop-shadow(4px 4px 0 #000)}
+#sp{right:110px;top:90px}
+#date{left:110px;bottom:80px}#time{right:110px;bottom:80px}
+</style></head><body><div id="st">
+<div id="subs"><div class="layer" id="r"></div><div class="layer" id="b"></div><div class="layer" id="m"></div></div>
+<div id="hud"><div class="hud" id="play"><i></i>PLAY</div><div class="hud" id="sp">SP</div><div class="hud" id="date">31.12.1999</div><div class="hud" id="time">23:48:00</div></div>
+</div>
+<script src="subs.js"></script><script>
+const mode=new URLSearchParams(location.search).get('m')||'subs';
+document.getElementById(mode==='subs'?'hud':'subs').style.display='none';
+const L=['r','b','m'].map(id=>document.getElementById(id));
+const h=n=>{let x=Math.sin(n*12.9898)*43758.5453;return x-Math.floor(x)};
+let cur=null;
+window.renderAt=t=>{
+  const f=Math.floor(t*30), j=Math.floor(t*12);           // дрожание ~12 раз/с
+  const dx=(h(j)-.5)*3, dy=(h(j+77)-.5)*2, glitch=h(Math.floor(t*4))>.93?(h(f)-.5)*14:0;
+  if(mode==='hud'){
+    document.getElementById('play').style.opacity=t<4?(Math.floor(t*2)%2?1:0):1;
+    const s=48*60+Math.floor(t)+5; document.getElementById('time').textContent=`23:${String(Math.floor(s/60)%60).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+    document.getElementById('hud').style.transform=`translate(${dx*.6}px,${dy*.6}px)`; return;}
+  const s=SUBS.find(s=>t>=s.a&&t<s.b);
+  if(s!==cur){cur=s;const html=s?s.w.map(([w,k])=>k?`<span class="k">${w}</span>`:w).join(' '):'';L.forEach(l=>l.innerHTML=html)}
+  if(!s){L.forEach(l=>l.style.opacity=0);return}
+  const k=Math.min(1,(t-s.a)/0.07,(s.b-t)/0.07), fl=.9+.1*h(f*3);
+  L[0].style.transform=`translate(${dx-5+glitch}px,${dy}px)`;L[1].style.transform=`translate(${dx+5-glitch}px,${dy}px)`;L[2].style.transform=`translate(${dx}px,${dy}px)`;
+  L[0].style.opacity=.75*k;L[1].style.opacity=.75*k;L[2].style.opacity=k*fl;
+};
+</script></body></html>

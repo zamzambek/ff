@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:I;src:url(../../../assets/fonts/inter-cyrillic-ext-600-normal.woff2);font-weight:600;unicode-range:U+0460-052F}
+@font-face{font-family:I;src:url(../../../assets/fonts/inter-cyrillic-600-normal.woff2);font-weight:600;unicode-range:U+0400-045F}
+@font-face{font-family:I;src:url(../../../assets/fonts/inter-latin-600-normal.woff2);font-weight:600}
+html,body{margin:0;background:transparent}
+#st{position:relative;width:1920px;height:1440px;overflow:hidden;font-family:I}
+#bx{position:absolute;left:50%;top:1215px;transform:translateX(-50%);max-width:1500px;padding:20px 40px;border-radius:999px;
+ background:rgba(12,12,20,.62);color:#fff;font-weight:600;font-size:66px;line-height:1.25;text-align:center;white-space:nowrap}
+</style></head><body><div id="st"><div id="bx"></div></div>
+<script src="subs.js"></script><script>
+const bx=document.getElementById('bx');
+window.renderAt=t=>{const s=SUBS.find(s=>t>=s.a&&t<s.b);
+ if(!s){bx.style.opacity=0;return}
+ bx.textContent=s.t; const k=Math.min(1,(t-s.a)/0.12,(s.b-t)/0.1);
+ bx.style.opacity=k; bx.style.transform=`translateX(-50%) translateY(${(1-Math.min(1,(t-s.a)/0.15))*16}px)`;};
+window.READY=true;
+</script></body></html>

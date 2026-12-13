@@ -3,3 +3,4 @@ build/stills/
 build/silent.mp4
 build/*.wav
 src/*.mov
+subs/*_alpha.mov

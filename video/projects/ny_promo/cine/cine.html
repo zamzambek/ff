@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:M;font-weight:500;src:url(fonts/montserrat-cyrillic-ext-500-normal.woff2);unicode-range:U+0460-052F}
+@font-face{font-family:M;font-weight:500;src:url(fonts/montserrat-cyrillic-500-normal.woff2);unicode-range:U+0400-045F}
+@font-face{font-family:M;font-weight:500;src:url(fonts/montserrat-latin-500-normal.woff2)}
+@font-face{font-family:C;font-style:italic;font-weight:500;src:url(fonts/cormorant-garamond-cyrillic-ext-500-italic.woff2);unicode-range:U+0460-052F}
+@font-face{font-family:C;font-style:italic;font-weight:500;src:url(fonts/cormorant-garamond-cyrillic-500-italic.woff2);unicode-range:U+0400-045F}
+@font-face{font-family:C;font-style:italic;font-weight:500;src:url(fonts/cormorant-garamond-latin-500-italic.woff2)}
+@font-face{font-family:C;font-style:italic;font-weight:600;src:url(fonts/cormorant-garamond-cyrillic-ext-600-italic.woff2);unicode-range:U+0460-052F}
+@font-face{font-family:C;font-style:italic;font-weight:600;src:url(fonts/cormorant-garamond-cyrillic-600-italic.woff2);unicode-range:U+0400-045F}
+@font-face{font-family:C;font-style:italic;font-weight:600;src:url(fonts/cormorant-garamond-latin-600-italic.woff2)}
+html,body{margin:0;background:transparent}
+#st{position:relative;width:1080px;height:1920px;overflow:hidden}
+#scrim{position:absolute;left:-80px;right:-80px;top:1080px;height:420px;background:radial-gradient(ellipse at 50% 50%,rgba(22,3,7,.72),rgba(22,3,7,.42) 45%,rgba(22,3,7,0) 74%);opacity:0}
+#sub{position:absolute;left:90px;right:90px;top:1190px;text-align:center;font-family:M;font-weight:500;font-size:54px;line-height:1.32;
+ letter-spacing:.012em;color:#FFF4E6;text-shadow:0 1px 2px rgba(20,4,4,.45),0 2px 20px rgba(20,4,4,.55)}
+.a{font-family:C;font-style:italic;font-weight:600;font-size:1.36em;color:#EDD3A8;letter-spacing:0;line-height:1;text-shadow:0 1px 2px rgba(20,4,4,.6),0 2px 22px rgba(20,4,4,.7)}
+.q{color:#E8C99B}
+</style></head><body><div id="st"><div id="scrim"></div><div id="sub"></div></div>
+<script src="cues.js"></script><script>
+const $=id=>document.getElementById(id),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=k=>k*k*(3-2*k);
+const fmt=s=>s.replace(/\{([^}]*)\}/g,'<span class="a">$1</span>').replace(/\[([^\]]*)\]/g,'<span class="q">$1</span>');
+let cur=null;
+window.renderAt=t=>{const c=CUES.find(c=>t>=c[0]&&t<c[1]);
+ if(c!==cur){cur=c;$('sub').innerHTML=c?fmt(c[2]):''}
+ $('scrim').style.opacity=ease(cl((t-0.5)/0.5))*ease(cl((23.25-t)/0.4));
+ if(!c){$('sub').style.opacity=0;return}
+ const i=ease(cl((t-c[0])/0.26)),o=ease(cl((c[1]-t)/0.2));
+ $('sub').style.opacity=Math.min(i,o);$('sub').style.transform=`translateY(${(1-i)*8}px)`;};
+</script></body></html>

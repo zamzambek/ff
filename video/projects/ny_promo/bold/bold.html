@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:M;font-weight:800;src:url(fonts/montserrat-cyrillic-ext-800-normal.woff2);unicode-range:U+0460-052F,U+1C80-1C88,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:M;font-weight:800;src:url(fonts/montserrat-cyrillic-800-normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:M;font-weight:800;src:url(fonts/montserrat-latin-800-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}
+html,body{margin:0;background:#000}
+#st{position:relative;width:1080px;height:1920px;overflow:hidden;background:#000}
+#sub{position:absolute;left:80px;right:80px;top:1250px;transform-origin:50% 50%;text-align:center;font-family:M;font-weight:800;font-size:100px;line-height:1.1;letter-spacing:-.01em;color:#fff}
+.w{display:inline-block;margin:0 .12em;transform-origin:50% 60%}
+.y{color:#FFE45C}
+</style></head><body><div id="st"><div id="sub"></div></div><script>
+// [start,end,[[word,time,yellow?],...]]
+const K=[
+[0.70,1.95,[['Эй,',.80],['11-класстар!',.92,1]]],
+[1.96,2.90,[['Жаңы',2.06],['жылда',2.44]]],
+[2.90,4.18,[['химия',3.00],['менен',3.30],['биологияны',3.52]]],
+[4.18,5.62,[['40%',4.28,1],['акция',5.10],['менен',5.42]]],
+[5.62,6.66,[['үйрөнүп',5.70],['алып,',6.04]]],
+[6.66,7.94,[['ОРТны',6.76,1],['ойлонбой',7.52]]],
+[7.94,8.46,[['жашасаң',8.00]]],
+[8.46,9.90,[['кандай',8.54],['жакшы,',8.96],['ээ?',9.30]]],
+[9.92,11.08,[['Ошондуктан',10.02],['KAINAP',10.74,1]]],
+[11.08,12.24,[['онлайн',11.16],['окутуу',11.44],['борборунда',11.66]]],
+[12.24,13.16,[['силерде',12.34],['сонун',12.94]]],
+[13.16,14.08,[['мүмкүнчүлүк',13.24,1],['бар.',13.68]]],
+[14.08,14.80,[['Бизде',14.18],['химия,',14.58]]],
+[14.80,15.72,[['биология',14.88],['курсун',15.36]]],
+[15.72,16.56,[['Жаңы',15.80],['жылга',16.02],['карата',16.22]]],
+[16.56,17.58,[['40%',16.64,1],['акция',17.28],['менен',17.50]]],
+[17.58,18.52,[['берип',17.66],['жатабыз.',17.84]]],
+[18.52,19.40,[['Орундар',18.62,1],['чектелүү.',18.96,1]]],
+[19.40,20.58,[['Катталууга',19.48],['жетишип',19.90],['калгыла.',20.20]]],
+[20.58,21.54,[['Бардыгыңарды',20.66]]],
+[21.54,22.34,[['биздин',21.62],['курсубузда',21.84]]],
+[22.34,23.20,[['күтөбүз.',22.42,1]]],
+];
+const S=document.getElementById('sub'),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),E=k=>k*k*(3-2*k);let cur=null,sp=[];
+window.renderAt=t=>{const c=K.find(c=>t>=c[0]&&t<c[1]);
+ if(c!==cur){cur=c;S.innerHTML=c?c[2].map(w=>`<span class="w${w[2]?' y':''}">${w[0]}</span>`).join(' '):'';sp=[...S.children];
+   S.style.top='0px';if(c){const h=S.offsetHeight;S.style.top=(1310-h/2)+'px'}}
+ if(!c){S.style.opacity=0;return}
+ const i=E(cl((t-c[0])/0.16)),o=E(cl((c[1]-t)/0.12));S.style.opacity=Math.min(i,o);S.style.transform=`scale(${.94+.06*i})`;
+ const W=c[2];sp.forEach((s,j)=>{const k=E(cl((t-W[j][1]+0.05)/0.14));const nxt=j+1<W.length?W[j+1][1]:c[1];
+   const act=E(cl((t-W[j][1]+0.05)/0.12))*E(cl((nxt-t)/0.12));
+   s.style.opacity=.62+.38*k;s.style.transform=`scale(${1+.06*act})`});};
+</script></body></html>

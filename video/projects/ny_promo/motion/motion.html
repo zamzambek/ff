@@ -1,0 +1,86 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:M;font-weight:500;src:url(fonts/montserrat-cyrillic-ext-500-normal.woff2);unicode-range:U+0460-052F,U+1C80-1C88,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:M;font-weight:500;src:url(fonts/montserrat-cyrillic-500-normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:M;font-weight:500;src:url(fonts/montserrat-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}
+@font-face{font-family:M;font-weight:600;src:url(fonts/montserrat-cyrillic-ext-600-normal.woff2);unicode-range:U+0460-052F,U+1C80-1C88,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:M;font-weight:600;src:url(fonts/montserrat-cyrillic-600-normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:M;font-weight:600;src:url(fonts/montserrat-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}
+@font-face{font-family:M;font-weight:700;src:url(fonts/montserrat-cyrillic-ext-700-normal.woff2);unicode-range:U+0460-052F,U+1C80-1C88,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:M;font-weight:700;src:url(fonts/montserrat-cyrillic-700-normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:M;font-weight:700;src:url(fonts/montserrat-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}
+@font-face{font-family:C;font-style:italic;font-weight:600;src:url(fonts/cormorant-garamond-cyrillic-ext-600-italic.woff2);unicode-range:U+0460-052F,U+1C80-1C88,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:C;font-style:italic;font-weight:600;src:url(fonts/cormorant-garamond-cyrillic-600-italic.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:C;font-style:italic;font-weight:600;src:url(fonts/cormorant-garamond-latin-600-italic.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}
+:root{--milk:#FFF4E6;--gold:#E6C68C;--sh:0 1px 3px rgba(14,2,4,.7),0 3px 22px rgba(14,2,4,.65)}
+html,body{margin:0;background:transparent}
+#st{position:relative;width:1080px;height:1920px;overflow:hidden}
+.cue{position:absolute;left:70px;width:880px;display:flex;flex-direction:column;align-items:center;text-align:center;opacity:0;transform-origin:50% 50%}
+.plate{position:absolute;left:-110px;right:-110px;top:-95px;bottom:-95px;z-index:-1;
+  background:radial-gradient(closest-side,rgba(18,2,6,.66),rgba(18,2,6,.42) 50%,rgba(16,2,5,0) 100%)}
+.ln{display:block;white-space:nowrap;line-height:1.12}
+.w{display:inline-block;margin:0 .13em;color:var(--milk);text-shadow:var(--sh);font-family:M;font-weight:600;font-size:66px;letter-spacing:.005em}
+.s{font-weight:600;font-size:42px;letter-spacing:.14em;text-transform:uppercase;opacity:.92}
+.k{font-weight:700;font-size:86px;letter-spacing:-.005em}
+.g{color:var(--gold)}
+.i{font-family:C;font-style:italic;font-weight:600;font-size:106px;letter-spacing:0;color:var(--gold)}
+.num{font-weight:700;font-size:200px;letter-spacing:-.03em;color:var(--gold);line-height:.95}
+.num sup{font-size:.5em;vertical-align:.62em;margin-left:.04em;font-weight:600}
+.brand{font-weight:600;letter-spacing:.32em;margin-right:-.32em}
+.rule{display:block;height:2px;background:var(--gold);margin:14px auto 12px;width:0;box-shadow:0 1px 6px rgba(14,2,4,.5)}
+</style></head><body><div id="st"></div>
+<script>
+// [text, spoken-time, classes]; '|' = new line, 'RULE' = gold hairline
+const C=[
+ {t0:.70,t1:1.95,a:'settle',y:1290,L:[['Эй,',.80,'s'],'|',['11-класстар!',.92,'k']]},
+ {t0:1.98,t1:4.16,a:'rise',y:1290,L:[['Жаңы жылда',2.06,'i'],'|',['химия',3.00,''],['менен',3.30,''],['биологияны',3.52,'']]},
+ {t0:4.18,t1:5.66,a:'count',y:1280,L:[['40',4.28,'num'],'|','RULE',['акция менен',5.10,'s']]},
+ {t0:5.66,t1:6.62,a:'wipe',y:1300,L:[['үйрөнүп',5.70,''],['алып,',6.04,'']]},
+ {t0:6.66,t1:8.48,a:'rise',y:1290,L:[['ОРТны',6.76,'k'],'|',['ойлонбой',7.52,''],['жашасаң',8.00,'']]},
+ {t0:8.48,t1:9.86,a:'serif',y:1300,L:[['кандай',8.54,'i'],['жакшы,',8.96,'i'],['ээ?',9.30,'i']]},
+ {t0:9.92,t1:11.12,a:'track',y:1290,L:[['Ошондуктан',10.02,'s'],'|',['KAINAP',10.74,'k brand']]},
+ {t0:11.12,t1:12.28,a:'wipe',y:1300,L:[['онлайн',11.16,''],['окутуу',11.44,''],'|',['борборунда',11.66,'']]},
+ {t0:12.28,t1:14.08,a:'karaoke',y:1290,L:[['силерде',12.34,'s'],'|',['сонун',12.94,'k g'],['мүмкүнчүлүк',13.24,'k'],'|',['бар.',13.68,'']]},
+ {t0:14.10,t1:15.74,a:'rise',y:1300,L:[['Бизде',14.18,''],['химия,',14.58,''],'|',['биология',14.88,''],['курсун',15.36,'']]},
+ {t0:15.74,t1:16.58,a:'serif',y:1300,L:[['Жаңы жылга карата',15.80,'i']]},
+ {t0:16.58,t1:18.52,a:'slide',y:1280,L:[['40',16.64,'num'],'|','RULE',['акция менен',17.28,'s'],'|',['берип жатабыз',17.66,'']]},
+ {t0:18.54,t1:19.44,a:'track',y:1300,L:[['Орундар',18.62,'k'],'|',['чектелүү.',18.96,'i']]},
+ {t0:19.44,t1:20.60,a:'karaoke',y:1300,L:[['Катталууга',19.48,'k'],'|',['жетишип',19.90,''],['калгыла.',20.20,'g']]},
+ {t0:20.60,t1:22.36,a:'rise',y:1300,L:[['Бардыгыңарды',20.66,''],'|',['биздин',21.62,''],['курсубузда',21.84,'']]},
+ {t0:22.36,t1:23.267,a:'final',y:1290,L:[['күтөбүз.',22.42,'i'],'|','RULE',['KAINAP',22.70,'s brand']]},
+];
+const st=document.getElementById('st'),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),E=k=>k*k*(3-2*k),O=k=>1-Math.pow(1-k,3);
+C.forEach(c=>{const d=document.createElement('div');d.className='cue';const p=document.createElement('div');p.className='plate';d.appendChild(p);
+ let ln=document.createElement('div');ln.className='ln';d.appendChild(ln);c.W=[];c.lines=[ln];
+ for(const x of c.L){if(x==='|'){ln=document.createElement('div');ln.className='ln';d.appendChild(ln);c.lines.push(ln);continue}
+  if(x==='RULE'){const r=document.createElement('i');r.className='rule';d.appendChild(r);c.rule=r;ln=document.createElement('div');ln.className='ln';d.appendChild(ln);c.lines.push(ln);continue}
+  const s=document.createElement('span');s.className='w '+x[2].split(' ').map(z=>z).join(' ');
+  if(x[2].includes('num')){s.innerHTML='<b style="font-weight:inherit">'+x[0]+'</b><sup>%</sup>';c.num=s}else s.textContent=x[0];
+  ln.appendChild(s);c.W.push({el:s,t:x[1]})}
+ c.lines=c.lines.filter(l=>l.childNodes.length||(l.remove(),0));
+ st.appendChild(d);c.el=d;c.plate=p});
+document.fonts.ready.then(()=>C.forEach(c=>{c.el.style.top=(c.y-c.el.offsetHeight/2)+'px'}));
+window.renderAt=t=>{for(const c of C){
+ const on=t>=c.t0-0.02&&t<c.t1+0.01, el=c.el; if(!on){el.style.opacity=0;continue}
+ const out=c.a==='final'?E(cl((23.20-t)/0.35)):E(cl((c.t1-t)/0.18)), inn=E(cl((t-c.t0)/0.22));
+ el.style.opacity=Math.min(inn,out); let tf=`translateY(${(1-out)*-10}px)`, flt=out<1?`blur(${(1-out)*4}px)`:'';
+ c.plate.style.opacity=E(cl((t-c.t0)/0.35));
+ const W=c.W;const D=(e,lo,h)=>{if(window.GREEN){e.style.opacity=1;e.style.filter=`brightness(${lo+(1-lo)*h})`}else e.style.opacity=lo+(1-lo)*h};
+ if(c.a==='rise'||c.a==='count'||c.a==='slide'||c.a==='final')W.forEach((w,i)=>{const k=O(cl((t-w.t+0.10)/0.34));
+   w.el.style.opacity=k;w.el.style.transform=`translateY(${(1-k)*22}px)`;w.el.style.filter=k<1?`blur(${(1-k)*7}px)`:''});
+ if(c.a==='settle'){const k=O(cl((t-c.t0)/0.6));tf+=` scale(${1.08-.08*k})`;
+   W.forEach(w=>{const h=E(cl((t-w.t+0.05)/0.18));D(w.el,.35,h);w.el.style.letterSpacing=(0.12*(1-k))+'em'})}
+ if(c.a==='karaoke'){const k=O(cl((t-c.t0)/0.4));tf+=` translateY(${(1-k)*16}px)`;
+   W.forEach(w=>{const h=E(cl((t-w.t+0.04)/0.16));D(w.el,.38,h);w.el.style.transform=`scale(${.97+.03*h})`})}
+ if(c.a==='wipe')c.lines.forEach((l,i)=>{const t0=W.find(w=>l.contains(w.el)).t-0.06,k=O(cl((t-t0)/0.5));
+   l.style.clipPath=`inset(-40px ${(1-k)*115-15}% -40px -15%)`;l.style.transform=`translateX(${(1-k)*-18}px)`});
+ if(c.a==='serif'){const k=O(cl((t-c.t0)/0.7));tf+=` scale(${.95+.05*k})`;flt=`blur(${(1-k)*6}px)`;
+   W.forEach(w=>{const h=E(cl((t-w.t+0.06)/0.25));D(w.el,.3,h)})}
+ if(c.a==='track'){const k=O(cl((t-c.t0)/0.75));
+   W.forEach((w,i)=>{const h=O(cl((t-w.t+0.08)/0.55));w.el.style.opacity=h;w.el.style.letterSpacing=(w.el.classList.contains('brand')?(.32+.5*(1-h)):(.004+.3*(1-h)))+'em';w.el.style.filter=h<1?`blur(${(1-h)*5}px)`:''})}
+ if(c.num){const w=W[0],k=O(cl((t-w.t+0.02)/0.5));
+   if(c.a==='count')c.num.firstChild.textContent=Math.round(40*k);
+   else{c.num.style.transform=`translateX(${(1-k)*-40}px)`;c.num.style.opacity=k;c.num.style.filter=k<1?`blur(${(1-k)*6}px)`:''}}
+ if(c.rule){const w=W.find(w=>c.rule.compareDocumentPosition(w.el)&4),k=O(cl((t-(w?w.t:c.t0)+0.25)/0.5));c.rule.style.width=(k*(c.num?220:150))+'px'}
+ el.style.transform=tf;el.style.filter=flt;
+}};
+</script></body></html>

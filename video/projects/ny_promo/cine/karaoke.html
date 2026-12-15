@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:M;font-weight:500;src:url(fonts/montserrat-cyrillic-ext-500-normal.woff2);unicode-range:U+0460-052F}
+@font-face{font-family:M;font-weight:500;src:url(fonts/montserrat-cyrillic-500-normal.woff2);unicode-range:U+0400-045F}
+@font-face{font-family:M;font-weight:500;src:url(fonts/montserrat-latin-500-normal.woff2)}
+@font-face{font-family:C;font-style:italic;font-weight:500;src:url(fonts/cormorant-garamond-cyrillic-ext-500-italic.woff2);unicode-range:U+0460-052F}
+@font-face{font-family:C;font-style:italic;font-weight:500;src:url(fonts/cormorant-garamond-cyrillic-500-italic.woff2);unicode-range:U+0400-045F}
+@font-face{font-family:C;font-style:italic;font-weight:500;src:url(fonts/cormorant-garamond-latin-500-italic.woff2)}
+@font-face{font-family:C;font-style:italic;font-weight:600;src:url(fonts/cormorant-garamond-cyrillic-ext-600-italic.woff2);unicode-range:U+0460-052F}
+@font-face{font-family:C;font-style:italic;font-weight:600;src:url(fonts/cormorant-garamond-cyrillic-600-italic.woff2);unicode-range:U+0400-045F}
+@font-face{font-family:C;font-style:italic;font-weight:600;src:url(fonts/cormorant-garamond-latin-600-italic.woff2)}
+html,body{margin:0;background:transparent}
+#st{position:relative;width:1080px;height:1920px;overflow:hidden}
+#scrim{position:absolute;left:-80px;right:-80px;top:1080px;height:420px;background:radial-gradient(ellipse at 50% 50%,rgba(22,3,7,.72),rgba(22,3,7,.42) 45%,rgba(22,3,7,0) 74%);opacity:0}
+#sub{position:absolute;left:90px;right:90px;top:1190px;text-align:center;font-family:M;font-weight:500;font-size:54px;line-height:1.32;
+ letter-spacing:.012em;color:#FFF4E6;text-shadow:0 1px 2px rgba(20,4,4,.45),0 2px 20px rgba(20,4,4,.55)}
+.a{font-family:C;font-style:italic;font-weight:600;font-size:1.36em;color:#EDD3A8;letter-spacing:0;line-height:1;text-shadow:0 1px 2px rgba(20,4,4,.6),0 2px 22px rgba(20,4,4,.7)}
+.q{color:#E8C99B}
+</style></head><body><div id="st"><div id="scrim"></div><div id="sub"></div></div>
+<script>window.KC=[
+[0.72,1.95,[['Эй,',.80],['<span class="q">11-</span><span class="a">класстар!</span>',.92]]],
+[1.98,4.20,[['<span class="a">Жаңы</span>',2.06],['<span class="a">жылда</span>',2.44],['химия',3.00],['менен',3.30],['биологияны',3.52]]],
+[4.20,6.60,[['<span class="q">40%</span>',4.28],['акция',5.10],['менен',5.42],['үйрөнүп',5.70],['алып,',6.04]]],
+[6.68,8.40,[['ОРТны',6.76],['ойлонбой',7.52],['жашасаң',8.00]]],
+[8.40,9.80,[['<span class="a">кандай</span>',8.54],['<span class="a">жакшы,</span>',8.96],['<span class="a">ээ?</span>',9.30]]],
+[9.94,12.26,[['Ошондуктан',10.02],['<span class="q">KAINAP</span>',10.74],['онлайн',11.16],['окутуу',11.44],['борборунда',11.66]]],
+[12.26,14.05,[['силерде',12.34],['сонун',12.94],['мүмкүнчүлүк',13.24],['бар.',13.68]]],
+[14.10,16.56,[['Бизде',14.18],['химия,',14.58],['биология',14.88],['курсун',15.36],['Жаңы',15.80],['жылга',16.02],['карата',16.22]]],
+[16.56,18.45,[['<span class="q">40%</span>',16.64],['акция',17.28],['менен',17.50],['берип',17.66],['жатабыз.',17.84]]],
+[18.54,19.42,[['<span class="a">Орундар</span>',18.62],['<span class="a">чектелүү.</span>',18.96]]],
+[19.42,20.58,[['Катталууга',19.48],['жетишип',19.90],['калгыла.',20.20]]],
+[20.58,23.20,[['Бардыгыңарды',20.66],['биздин',21.62],['курсубузда',21.84],['<span class="a">күтөбүз.</span>',22.42]]],
+];
+</script><script>
+const $=id=>document.getElementById(id),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=k=>k*k*(3-2*k);
+const DIM=0.5;let cur=null,spans=[];
+window.renderAt=t=>{const c=KC.find(c=>t>=c[0]&&t<c[1]);
+ if(c!==cur){cur=c;$('sub').innerHTML=c?c[2].map(w=>'<span class="kw">'+w[0]+'</span>').join(' '):'';spans=[...document.querySelectorAll('.kw')]}
+ $('scrim').style.opacity=0;
+ if(!c){$('sub').style.opacity=0;return}
+ const i=ease(cl((t-c[0])/0.26)),o=ease(cl((c[1]-t)/0.2));
+ $('sub').style.opacity=Math.min(i,o);$('sub').style.transform=`translateY(${(1-i)*8}px)`;
+ spans.forEach((s,j)=>{const k=ease(cl((t-c[2][j][1]+0.05)/0.18));s.style.opacity=DIM+(1-DIM)*k});};
+</script></body></html>

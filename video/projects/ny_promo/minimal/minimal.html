@@ -2,7 +2,7 @@
 /* KAINAP NY promo — minimal subtitles for CapCut "Screen / Осветление": pure white on pure black, 1080x1920 */
 html,body{margin:0;background:#000}
 #st{position:relative;width:1080px;height:1920px;overflow:hidden;background:#000}
-.cue{position:absolute;left:230px;width:720px;text-align:center;color:#fff;font-family:'manrope';font-weight:600;font-size:78px;line-height:1.2;letter-spacing:-.012em;opacity:0;will-change:transform,opacity,filter}
+.cue{position:absolute;left:230px;width:720px;text-align:center;color:#fff;font-family:'inter-tight';font-weight:600;font-size:76px;line-height:1.14;letter-spacing:-.004em;opacity:0;will-change:transform,opacity,filter}
 .ln{display:block;white-space:nowrap}
 .w{display:inline-block;will-change:transform,opacity,filter}
 .num{font-variant-numeric:tabular-nums;display:inline-block;text-align:right}
@@ -48,7 +48,7 @@ C.forEach(c=>{const d=document.createElement('div');d.className='cue';c.W=[];c.l
 const place=()=>C.forEach(c=>{c.el.style.top=(CY-c.el.offsetHeight/2)+'px';if(c.num){c.num.style.minWidth=c.num.offsetWidth+'px'}});
 document.fonts.ready.then(place);window.__place=place;
 
-const ENTER=.34, STAG=.045, EXIT=.17;
+const ENTER=.34, STAG=.035, EXIT=.17;
 window.renderAt=t=>{for(const c of C){
  const el=c.el, vis=t>=c.t0-0.01&&t<c.t1;
  if(!vis){el.style.opacity=0;continue}

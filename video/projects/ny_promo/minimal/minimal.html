@@ -1,0 +1,73 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="fontfaces.css"><style>
+/* KAINAP NY promo — minimal subtitles for CapCut "Screen / Осветление": pure white on pure black, 1080x1920 */
+html,body{margin:0;background:#000}
+#st{position:relative;width:1080px;height:1920px;overflow:hidden;background:#000}
+.cue{position:absolute;left:230px;width:720px;text-align:center;color:#fff;font-family:'manrope';font-weight:600;font-size:78px;line-height:1.2;letter-spacing:-.012em;opacity:0;will-change:transform,opacity,filter}
+.ln{display:block;white-space:nowrap}
+.w{display:inline-block;will-change:transform,opacity,filter}
+.num{font-variant-numeric:tabular-nums;display:inline-block;text-align:right}
+.brand{letter-spacing:.16em;margin-right:-.16em}
+.rule{display:block;height:3px;background:#fff;margin:18px auto 0;width:0}
+</style></head><body><div id="st"></div>
+<script>
+// Words: [text, spoken time (s)]. Lines separated. fx = micro-animation for the cue.
+const CY=1360; // vertical centre of the subtitle block (calmest band of the frame)
+const C=[
+ {t0:.74, t1:1.96, L:[[['Эй,',.80],['11-класстар!',.92]]]},
+ {t0:2.00,t1:2.92, L:[[['Жаңы',2.06],['жылда',2.44]]]},
+ {t0:2.94,t1:4.20, L:[[['химия',3.00],['менен',3.30]],[['биологияны',3.52]]]},
+ {t0:4.22,t1:5.64, fx:'count', L:[[['40%',4.28]],[['акция',5.10],['менен',5.42]]]},
+ {t0:5.66,t1:6.66, L:[[['үйрөнүп',5.70],['алып',6.04]]]},
+ {t0:6.70,t1:8.46, L:[[['ОРТны',6.76],['ойлонбой',7.52]],[['жашасаң',8.00]]]},
+ {t0:8.48,t1:9.92, fx:'spoken', L:[[['кандай',8.54],['жакшы,',8.96],['ээ?',9.30]]]},
+ {t0:9.96,t1:11.10, fx:'brand', L:[[['Ошондуктан',10.02]],[['KAINAP',10.74]]]},
+ {t0:11.12,t1:12.28, L:[[['онлайн',11.16],['окутуу',11.44]],[['борборунда',11.66]]]},
+ {t0:12.30,t1:14.10, L:[[['силерде',12.34],['сонун',12.94]],[['мүмкүнчүлүк',13.24],['бар',13.68]]]},
+ {t0:14.12,t1:15.74, L:[[['Бизде',14.18],['химия,',14.58]],[['биология',14.88],['курсун',15.36]]]},
+ {t0:15.76,t1:16.58, L:[[['Жаңы',15.80],['жылга',16.02]],[['карата',16.22]]]},
+ {t0:16.60,t1:17.62, fx:'count', L:[[['40%',16.64]],[['акция',17.28],['менен',17.50]]]},
+ {t0:17.64,t1:18.54, L:[[['берип',17.66],['жатабыз',17.84]]]},
+ {t0:18.56,t1:19.44, fx:'spoken', L:[[['Орундар',18.62]],[['чектелүү',18.96]]]},
+ {t0:19.46,t1:20.60, L:[[['Катталууга',19.48]],[['жетишип',19.90],['калгыла',20.20]]]},
+ {t0:20.62,t1:22.36, L:[[['Бардыгыңарды',20.66]],[['биздин',21.62],['курсубузда',21.84]]]},
+ {t0:22.38,t1:99, fx:'final', L:[[['күтөбүз',22.42]]]},
+];
+const st=document.getElementById('st'),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const outC=k=>1-Math.pow(1-k,3), inOut=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2, outQ=k=>1-Math.pow(1-k,4);
+C.forEach(c=>{const d=document.createElement('div');d.className='cue';c.W=[];c.lines=[];
+ c.L.forEach((ln,li)=>{const l=document.createElement('div');l.className='ln';
+  ln.forEach(([tx,t],wi)=>{const s=document.createElement('span');s.className='w';
+   if(c.fx==='count'&&tx==='40%'){s.innerHTML='<span class="num">40</span>%';c.num=s.firstChild;}
+   else if(c.fx==='brand'&&tx==='KAINAP'){s.textContent=tx;s.classList.add('brand');c.brand=s}
+   else s.textContent=tx;
+   l.appendChild(s);if(wi<ln.length-1)l.appendChild(document.createTextNode(' '));
+   c.W.push({el:s,t,li})});
+  d.appendChild(l);c.lines.push({el:l,t:ln[0][1]})});
+ if(c.fx==='rule'){const r=document.createElement('i');r.className='rule';d.appendChild(r);c.rule=r}
+ st.appendChild(d);c.el=d});
+const place=()=>C.forEach(c=>{c.el.style.top=(CY-c.el.offsetHeight/2)+'px';if(c.num){c.num.style.minWidth=c.num.offsetWidth+'px'}});
+document.fonts.ready.then(place);window.__place=place;
+
+const ENTER=.34, STAG=.045, EXIT=.17;
+window.renderAt=t=>{for(const c of C){
+ const el=c.el, vis=t>=c.t0-0.01&&t<c.t1;
+ if(!vis){el.style.opacity=0;continue}
+ // cue-level exit (soft lift + fade + tiny blur)
+ const xo=c.fx==='final'?1:outC(cl((c.t1-t)/EXIT));
+ el.style.opacity=1; el.style.transform=`translateY(${(1-xo)*-8}px)`; el.style.filter=xo<1?`blur(${(1-xo)*3}px)`:'';
+ // per-word entry: line appears when its first word is spoken; words of a line ripple in with a small stagger
+ c.W.forEach((w,i)=>{
+  const lineT=Math.max(c.t0,c.lines[w.li].t-0.08);
+  const idx=c.W.filter(v=>v.li===w.li).indexOf(w);
+  let start=c.fx==='spoken'?Math.max(c.t0,w.t-0.08):lineT+idx*STAG;
+  let dur=c.fx==='final'?0.7:ENTER;
+  const k=outQ(cl((t-start)/dur));
+  w.el.style.opacity=k*xo; w.el.style.transform=`translateY(${(1-k)*16}px)`; w.el.style.filter=k<1?`blur(${(1-k)*7}px)`:'';
+ });
+ // micro-moments
+ if(c.num){const w=c.W.find(w=>w.el.contains(c.num));const k=inOut(cl((t-w.t+0.02)/0.62));c.num.textContent=String(Math.round(40*k))}
+ if(c.brand){const w=c.W.find(w=>w.el===c.brand);const k=outC(cl((t-w.t+0.12)/0.55));c.brand.style.letterSpacing=(.16+.30*(1-k))+'em';c.brand.style.marginRight=-(.16+.30*(1-k))+'em'}
+ if(c.rule){const w=c.W[c.W.length-1];const k=inOut(cl((t-w.t-0.10)/0.55));c.rule.style.width=(k*240)+'px';c.rule.style.opacity=xo}
+ if(c.fx==='final'){const k=outC(cl((t-c.W[0].t+0.08)/1.1));c.W[0].el.style.letterSpacing=(.06*(1-k))+'em'}
+}};
+</script></body></html>

@@ -1,14 +1,14 @@
 <!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{font-family:IT;font-weight:600;src:url(inter-tight-latin-600-normal.woff2)}
 html,body{margin:0}
-.c{width:1080px;height:1080px;background:radial-gradient(circle at 50% 40%,#FFFFFF 0%,#F6F7FF 70%,#EEF0FF 100%);display:flex;align-items:center;justify-content:center;position:relative}
-.c svg{width:430px;height:430px;color:#3A3CF4;stroke-width:1.6}
-.t{font-family:IT;font-weight:600;color:#3A3CF4;font-size:270px;letter-spacing:-.04em;line-height:1}
+.c{width:1080px;height:1080px;background:radial-gradient(circle at 50% 35%,#5B5DFF 0%,#3A3CF4 55%,#2224C4 100%);display:flex;align-items:center;justify-content:center;position:relative}
+.c svg{width:500px;height:500px;color:#FFFFFF;stroke-width:2.1}
+.t{font-family:IT;font-weight:600;color:#FFFFFF;font-size:290px;letter-spacing:-.04em;line-height:1}
 .ring{position:absolute;inset:150px;border:6px solid #3A3CF4;border-radius:50%;opacity:.12}
 </style></head><body><div class="c" id="c"></div>
 <script>
 window.show=async(n)=>{const c=document.getElementById('c');
  if(n==='sale'){c.innerHTML='<div class="t">−40%</div>';return}
  const s=await (await fetch('icons/'+n+'.svg')).text();c.innerHTML=s;
- const svg=c.querySelector('svg');svg.setAttribute('stroke-width','1.6');svg.removeAttribute('width');svg.removeAttribute('height')};
+ const svg=c.querySelector('svg');svg.setAttribute('stroke-width','2.1');svg.removeAttribute('width');svg.removeAttribute('height')};
 </script></body></html>
